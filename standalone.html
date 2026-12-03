@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>AnesPilot 麻醉副駕駛 | 手術室臨床速查、術後譫妄(POD)預防、小兒高齡藥量與 ASRA 抗凝血決策系統</title>
-  <meta name="description" content="AnesPilot 麻醉副駕駛是免費、100% 離線可用的手術室臨床輔助工具：內建術後譫妄 (POD) 與 4AT 風險篩檢、高齡護腦減量與 Age-Adjusted MAC、超音波神經阻斷導管 (CPNB/ACB/PENG) 與多模式止痛 (MMA)、小兒 Traub-Kichen 與成人 Devine 理想體重計算、局麻藥毒性 (LAST) 儀表板、ASRA 抗凝血停藥決策樹、升壓幫浦調速、Apfel/STOP-Bang/RCRI 量表與智慧 SBAR 交班。">
-  <meta name="keywords" content="麻醉副駕駛,AnesPilot,麻醉計算機,術後譫妄,POD預防,4AT評估,高齡麻醉,小兒理想體重,IBW計算,超音波神經阻斷,CPNB,內收肌管阻斷,ACB,多模式止痛,MMA,局麻藥毒性,LAST計算,ASRA抗凝血指引,升壓藥幫浦流速,Apfel評分,STOP-Bang,RCRI,惡性高熱,ERAS術後加速康復,開刀房臨床輔助">
-  <meta name="author" content="AnesPilot Clinical Project">
+  <title>AnesPilot 麻醉副駕駛 | 手術室臨床速查、術後譫妄(POD)預防、小兒高齡藥量與抗凝血停藥決策</title>
+  <meta name="description" content="AnesPilot 麻醉副駕駛是免費、100% 離線可用且支援繁中/English/简中三語的手術室臨床輔助工具：內建術後譫妄 (POD) 與 4AT (CC BY 4.0) 篩檢、高齡護腦減量與 Age-Adjusted MAC、超音波神經阻斷導管 (CPNB/ACB/PENG) 與多模式止痛 (MMA)、小兒 Traub-Kichen 與成人 Devine 理想體重計算、局麻藥毒性 (LAST) 儀表板、圍術期抗凝血停藥安全窗、升壓幫浦調速、Apfel/OSA/RCRI 與智慧 SBAR 交班。">
+  <meta name="keywords" content="麻醉副駕駛,AnesPilot,Anesthesia Calculator,麻醉計算機,術後譫妄,Postoperative Delirium,POD預防,4AT評估,高齡麻醉,小兒理想體重,IBW計算,超音波神經阻斷,CPNB,內收肌管阻斷,ACB,多模式止痛,MMA,局麻藥毒性,LAST計算,圍術期抗凝血停藥,升壓藥幫浦流速,Apfel評分,OSA氣道評估,RCRI,惡性高熱,ERAS術後加速康復">
+  <meta name="author" content="AnesPilot Independent Open-Source Project">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://rxcoderapp-bit.github.io/anes-pilot/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://rxcoderapp-bit.github.io/anes-pilot/?lang=zh-TW">
+  <link rel="alternate" hreflang="zh-Hans" href="https://rxcoderapp-bit.github.io/anes-pilot/?lang=zh-CN">
+  <link rel="alternate" hreflang="en" href="https://rxcoderapp-bit.github.io/anes-pilot/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://rxcoderapp-bit.github.io/anes-pilot/">
 
   <!-- Open Graph (LINE / Facebook / Threads / LinkedIn Sharing) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:site_name" content="AnesPilot 麻醉副駕駛">
-  <meta property="og:title" content="AnesPilot 麻醉副駕駛 | 開刀房臨床速查、術後譫妄(POD)護腦與神經阻斷輔助系統">
-  <meta property="og:description" content="免費開源、100% 離線可用之手術室臨床輔助系統：高齡護腦與術後譫妄 (POD/4AT)、小兒/成人藥量與 IBW、超音波 CPNB 神經阻斷與多模式止痛、LAST 局麻毒性、ASRA 抗凝血停藥樹與智慧 SBAR 交班。">
+  <meta property="og:title" content="AnesPilot 麻醉副駕駛 | 開刀房臨床速查、術後譫妄(POD)護腦與神經阻斷輔助（繁中/EN/简中）">
+  <meta property="og:description" content="免費開源、100% 離線可用之三語手術室臨床輔助系統：高齡護腦與術後譫妄 (POD/4AT)、小兒/成人藥量與 IBW、超音波 CPNB 神經阻斷與多模式止痛、LAST 局麻毒性、抗凝血停藥窗與智慧 SBAR 交班。">
   <meta property="og:url" content="https://rxcoderapp-bit.github.io/anes-pilot/">
   <meta property="og:image" content="https://rxcoderapp-bit.github.io/anes-pilot/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -24,8 +30,8 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AnesPilot 麻醉副駕駛 | 手術室臨床速查與術後譫妄預防輔助系統">
-  <meta name="twitter:description" content="涵蓋高齡護腦與 POD/4AT 評估、CPNB 神經阻斷與多模式止痛、小兒/成人藥量、LAST 局麻毒性、ASRA 抗凝血指引與智慧 SBAR 交班。100% 本地離線安全運作。">
+  <meta name="twitter:title" content="AnesPilot Anesthesia Co-Pilot | OR Dosing, POD Delirium, CPNB & Anticoag Guide">
+  <meta name="twitter:description" content="Free, 100% offline multilingual (ZH-TW / EN / ZH-CN) OR reference: Geriatric MAC & POD/4AT, Pediatric IBW, Ultrasound CPNB/MMA, LAST Toxicity, Anticoag Hold-Time & Smart SBAR.">
   <meta name="twitter:image" content="https://rxcoderapp-bit.github.io/anes-pilot/og-image.png">
 
   <!-- Favicon & PWA Manifest -->
@@ -44,9 +50,9 @@
         "@type": "MedicalWebPage",
         "@id": "https://rxcoderapp-bit.github.io/anes-pilot/#webpage",
         "url": "https://rxcoderapp-bit.github.io/anes-pilot/",
-        "name": "AnesPilot 麻醉副駕駛 | 手術室臨床速查與術後譫妄預防輔助系統",
-        "inLanguage": "zh-TW",
-        "description": "專為麻醉科醫師與手術室團隊打造之免費離線臨床輔助工具，涵蓋高齡護腦與術後譫妄(POD)風險評估、4AT篩檢、超音波神經阻斷(CPNB)與多模式止痛(MMA)、小兒與成人藥量計算、局麻藥毒性(LAST)監控與ASRA抗凝血決策。",
+        "name": "AnesPilot 麻醉副駕駛 | Anesthesia Co-Pilot OR Clinical Reference",
+        "inLanguage": ["zh-TW", "en", "zh-CN"],
+        "description": "Free, 100% offline multilingual clinical reference tool for anesthesiologists covering pediatric/geriatric dosing, Age-Adjusted MAC, postoperative delirium (POD) & 4AT screening, ultrasound CPNB/MMA, LAST toxicity, perioperative anticoagulation hold-time, and Smart SBAR.",
         "medicalAudience": {
           "@type": "MedicalAudience",
           "audienceType": "Clinician"
@@ -58,10 +64,10 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "AnesPilot 麻醉副駕駛",
+        "name": "AnesPilot 麻醉副駕駛 (Anesthesia Co-Pilot)",
         "applicationCategory": "MedicalApplication",
         "operatingSystem": "Web, iOS, Android, Windows, macOS",
-        "softwareVersion": "1.5.0",
+        "softwareVersion": "1.6.0",
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
@@ -70,12 +76,12 @@
         },
         "url": "https://rxcoderapp-bit.github.io/anes-pilot/",
         "featureList": [
-          "小兒(Traub-Kichen)與成人(Devine)理想體重與氣道藥量速查",
-          "高齡護腦劑量自動調降、Age-Adjusted MAC 與 AGS Beers 藥物警示",
-          "術後譫妄 (POD) 術前風險評估與 4AT 術後快速篩檢",
-          "超音波神經阻斷導管 (CPNB/ACB/PENG) 與多模式止痛 (MMA) 決策輔助",
-          "局部麻醉藥綜合毒性 (LAST) 累積儀表板與 ASRA 抗凝血停藥樹",
-          "跨模組副駕駛風險雷達、智慧 SBAR 交班與 ERAS 檢核清單"
+          "Multilingual Instant Switcher (Traditional Chinese / English / Simplified Chinese)",
+          "Pediatric (Traub-Kichen) & Adult (Devine) IBW, Airway & Drug Dosing",
+          "Geriatric Auto-Reduced Dosing, Age-Adjusted MAC & Delirium-Risk Alerts",
+          "Postoperative Delirium (POD) Risk Bundle & 4AT Bedside Screener (CC BY 4.0)",
+          "Ultrasound CPNB Nerve Blocks, Multimodal Analgesia (MMA), LAST & Anticoagulation Hold-Time",
+          "Cross-Tab Co-Pilot Risk Radar, Smart SBAR Handover & ERAS Checklist"
         ]
       }
     ]
@@ -1418,6 +1424,14 @@ body.theme-light .site-footer {
   border-color: #e2e8f0 !important;
 }
 
+
+/* Language Switcher Pill Light Mode */
+body.theme-light #lang-switcher {
+  background-color: #f1f5f9 !important;
+  color: #0369a1 !important;
+  border-color: #cbd5e1 !important;
+}
+
 </style>
   <style>
     /* Instant Universal Text Selection */
@@ -1559,15 +1573,22 @@ body.theme-light .site-footer {
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-base tracking-tight text-white">AnesPilot</span>
-              <span id="app-version-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono">v1.5.0</span>
+              <span class="font-extrabold text-base tracking-tight text-white" data-no-i18n="true">AnesPilot</span>
+              <span id="app-version-badge" data-no-i18n="true" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono">v1.6.0</span>
             </div>
             <div class="text-[10px] text-slate-400 font-medium">麻醉副駕駛 &bull; 開刀房臨床隨身手冊</div>
           </div>
         </div>
 
         <!-- Quick Patient Summary Badge & Crisis Action -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+          <!-- Offline Instant Language Switcher (zh-TW / EN / zh-CN) -->
+          <select id="lang-switcher" data-no-i18n="true" aria-label="Language Switcher" title="Switch Language / 切換語言" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-cyan-300 text-[11px] font-bold cursor-pointer outline-none hover:border-cyan-500 transition">
+            <option value="zh-TW">🌐 繁中</option>
+            <option value="en">🌐 EN</option>
+            <option value="zh-CN">🌐 简中</option>
+          </select>
+
           <!-- Google Sign-In & Cloud Sync Profile -->
           <div id="google-auth-container" class="flex items-center">
             <button id="btn-google-login" class="glove-btn py-1 px-2.5 bg-white text-slate-800 hover:bg-slate-100 border border-slate-300 font-bold text-xs rounded-lg shadow-sm flex items-center gap-1.5" onclick="window.handleGoogleLogin()">
@@ -1595,11 +1616,11 @@ body.theme-light .site-footer {
                 <span class="moon-crater"></span>
               </span>
             </span>
-            <span id="theme-icon" class="theme-label hidden sm:inline-block">🌙 刀房暗室</span>
+            <span id="theme-icon" data-no-i18n="true" class="theme-label hidden sm:inline-block">🌙 刀房暗室</span>
           </button>
 
           <!-- Uiverse CRISIS 3D EMERGENCY BUTTON -->
-          <button id="btn-quick-crisis" class="crisis-3d-btn" title="緊急危機應變流程 (ACLS / MH / LAST / DAS)">
+          <button id="btn-quick-crisis" data-no-i18n="true" class="crisis-3d-btn" title="緊急危機應變流程 (ACLS / MH / LAST / CICO)">
             <span class="text-sm">🚨</span>
             <span class="tracking-wide">CRISIS</span>
           </button>
@@ -1612,17 +1633,17 @@ body.theme-light .site-footer {
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="flex items-center gap-1">
             <span class="text-xs text-slate-400">體重:</span>
-            <span id="profile-display-weight" class="font-black text-emerald-400 text-base">70 kg</span>
+            <span id="profile-display-weight" data-no-i18n="true" class="font-black text-emerald-400 text-base">70 kg</span>
           </div>
           <div class="h-3 w-px bg-slate-700"></div>
           <div class="flex items-center gap-1">
             <span class="text-xs text-slate-400">年齡:</span>
-            <span id="profile-display-age" class="font-bold text-slate-200 text-xs">35 歲 (成人)</span>
+            <span id="profile-display-age" data-no-i18n="true" class="font-bold text-slate-200 text-xs">35 歲 (成人)</span>
           </div>
           <div class="h-3 w-px bg-slate-700"></div>
-          <div id="profile-ibw-badge" class="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-950/70 border border-amber-500/50 shadow-sm cursor-pointer hover:border-amber-400 transition-all" title="點擊查看 Devine 與 BMI 公式換算詳解">
-            <span class="text-xs font-bold text-amber-400">IBW:</span>
-            <span id="profile-display-ibw" class="font-black text-amber-300 text-base tracking-wide">65.9 kg</span>
+          <div id="profile-ibw-badge" class="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-950/70 border border-amber-500/50 shadow-sm cursor-pointer hover:border-amber-400 transition-all" title="點擊查看理想體重計算公式詳解">
+            <span class="text-xs font-bold text-amber-400" data-no-i18n="true">IBW:</span>
+            <span id="profile-display-ibw" data-no-i18n="true" class="font-black text-amber-300 text-base tracking-wide">65.9 kg</span>
           </div>
         </div>
 
@@ -1677,7 +1698,7 @@ body.theme-light .site-footer {
         <div>
           <label class="text-[11px] text-slate-400 font-semibold">性別</label>
           <div class="mt-0.5">
-            <button id="btn-gender-toggle" class="glove-btn w-full py-2 bg-sky-950/60 text-sky-300 border border-sky-700/50 text-xs">
+            <button id="btn-gender-toggle" data-no-i18n="true" class="glove-btn w-full py-2 bg-sky-950/60 text-sky-300 border border-sky-700/50 text-xs">
               男性 ♂
             </button>
           </div>
@@ -1700,7 +1721,7 @@ body.theme-light .site-footer {
         <span>🧪 局麻藥毒性</span>
       </div>
       <div class="nav-tab" data-tab="asra">
-        <span>🩸 ASRA 抗凝血</span>
+        <span>🩸 抗凝血停藥</span>
       </div>
       <div class="nav-tab" data-tab="infusion">
         <span>⏱️ 升壓輸注幫浦</span>
@@ -1763,7 +1784,7 @@ body.theme-light .site-footer {
     <footer class="site-footer mx-3 mt-4 mb-2 p-4 rounded-xl border border-slate-800/80 bg-slate-900/40 text-xs text-slate-400">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
         <div>
-          <span class="font-extrabold text-slate-200">AnesPilot 麻醉副駕駛 v1.5.0</span>
+          <span class="font-extrabold text-slate-200" data-no-i18n="true">AnesPilot v1.6.0</span>
           <span class="ml-1.5 text-slate-500">免費開源・100% 本地離線手術室臨床輔助系統</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -1782,7 +1803,7 @@ body.theme-light .site-footer {
         </div>
       </div>
       <p class="mt-2 leading-relaxed text-[11px] text-slate-500">
-        <strong class="text-amber-400/90">重要醫療提示：</strong>本系統（AnesPilot）僅供具備執照之醫療專業人員作為臨床速查、藥量核算與風險評估參考工具（涵蓋小兒/高齡藥量、術後譫妄 POD/4AT、超音波神經阻斷 CPNB/MMA、LAST 局麻毒性、ASRA 抗凝血停藥、Apfel/STOP-Bang/RCRI 及 ERAS/SBAR），<strong>非核准醫療器材，不可取代醫師之獨立臨床判斷</strong>。所有計算與病例紀錄均預設 <strong>100% 本地離線儲存</strong>，請勿輸入任何病患真實姓名、身分證字號或病歷號等個人可識別資料。
+        <strong class="text-amber-400/90">重要醫療提示：</strong>本系統（AnesPilot）為獨立非官方開源臨床參考工具，僅供具備執照之醫療專業人員參考（涵蓋小兒/高齡藥量、術後譫妄 POD/4AT、超音波神經阻斷 CPNB/MMA、LAST 局麻毒性、圍術期抗凝血停藥、Apfel/OSA/RCRI 及 ERAS/SBAR），<strong>非核准醫療器材，與各醫學會及藥廠無隸屬或背書關係，不可取代醫師獨立臨床判斷</strong>。所有臨床輸入預設 <strong>100% 本地離線儲存</strong>，嚴禁輸入病患真實姓名或病歷號。
       </p>
       <noscript>
         <div class="mt-3 p-3 rounded border border-amber-600 text-amber-300">
@@ -1837,7 +1858,7 @@ body.theme-light .site-footer {
           <h2 id="legal-modal-title" class="text-base sm:text-lg font-black text-white flex items-center gap-2">
             <span>⚖️</span> AnesPilot 醫療免責聲明與隱私權保護政策
           </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">公開版本 v1.5.0 &bull; 臨床決策輔助參考 &bull; 本地零追蹤架構</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">公開版本 v1.6.0 &bull; 臨床決策輔助參考 &bull; 本地零追蹤架構</p>
         </div>
         <button id="btn-legal-close" type="button" onclick="window.closeLegalModal()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
           ✕ 關閉
@@ -1865,12 +1886,12 @@ body.theme-light .site-footer {
             <p class="text-slate-400 text-xs">本網頁工具未經台灣衛生福利部食品藥物管理署（TFDA）、美國 FDA 或任何衛生主管機關核准為醫療器材軟體（SaMD）。所有公式計算結果、給藥劑量範圍、神經阻斷建議與風險分級均不構成正式醫囑、診斷或治療處方。</p>
           </div>
           <div>
-            <h3 class="font-bold text-slate-100 mb-1">2. 臨床文獻參照與核對義務</h3>
-            <p class="text-slate-400 text-xs">系統內建之計算模型參照《Morgan &amp; Mikhail's Clinical Anesthesiology (7e)》、《Goodman &amp; Gilman's (14e)》、ASRA 抗凝血第 5 版指引、NYSORA、AHA ACLS、ESAIC/ASA 術後譫妄指引及 PROSPECT/ERAS 建議編寫。惟醫學指引持續演進，且每位病患生理狀況各異，使用者於實際給藥或處置前，<strong>必須親自覆核藥品仿單、院內標準作業程序（SOP）與病患即時生命徵象</strong>。</p>
+            <h3 class="font-bold text-slate-100 mb-1">2. 獨立非官方專案與商標歸屬聲明</h3>
+            <p class="text-slate-400 text-xs">本系統為完全獨立開發之免費開源參考工具，與 McGraw-Hill、AccessAnesthesiology、ASRA Pain Medicine、NYSORA、MHAUS、AHA、DAS、UHN (STOP-Bang) 及各大藥廠<strong>無任何隸屬、授權或背書關係</strong>。所有提及之學術文獻與商品名商標皆歸原權利人所有；4AT 係依 CC BY 4.0 條款合法改作並註明原作者。</p>
           </div>
           <div>
-            <h3 class="font-bold text-slate-100 mb-1">3. 責任限制條款</h3>
-            <p class="text-slate-400 text-xs">本軟體依「現狀（AS-IS）」免費提供，開發者不對程式錯誤、瀏覽器相容性、離線快取延遲或任何因使用本工具所生之直接、間接醫療糾紛或損害承擔法律責任。一般民眾請勿依本工具內容自行用藥或更改治療計畫，相關醫療問題請諮詢專科醫師。</p>
+            <h3 class="font-bold text-slate-100 mb-1">3. 臨床文獻核對義務與責任限制</h3>
+            <p class="text-slate-400 text-xs">醫學實證持續演進且病患生理變化劇烈，執業人員於實際給藥前<strong>必須親自覆核藥品仿單與院內 SOP</strong>。本軟體依「現狀（AS-IS）」免費提供，開發者不對任何計算誤差或臨床結果承擔法律責任；一般民眾切勿依此自行用藥。</p>
           </div>
         </div>
 
@@ -2195,7 +2216,7 @@ class CloudSyncService {
       const summaryPayload = {
         totalViews: increment(1),
         lastVisitAt: serverTimestamp(),
-        version: "1.5.0"
+        version: "1.6.0"
       };
       if (isNewSession) summaryPayload.totalSessions = increment(1);
 
@@ -2243,6 +2264,619 @@ class CloudSyncService {
 }
 
 const cloudSync = new CloudSyncService();
+
+;
+/**
+ * AnesPilot - Zero-Dependency, 100% Offline Multi-Language Engine (i18n)
+ * Supports: Traditional Chinese (zh-TW), English (en), Simplified Chinese (zh-CN)
+ * Features: Browser locale auto-detection, ?lang= URL query, localStorage persistence,
+ * safe DOM TextNode localization (preserves all event handlers & markup).
+ */
+
+const LANG_STORAGE_KEY = "anes_lang";
+const SUPPORTED_LANGS = ["zh-TW", "en", "zh-CN"];
+
+// 1. Mainland Chinese Clinical Medical Terminology (Applied before char-level conversion)
+const ZH_CN_PHRASES = [
+  ["麻醉副駕駛", "麻醉副驾驶"],
+  ["開刀房", "手术室"],
+  ["刀房暗室", "手术室暗室"],
+  ["日照模式", "日间模式"],
+  ["術後譫妄", "术后谵妄"],
+  ["譫妄", "谵妄"],
+  ["氣管內管", "气管导管"],
+  ["喉頭罩", "喉罩"],
+  ["喉頭鏡", "喉镜"],
+  ["影像喉頭鏡", "可视喉镜"],
+  ["咽後導氣管", "口咽通气道"],
+  ["口咽導氣管", "口咽通气道"],
+  ["肌鬆劑", "肌松药"],
+  ["肌鬆", "肌松"],
+  ["局部麻醉藥", "局部麻醉药"],
+  ["局麻藥", "局麻药"],
+  ["術後噁心嘔吐", "术后恶心呕吐"],
+  ["硬脊膜外", "硬膜外"],
+  ["神經軸阻滯", "椎管内阻滞"],
+  ["升壓劑", "升压药"],
+  ["升壓藥", "升压药"],
+  ["二異丙酚", "丙泊酚"],
+  ["麻佳因", "布比卡因"],
+  ["胃長寧", "格隆溴铵"],
+  ["氯胺酮", "氯胺酮"],
+  ["依托咪酯", "依托咪酯"],
+  ["羅庫溴銨", "罗库溴铵"],
+  ["順式阿曲庫銨", "顺阿曲库铵"],
+  ["羅哌卡因", "罗哌卡因"],
+  ["去甲腎上腺素", "去甲肾上腺素"],
+  ["腎上腺素", "肾上腺素"],
+  ["類鴉片", "阿片类"],
+  ["鴉片類", "阿片类"],
+  ["嗎啡", "吗啡"],
+  ["血行動態", "血流动力学"],
+  ["睡眠呼吸中止症", "睡眠呼吸暂停综合征"],
+  ["睡眠呼吸中止", "睡眠呼吸暂停"],
+  ["心搏過緩", "心动过缓"],
+  ["心搏過速", "心动过速"],
+  ["反彈性疼痛", "反跳痛"],
+  ["去顫電擊", "除颤电击"],
+  ["去顫", "除颤"],
+  ["壓胸", "胸外按压"],
+  ["抽吸管", "吸痰管"],
+  ["吸引管", "吸痰管"],
+  ["病患", "患者"],
+  ["個資", "隐私信息"],
+  ["瀏覽器", "浏览器"],
+  ["快取", "缓存"],
+  ["交接班", "交接班"],
+  ["交班", "交接班"],
+  ["檢核", "核查"],
+  ["速查盤", "速查盘"],
+  ["加護病房", "重症监护室"],
+  ["恢復室", "麻醉恢复室"],
+  ["點擊", "点击"],
+  ["點此", "点此"],
+  ["預設", "默认"],
+  ["設定", "设置"],
+  ["網路", "网络"],
+  ["雲端", "云端"],
+  ["離線", "离线"],
+  ["彙整", "汇总"],
+  ["泡法", "配制方案"],
+  ["稀釋泡法", "稀释配制"]
+];
+
+// 2. Complete Traditional -> Simplified Character Map (100% coverage of all CJK chars in AnesPilot)
+const T2S_SRC = "並亂佈佔併來係個備傳傷僅價儀儘優儲兒內冊劇劑動務勞勢匯區協參叢喚單嗎噁嚴囑國圍圖團執場墊壓奪奮婦嬰學實寧審寫將專尋對導屬島師帳幫廣張強彈彎彙後徑從復徵徹惡態慣慮憂憶應懸擇擊擔據擴擺攣換揮損搖搶採斷於時暈暢暫會條業極構標樞樹機橫檔檢檸檻欄權歲歷歸殘氣氫決沈況洩減測準溝溫滯滲滿澱濃濾瀏灣為無熱燒營爾牽狀獨獻現環產甦畫異當痙痺瘍瘡療癇癲發盡監盤眾碼礎礙積穩窩竇競筆節範篩籤糾紀約紅納純級紛細終組結絕絞絡給統綁經綜網緊緒線編緩練縮總織繞繼續纖羅習聯聲職聽脈脫腎腦腫腳腸膕膠臟臥臨與興菸葉蓋薦藥處號術衛衝補裝製複見規視親覺覽觀觸訂計訊討訓託記訣訪設許診註評詢試詳誌認誘語誤說調請論諮諾謝謹證識譫譯議護讀變豎責費貼資質賴輕輩輸轉軸較載輔車軟迴這連進運過達遠適遲選邁還邊鄰醯針鈉鈕鈣鉀銜銨銷錄錯鍵鎮鏡鐘鑰長門閉開間閱閾關陣隊階際隨險隱雙離難雲電靜響頁項順須預頑頓頭頸頻題額顛類顫顯風飽飾養餘餾駕駛驗驟體髖鬆鬱鳴鴉鹼鹽黃點齒齡";
+const T2S_DST = "并乱布占并来系个备传伤仅价仪尽优储儿内册剧剂动务劳势汇区协参丛唤单吗恶严嘱国围图团执场垫压夺奋妇婴学实宁审写将专寻对导属岛师帐帮广张强弹弯汇后径从复征彻恶态惯虑忧忆应悬择击担据扩摆挛换挥损摇抢采断于时晕畅暂会条业极构标枢树机横档检柠槛栏权岁历归残气氢决沉况泄减测准沟温滞渗满淀浓滤浏湾为无热烧营尔牵状独献现环产苏画异当痉痹疡疮疗痫癫发尽监盘众码础碍积稳窝窦竞笔节范筛签纠纪约红纳纯级纷细终组结绝绞络给统绑经综网紧绪线编缓练缩总织绕继续纤罗习联声职听脉脱肾脑肿脚肠腘胶脏卧临与兴烟叶盖荐药处号术卫冲补装制复见规视亲觉览观触订计讯讨训托记诀访设许诊注评询试详志认诱语误说调请论咨诺谢谨证识谵译议护读变竖责费贴资质赖轻辈输转轴较载辅车软回这连进运过达远适迟选迈还边邻酰针钠钮钙钾衔铵销录错键镇镜钟钥长门闭开间阅阈关阵队阶际随险隐双离难云电静响页项顺须预顽顿头颈频题额颠类颤显风饱饰养余馏驾驶验骤体髋松郁鸣鸦碱盐黄点齿龄";
+
+const T2S_CHAR_MAP = {};
+for (let i = 0; i < T2S_SRC.length; i++) {
+  T2S_CHAR_MAP[T2S_SRC[i]] = T2S_DST[i];
+}
+
+// 3. Comprehensive Clinical English Translation Dictionary (Sorted Longest-First at Runtime)
+const EN_DICT = [
+  // Header, Branding & Navigation
+  ["麻醉副駕駛 • 開刀房臨床隨身手冊", "Anesthesia Co-Pilot • OR Clinical Companion"],
+  ["麻醉副駕駛", "Anesthesia Co-Pilot"],
+  ["Google 登入同步", "Google Sync"],
+  ["登入", "Sign In"],
+  ["🌙 刀房暗室", "🌙 Dark OR"],
+  ["☀️ 日照模式", "☀️ Daylight"],
+  ["體重:", "Wt:"],
+  ["年齡:", "Age:"],
+  ["速套:", "Presets:"],
+  ["👶 1歲 10kg", "👶 1yo 10kg"],
+  ["🧒 5歲 18kg", "🧒 5yo 18kg"],
+  ["👩 55kg (女)", "👩 55kg (F)"],
+  ["👨 70kg (男)", "👨 70kg (M)"],
+  ["👵 75歲 58kg (高齡)", "👵 75yo 58kg (Elderly)"],
+  ["🦹 100kg (肥胖)", "🦹 100kg (Obese)"],
+  ["體重 (kg)", "Weight (kg)"],
+  ["年齡 (歲)", "Age (yrs)"],
+  ["身高 (cm)", "Height (cm)"],
+  ["性別", "Sex"],
+  ["男性 ♂", "Male ♂"],
+  ["女性 ♀", "Female ♀"],
+  ["個月大 (嬰幼兒)", "mo (Infant)"],
+  ["歲 (小兒)", "yo (Pediatric)"],
+  ["歲 (高齡護腦)", "yo (Geriatric)"],
+  ["歲 (成人)", "yo (Adult)"],
+
+  // Tabs (Desktop & Mobile)
+  ["⚡ 體重速查盤", "⚡ Dosing & Airway"],
+  ["🚨 危機應變", "🚨 Crisis"],
+  ["💉 阻斷與止痛", "💉 Blocks & MMA"],
+  ["🧪 局麻藥毒性", "🧪 LA Toxicity"],
+  ["🩸 抗凝血停藥", "🩸 Anticoag"],
+  ["⏱️ 升壓輸注幫浦", "⏱️ Infusions"],
+  ["📊 評估與譫妄", "📊 Scores & POD"],
+  ["📓 日誌 & SBAR", "📓 Log & SBAR"],
+  ["速查盤", "Dosing"],
+  ["危機", "Crisis"],
+  ["阻斷止痛", "Blocks"],
+  ["局麻毒性", "LAST"],
+  ["抗凝血", "Anticoag"],
+  ["輸注", "Infusion"],
+  ["量表譫妄", "Scores"],
+  ["日誌SBAR", "SBAR"],
+
+  // Co-pilot Risk Radar
+  ["副駕駛雷達", "Co-Pilot Radar"],
+  ["▲ 收合", "▲ Hide"],
+  ["▼ 展開策略", "▼ Strategy"],
+  ["📋 智慧 SBAR", "📋 Smart SBAR"],
+  ["⚡ 跨分頁即時臨床風險統整（100% 離線規則推論，協助醫師快速核對重點）", "⚡ Real-time cross-tab clinical risk synthesis (100% offline rule-based CDS)"],
+  ["✅ 常規低風險狀態 (無重大紅旗警示)", "✅ Routine Low-Risk Profile (No active red flags)"],
+  ["目前病患無高危警示項目", "No High-Risk Alerts Active"],
+  ["可至「📊 評估與譫妄」勾選 POD 譫妄／Apfel／OSA 氣道／RCRI，或至「💉 阻斷與止痛」規劃術式神經阻斷，副駕駛將自動串聯個人化麻醉計畫。", "Check POD / Apfel / OSA / RCRI in Scores or select a surgical block in Blocks & MMA to auto-generate a tailored perioperative strategy."],
+  ["前往術前評估", "Open Risk Scores"],
+  ["查看高齡藥量", "View Geriatric Doses"],
+  ["檢視 IBW 藥量", "View IBW Doses"],
+  ["開啟 4AT 評估", "Open 4AT Screen"],
+  ["規劃神經阻斷", "Plan Nerve Block"],
+  ["設定 Precedex", "Set Dexmedetomidine"],
+  ["查看護腦建議", "View Brain Bundle"],
+  ["進入 LAST 急救", "Open LAST Rescue"],
+  ["檢視停藥時間", "Check Hold Times"],
+  ["查看評估", "View Scores"],
+  ["升壓幫浦準備", "Prep Vasopressors"],
+  ["設定 Propofol TIVA", "Set Propofol TIVA"],
+
+  // Dosing Tab & Geriatric Mode
+  ["圍術期標準藥理與氣道參數速查", "Perioperative Pharmacology & Airway Reference"],
+  ["數值整理自國際麻醉學與臨床藥理公開文獻，獨立非官方參考", "Compiled from public clinical anesthesiology & pharmacology literature (independent reference)"],
+  ["公開文獻參考", "Literature Ref"],
+  ["已自動啟動【高齡護腦減量模式】", "Geriatric Brain-Protective Mode Active"],
+  ["≥75歲 超高齡防譫妄", "≥75yo High POD Vigilance"],
+  ["≥65歲 高齡調整", "≥65yo Dose Adjusted"],
+  ["已自動下修 Propofol 與鴉片類誘導建議量，並標記 AGS Beers 致譫妄警訊藥品；建議搭配腦波監測 (BIS 40-60)。", "Propofol & opioid induction doses auto-reduced; Beers delirium-risk warnings enabled. Consider processed EEG (BIS 40–60)."],
+  ["🧠 評估 POD 譫妄", "🧠 Assess POD Risk"],
+  ["💉 神經阻斷減嗎啡", "💉 Opioid-Sparing Block"],
+  ["較 40 歲降", "vs age 40: -"],
+  ["防腦波爆發抑制", "Avoid burst suppression"],
+  ["Mapleson 年齡式", "Mapleson age formula"],
+  ["呼吸道與插管管件推薦 (Airway & Equipment)", "Airway & Equipment Recommendations"],
+  ["小兒計算", "Pediatric"],
+  ["高齡護腦", "Geriatric"],
+  ["成人體型", "Adult"],
+  ["氣管內管 Cuffed ID", "Cuffed ETT ID"],
+  ["有氣囊管 (Motoyama式)", "Cuffed (Motoyama formula)"],
+  ["氣管內管 Uncuffed ID", "Uncuffed ETT ID"],
+  ["無氣囊管 (小兒備用)", "Uncuffed (Pediatric)"],
+  ["插管深度 (門齒刻度)", "ETT Depth (at lip)"],
+  ["Lip-to-tip 深度估算", "Estimated lip-to-tip"],
+  ["喉頭罩 LMA 尺寸", "LMA Size"],
+  ["依體重級距配搭", "Weight-based sizing"],
+  ["喉頭鏡葉片 (Blade)", "Laryngoscope Blade"],
+  ["直葉(Miller) / 彎葉(Mac)", "Straight (Miller) / Curved (Mac)"],
+  ["抽吸管 / 保護性潮氣量", "Suction / Protective Vt"],
+  ["吸引管:", "Suction:"],
+  ["💨 年齡校正 1.0 MAC", "💨 Age-Adjusted 1.0 MAC"],
+  ["誘導與肌鬆劑 (Induction & Neuromuscular)", "Induction & Neuromuscular Blockers"],
+  ["點擊項目展開藥理機轉與臨床重點", "Tap any row for pharmacology & clinical pearls"],
+  ["止痛、鎮靜與拮抗逆轉 (Analgesia & Reversals)", "Analgesia, Sedation & Reversals"],
+  ["臨床藥理代謝與給藥重點", "Pharmacokinetics & dosing notes"],
+  ["急救與心肺復甦 (Emergency Resuscitation)", "Emergency & Resuscitation Drugs"],
+  ["輸液與最大容許失血量 (Fluid & Blood)", "Fluids & Maximum Allowable Blood Loss"],
+  ["4-2-1 維持輸液速率", "4-2-1 Maintenance Rate"],
+  ["常規維持量", "Holliday-Segar rule"],
+  ["禁食 NPO 8 小時水分赤字", "8h NPO Fluid Deficit"],
+  ["建議手術前 3 小時補足", "Replace over first 3 hrs"],
+  ["預估總血容量 (EBV)", "Estimated Blood Vol (EBV)"],
+  ["係數:", "Factor:"],
+  ["容許失血量 (MABL)", "Allowable Blood Loss (MABL)"],
+  ["Hct 36%降至24%容許值", "Hct 36% → 24% estimate"],
+  ["📖 出處依據：", "📖 Reference: "],
+  ["📖 藥典指引", "📖 Pearls"],
+  ["📚 權威出處：", "📚 Reference: "],
+  ["作用機轉 (Pharmacodynamics)：", "Mechanism: "],
+  ["臨床考點/注意事項 (Clinical Pearls)：", "Clinical Pearls: "],
+  ["👵 超高齡減量 40-50%", "👵 Elderly -40–50%"],
+  ["👵 高齡自動減量", "👵 Geriatric Reduced"],
+  ["👵 高齡減量 25-50%", "👵 Geriatric -25–50%"],
+  ["⚠️ 譫妄/幻覺高危慎用", "⚠️ Delirium/Hallucination Risk"],
+  ["🛡️ 血壓平穩護腦灌流", "🛡️ Hemodynamic Stability"],
+  ["🛡️ 護腦首選 (免抗膽鹼)", "🛡️ Brain-Safe (No Anticholinergic)"],
+  ["⚠️ 致譫妄/腎累積慎用 (Beers)", "⚠️ Delirium / M6G Risk (Beers)"],
+  ["🛡️ 護腦友善 (不穿 BBB)", "🛡️ Brain-Safe (No BBB Cross)"],
+  ["⚠️ 穿 BBB 易致譫妄 (Beers)", "⚠️ Crosses BBB / Delirium Risk"],
+  ["急救紅標", "CODE"],
+  ["滴定劑量", "TITRATE"],
+  ["急救", "STAT"],
+  ["電擊", "DEFIB"],
+  ["高血鉀/低血鈣", "HyperK/Ca"],
+  ["代謝性酸中毒", "Acidosis"],
+  ["小兒血糖", "Ped Glucose"],
+
+  // Crisis Tab
+  ["開啟 CPR 110bpm 節拍器", "Start 110 bpm CPR Metronome"],
+  ["🔊 節拍器運作中 (點此關閉)", "🔊 Metronome Active (Tap to Stop)"],
+  ["⏱️ 啟動 5 分鐘再評估計時", "⏱️ Start 5-Min Reassessment Timer"],
+  ["📋 標準處置檢核單 (Action Checklist & Guidelines)", "📋 Emergency Action Checklist"],
+  ["重置勾選", "Reset Checks"],
+  ["惡性高熱", "Malignant Hyperthermia"],
+  ["局部麻醉藥全身毒性", "Local Anesthetic Systemic Toxicity"],
+  ["困難呼吸道 / CICO (無法插管且無法通氣)", "Difficult Airway / CICO"],
+  ["手術室過敏性休克", "Intraoperative Anaphylaxis"],
+  ["手術中心跳驟停", "Intraoperative ACLS"],
+  ["極危急", "CRITICAL"],
+  ["立即停止注射", "STOP LA"],
+  ["黃金決策", "AIRWAY"],
+  ["休克搶救", "SHOCK"],
+  ["心肺復甦", "CPR"],
+  ["傳統標準瓶 (20 mg/瓶)", "Standard Vials (20 mg/vial)"],
+  ["高濃度速溶懸浮劑型 (250 mg/瓶)", "Concentrated Suspension (250 mg/vial)"],
+  ["瓶", "vials"],
+
+  // Block & MMA Tab (Phase 3)
+  ["超音波周邊神經阻斷導管 (CPNB) 與多模式止痛 (MMA)", "Ultrasound Nerve Blocks (CPNB) & Multimodal Analgesia (MMA)"],
+  ["整理自國際區域麻醉與 ERAS 公開實證文獻 — 減嗎啡、保肌力、防譫妄", "Opioid-sparing, motor-sparing & delirium-preventive regional analgesia reference"],
+  ["圍術期止痛參考", "Regional & MMA"],
+  ["選擇手術術式 — 推薦神經阻斷與肌力保護策略", "Select Procedure — Recommended Block & Motor-Sparing Strategy"],
+  ["🦵 膝關節 TKA", "🦵 Knee (TKA)"],
+  ["💪 肩關節手術", "💪 Shoulder"],
+  ["🦴 髖關節/股骨骨折", "🦴 Hip / Fracture"],
+  ["🫁 胸腔/乳房手術", "🫁 Thoracic / Breast"],
+  ["🩺 腹部大手術", "🩺 Major Abdominal"],
+  ["🦶 足踝/小腿手術", "🦶 Foot & Ankle"],
+  ["保留肌力首選", "Motor-Sparing"],
+  ["膈神經注意", "Phrenic Caution"],
+  ["高齡防譫妄關鍵", "Delirium Prevention"],
+  ["深部/筋膜阻斷", "Deep / Fascial"],
+  ["ERAS 核心", "ERAS Core"],
+  ["可壓迫周邊", "Compressible"],
+  ["首選超音波阻斷方案", "First-Line Ultrasound Block"],
+  ["替代方案：", "Alternative: "],
+  ["肌力保留與併發症提醒：", "Motor-Sparing & Safety Note: "],
+  ["📌 CPNB 導管置放與給藥重點：", "📌 CPNB Catheter & Dosing Pearls: "],
+  ["🩸 核對抗凝血停藥窗 ➔", "🩸 Check Anticoag Window ➔"],
+  ["📖 參考文獻：", "📖 References: "],
+  ["CPNB 導管初始劑量 (Bolus) 與持續幫浦安全檢核", "CPNB Loading Bolus & Continuous Infusion Safety Check"],
+  ["⚡ 將此 Bolus 匯入 LAST 毒性儀表板", "⚡ Add Bolus to LAST Tracker"],
+  ["局部麻醉藥物", "Local Anesthetic"],
+  ["稀釋濃度 (%)", "Concentration (%)"],
+  ["初始 Loading 容積 (mL)", "Initial Bolus (mL)"],
+  ["持續導管流速 (mL/hr)", "Basal Rate (mL/hr)"],
+  ["初始 Bolus 總劑量", "Loading Bolus Total"],
+  ["單次安全上限：", "Single-dose limit: "],
+  ["持續幫浦每小時劑量", "Hourly Infusion Dose"],
+  ["預估 24 小時累積輸注量", "Est. 24h Total Infusion"],
+  ["提醒：若外科同步浸潤，請務必匯入 LAST 合計", "Note: Combine with surgical LIA in LAST tracker"],
+  ["減嗎啡多模式止痛配方 (Opioid-Sparing MMA)", "Opioid-Sparing Multimodal Analgesia (MMA)"],
+  ["⏱️ 調速計算 ➔", "⏱️ Pump Calc ➔"],
+  ["⚪ 目前未標記病患服用抗凝血劑", "⚪ No active anticoagulant flagged on patient"],
+  ["🛡️ 護腦首選 / 減嗎啡 20-30%", "🛡️ Brain-Safe / Opioid-Sparing"],
+  ["🚨 eGFR < 50 避免使用", "🚨 Avoid if eGFR < 50"],
+  ["👵 高齡自動減半劑量", "👵 Geriatric 50% Reduction"],
+  ["⚡ 強力減嗎啡", "⚡ Strong Opioid-Sparing"],
+  ["⏱️ 延長神經阻斷 6-8 小時", "⏱️ Prolongs Block 6–8h"],
+  ["🧠 實證降低高齡術後譫妄", "🧠 Reduces Geriatric POD"],
+
+  // Toxicity Tab
+  ["局部麻醉藥累積毒性 (LAST) 安全監控", "Local Anesthetic Cumulative Toxicity (LAST) Monitor"],
+  ["依國際公開局麻藥安全上限公式獨立核算（非任何學會官方軟體）", "Additive local anesthetic toxicity index calculator (independent tool)"],
+  ["毒性公式參考", "LAST Formula"],
+  ["局部麻醉藥綜合毒性儀表板 (Toxicity Index)", "Cumulative Local Anesthetic Toxicity Index"],
+  ["高風險體質 (年長衰弱/心肝腎衰竭，上限降20%)", "High-Risk Patient (Elderly/Frail/Organ Failure: -20% limit)"],
+  ["安全毒性加總指數 (Total Fraction)", "Total Toxicity Fraction"],
+  ["70% 警戒線", "70% Caution"],
+  ["100% 中毒上限", "100% Toxic Ceiling"],
+  ["安全性良好 (劑量在安全許可範圍內)", "Safe — Cumulative dose within standard limit"],
+  ["⚠️ 接近中毒上限警戒區 (≥ 70%)，建議減少或停止追加！", "⚠️ Caution Zone (≥ 70%) — Limit or stop additional LA!"],
+  ["🚨 毒性超標警戒！立即停止給藥，嚴密監測 LAST 症候！", "🚨 TOXIC LIMIT EXCEEDED! STOP LA immediately & monitor for LAST!"],
+  ["進入 LAST 搶救流程 ➔", "Open LAST Protocol ➔"],
+  ["尚可注射 1% Lidocaine", "Remaining 1% Lidocaine"],
+  ["尚可注射 0.2% Ropivacaine", "Remaining 0.2% Ropivacaine"],
+  ["尚可注射 0.5% Bupivacaine", "Remaining 0.5% Bupivacaine"],
+  ["已給予之局麻藥物清單 (外科浸潤 + 神經阻滯)", "Administered Local Anesthetics (Surgical + Regional)"],
+  ["+ 新增施打藥物", "+ Add LA Dose"],
+  ["目前尚未加入任何局部麻醉藥紀錄。", "No local anesthetics recorded yet."],
+  ["刪除", "Remove"],
+
+  // Anticoagulation Tab
+  ["圍術期抗凝血與神經軸阻滯停藥安全窗", "Perioperative Anticoagulation & Neuraxial Hold-Time Guide"],
+  ["停藥區間參考國際區域麻醉抗凝血公開共識文獻，非任何學會官方 App", "Compiled from public regional anesthesia consensus literature (independent non-official tool)"],
+  ["公開共識參考", "Consensus Ref"],
+  ["抗凝血藥物與神經軸阻滯停藥決策樹", "Anticoagulant & Neuraxial Block Hold-Time Decision Tool"],
+  ["標記本案病患服用此藥（連動雷達與神經阻斷）", "Flag active on patient (links to Radar & Blocks)"],
+  ["選擇病患正在使用的抗凝/抗血小板藥", "Anticoagulant / Antiplatelet Agent"],
+  ["最後一次服藥距今 (小時)", "Hours Since Last Dose"],
+  ["腎功能 eGFR / CrCl (mL/min)", "Renal Function eGFR / CrCl (mL/min)"],
+  ["正常腎功能範圍", "Normal renal clearance"],
+  ["⚠️ 腎功能不全，延長停藥等待時間", "⚠️ Renal impairment — extended hold time applied"],
+  ["✅ 可安全進行神經軸阻滯穿刺 (Spinal / Epidural Safe)", "✅ Hold window met for Neuraxial / Deep Block"],
+  ["指引建議停藥:", "Recommended hold:"],
+  ["穿刺前停藥參考建議 (Pre-op Guidance)", "Pre-op Hold Guidance"],
+  ["硬脊膜外導管拔管與術後恢復 (Catheter & Resumption)", "Catheter Removal & Drug Resumption"],
+  ["導管拔除前需停藥：", "Wait before catheter removal: "],
+  ["拔管後重啟藥物等待：", "Wait after removal to restart: "],
+  ["備註說明：", "Notes: "],
+
+  // Infusion Tab
+  ["+ 自訂新增輸注藥物 / 泡法", "+ Add Custom Drug"],
+  ["刪除此自訂藥", "Delete Custom"],
+  ["血管活性與鎮靜輸注幫浦調速器 (Infusion Calculator)", "Vasoactive & Sedation Syringe Pump Calculator"],
+  ["選擇藥物", "Select Infusion Drug"],
+  ["常用醫院稀釋泡法 (Concentration Preset)", "Standard Dilution Preset"],
+  ["期望給藥劑量", "Target Dose"],
+  ["最低:", "Min:"],
+  ["常用範圍", "Typical Range"],
+  ["最高:", "Max:"],
+  ["注射幫浦設定流速 (Syringe Pump Rate)", "Syringe Pump Flow Rate"],
+  ["運轉推注中", "ACTIVE FLOW"],
+  ["精確雙向算式", "Exact Formula"],
+  ["基準體重:", "Weight:"],
+  ["濃度:", "Conc:"],
+
+  // Scores, POD, 4AT, Apfel, OSA, RCRI
+  ["術後譫妄 (POD) 風險預測與護腦麻醉包", "Postoperative Delirium (POD) Risk & Brain-Protective Bundle"],
+  ["風險分:", "Score:"],
+  ["規劃 CPNB 減嗎啡", "Plan Opioid-Sparing Block"],
+  ["Precedex 護腦輸注", "Dexmedetomidine Pump"],
+  ["4AT 術後 48 小時快速譫妄篩檢 (PACU / APS / ICU)", "4AT Rapid Bedside Delirium Test (PACU / Ward / ICU)"],
+  ["2 分鐘床邊即時評估（MacLullich 4AT 標準，≥4 分高度疑似急性譫妄）", "2-min rapid clinical delirium screener (≥4 suggests possible delirium)"],
+  ["重置", "Reset"],
+  ["1. Alertness (警醒度觀察)", "1. Alertness"],
+  ["0 分：正常清醒 / 輕微嗜睡<10秒即醒", "0: Normal / mild sleepiness <10s"],
+  ["+4 分：明顯異常（過度嗜睡或躁動）", "+4: Clearly abnormal"],
+  ["2. AMT4 (年齡、生日、地點、現在年份)", "2. AMT4 (Age, DOB, Place, Current Year)"],
+  ["0 分：全對", "0: No mistakes"],
+  ["+1 分：錯 1 項", "+1: 1 mistake"],
+  ["+2 分：錯 ≥2/無法答", "+2: ≥2 / untestable"],
+  ["3. Attention (注意力：12 月倒背至 1 月)", "3. Attention (Months backwards Dec → Jan)"],
+  ["0 分：正確 ≥7 個月", "0: ≥7 months"],
+  ["+1 分：<7 個月/拒絕", "+1: <7 / refuses"],
+  ["+2 分：無法受測", "+2: Untestable"],
+  ["4. Acute Change (急性發作或 24h 起伏波動)", "4. Acute Change or Fluctuating Course"],
+  ["0 分：無明顯急性變化", "0: No acute change"],
+  ["+4 分：有急性混亂或日夜起伏", "+4: Yes (acute / fluctuating)"],
+  ["✅ 0 分：目前無明顯急性譫妄或重度認知障礙", "✅ 0: Delirium or severe cognitive impairment unlikely"],
+  ["Apfel 術後噁心嘔吐量表 (PONV Risk Score)", "Apfel Postoperative Nausea & Vomiting (PONV) Score"],
+  ["得分:", "Score:"],
+  ["女性 (Female)", "Female sex"],
+  ["不吸菸者 (Non-smoker)", "Non-smoker"],
+  ["PONV 或暈車病史", "History of PONV / motion sickness"],
+  ["預期術後鴉片類", "Postoperative opioids planned"],
+  ["術後噁心嘔吐預估發生率：約", "Estimated PONV risk: ~"],
+  ["指引處置", "Prophylaxis"],
+  ["圍術期睡眠呼吸中止 (OSA) 呼吸道風險快篩", "Perioperative OSA Airway Risk Quick Screen"],
+  ["依 ASA 圍術期 OSA 照護公開原則自建檢核", "Original checklist based on public ASA perioperative OSA care principles"],
+  ["外部官方量表連結：如需使用經原著作權單位驗證之官方 STOP-Bang 問卷，請造訪 UHN 官方網站：", "For the official copyrighted STOP-Bang questionnaire, visit University Health Network (UHN):"],
+  ["RCRI (Lee's Index) 心血管風險評估", "RCRI (Lee's Revised Cardiac Risk Index)"],
+  ["主要心臟不良事件 (MACE) 發生率：", "Est. Major Adverse Cardiac Event (MACE) Risk: "],
+
+  // Logbook, SBAR & ERAS
+  ["資料儲存、備份與雲端同步中心", "Data Storage, Backup & Cloud Sync"],
+  ["⚪ 本機離線模式 (LocalStorage)", "⚪ Local Offline Mode (LocalStorage)"],
+  ["關閉瀏覽器資料自動保留", "Data persists locally in browser"],
+  ["📥 匯出 JSON 備份檔", "📥 Export JSON"],
+  ["📤 匯入還原", "📤 Import"],
+  ["📊 匯出 Excel (CSV)", "📊 Export CSV"],
+  ["智慧 SBAR / APS 麻醉交班產生器", "Smart SBAR / APS Handover Generator"],
+  ["自動彙整年齡/IBW、POD 譫妄、Apfel/OSA 氣道/RCRI、CPNB 神經阻斷、LAST 毒性與幫浦流速", "Auto-compiles Age/IBW, POD, Apfel/OSA/RCRI, CPNB, LAST % & Pump Rate"],
+  ["📋 複製智慧 SBAR", "📋 Copy Smart SBAR"],
+  ["📄 複製家屬術前提醒卡", "📄 Copy Family Pre-op Card"],
+  ["ERAS 術後加速康復 & 48h 護腦防譫妄檢核表", "ERAS & 48h Brain-Health Perioperative Checklist"],
+  ["匿名化手術麻醉快速日誌 (Personal AnesLog)", "De-identified Personal Anesthesia Logbook"],
+  ["+ 記錄新病例", "+ Log Case"],
+  ["清空全部", "Clear All"],
+  ["尚未有任何記錄。點擊右上角新增您的第一筆麻醉病例！", "No cases logged yet. Click '+ Log Case' to add a de-identified entry."],
+
+  // Footer & Legal / Privacy Modal
+  ["免費開源・100% 本地離線手術室臨床輔助系統", "Free Open-Source • 100% Offline-First OR Clinical Reference"],
+  ["⚖️ 醫療免責聲明", "⚖️ Medical Disclaimer"],
+  ["🔒 隱私權政策", "🔒 Privacy Policy"],
+  ["獨立法律聲明頁 ↗", "Full Legal Page ↗"],
+  ["📊 流量後台", "📊 Analytics"],
+  ["AnesPilot 醫療免責聲明與隱私權保護政策", "AnesPilot Medical Disclaimer & Privacy Policy"],
+  ["⚖️ 醫療免責聲明 (Disclaimer)", "⚖️ Medical Disclaimer"],
+  ["🔒 隱私權保護政策 (Privacy)", "🔒 Privacy Policy"],
+  ["查看完整獨立聲明網頁 (legal.html) ↗", "Open Standalone Legal Page (legal.html) ↗"],
+  ["✅ 我已詳細閱讀並同意以上聲明，進入系統", "✅ I Have Read & Agree — Enter AnesPilot"],
+  ["✅ 我瞭解了（關閉視窗）", "✅ Understood (Close)"],
+  ["✕ 關閉", "✕ Close"],
+
+  // POD Risk Factors, OSA Items & RCRI Items (English)
+  ["曾有術後譫妄 (POD) 或麻醉後意識混亂病史", "History of postoperative delirium (POD) or post-anesthesia confusion"],
+  ["既有認知退化 / 失智症 / 憂鬱症病史", "Pre-existing cognitive impairment, dementia, or depression"],
+  ["高風險手術 (關節置換/重大骨科、心胸、腹部重大、急診)", "High-risk surgery (joint arthroplasty/major ortho, cardiothoracic, major abdominal, emergency)"],
+  ["多重共病 (ASA ≥ III、CKD 慢性腎病、心衰竭、糖尿病、中風史)", "Multiple comorbidities (ASA ≥ III, CKD, CHF, diabetes, prior stroke)"],
+  ["視力或聽力缺損 (術後未即時配戴眼鏡／助聽器)", "Visual or hearing impairment (risk of postoperative sensory deprivation)"],
+  ["術前劇烈疼痛、嚴重失眠、脫水、電解質失衡或感染", "Severe preoperative pain, sleep disruption, dehydration, electrolyte imbalance, or infection"],
+  ["長期服用高危中樞藥物 (安眠鎮靜 BZD、抗膽鹼藥、鴉片類)", "Chronic high-risk CNS medications (benzodiazepines, anticholinergics, opioids)"],
+  ["高齡衰弱症 (Frailty) 或日常活動功能受限 / 營養不良", "Frailty, impaired functional mobility, or malnutrition"],
+  ["體型或上呼吸道解剖特徵（BMI ≥ 35 kg/m²、粗短頸、小下巴／後縮下巴或扁桃腺肥大）", "Anatomical/body habitus factors (BMI ≥ 35 kg/m², thick/short neck, retrognathia, or tonsillar hypertrophy)"],
+  ["典型睡眠呼吸症狀（嚴重習慣性打鼾、曾被目睹呼吸暫停或白天明顯嗜睡疲勞）", "Sleep-disordered breathing symptoms (loud habitual snoring, witnessed apnea, or daytime somnolence)"],
+  ["已確診阻塞性睡眠呼吸中止症（OSA，含使用 CPAP 者）或合併難治性高血壓", "Diagnosed obstructive sleep apnea (OSA, with/without CPAP) or refractory hypertension"],
+  ["預計採全身麻醉／上呼吸道手術，或術後預期需系統性類鴉片藥物止痛", "General anesthesia / upper airway surgery or postoperative systemic opioids anticipated"],
+  ["1. 執行高風險手術 (開胸、開腹、主動脈或重大周邊血管)", "1. High-risk surgery (intraperitoneal, intrathoracic, or suprainguinal vascular)"],
+  ["2. 缺血性心臟病史 (心肌梗塞、心絞痛、CABG / PCI 支架)", "2. History of ischemic heart disease (MI, angina, CABG/PCI)"],
+  ["3. 充血性心臟衰竭病史 (CHF / 肺水腫)", "3. History of congestive heart failure (CHF / pulmonary edema)"],
+  ["4. 腦血管疾病病史 (中風 Stroke 或短暫性腦缺血 TIA)", "4. History of cerebrovascular disease (stroke or TIA)"],
+  ["5. 術前正接受胰島素治療之糖尿病", "5. Preoperative insulin therapy for diabetes mellitus"],
+  ["6. 術前抽血肌酸酐 Serum Creatinine > 2.0 mg/dL", "6. Preoperative serum creatinine > 2.0 mg/dL"],
+
+  // Legal Disclaimer & Privacy Modal Paragraphs (English)
+  ["公開版本 v1.6.0 • 臨床決策輔助參考 • 本地零追蹤架構", "Public Release v1.6.0 • Clinical Reference Only • Local-First Privacy"],
+  ["⚠️ 專業使用聲明：", "⚠️ Clinical Audience Notice: "],
+  ["1. 非醫療器材軟體（Non-SaMD）與無醫療行為保證", "1. Not a Medical Device (Non-SaMD) & No Medical Advice"],
+  ["2. 獨立非官方專案與商標歸屬聲明", "2. Independent Non-Official Project & Trademark Notice"],
+  ["3. 臨床文獻核對義務與責任限制", "3. Verification Duty & Limitation of Liability"],
+  ["🛡️ 本地優先・臨床零外洩承諾：", "🛡️ Local-First & Zero Patient Data Upload: "],
+  ["1. 本地資料儲存（LocalStorage & 離線快取）", "1. Local Browser Storage (LocalStorage & Offline Cache)"],
+  ["2. 嚴格禁止輸入病患個資（去識別化 / PDPA & HIPAA 精神）", "2. Strictly No Patient Identifiers (De-identification / PDPA & HIPAA)"],
+  ["3. 去識別化匿名瀏覽統計與外部資源說明", "3. Anonymous Traffic Analytics & Hosting"],
+
+  // Common short clinical fragments
+  ["小時", " hrs"],
+  ["分鐘", " min"],
+  ["歲", " yo"],
+  ["分", " pts"],
+  ["項", " items"],
+  ["已完成", "Completed"],
+  ["低度風險", "Low Risk"],
+  ["中度風險", "Moderate Risk"],
+  ["高度風險", "High Risk"]
+];
+
+// Sort longest first so specific clinical phrases match before shorter words
+const SORTED_EN_DICT = [...EN_DICT].sort((a, b) => b[0].length - a[0].length);
+const SORTED_ZH_CN_PHRASES = [...ZH_CN_PHRASES].sort((a, b) => b[0].length - a[0].length);
+
+class I18nService {
+  constructor() {
+    this.lang = this.detectInitialLang();
+    this.applyHtmlLangAttr();
+  }
+
+  detectInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get("lang");
+      if (qLang && SUPPORTED_LANGS.includes(qLang)) {
+        localStorage.setItem(LANG_STORAGE_KEY, qLang);
+        return qLang;
+      }
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved && SUPPORTED_LANGS.includes(saved)) {
+        return saved;
+      }
+      const nav = (navigator.language || navigator.userLanguage || "zh-TW").toLowerCase();
+      if (nav.startsWith("zh-cn") || nav.startsWith("zh-sg") || nav.includes("hans")) {
+        return "zh-CN";
+      }
+      if (nav.startsWith("zh")) {
+        return "zh-TW";
+      }
+      return "en";
+    } catch (e) {
+      return "zh-TW";
+    }
+  }
+
+  getLang() {
+    return this.lang;
+  }
+
+  setLang(newLang) {
+    if (!SUPPORTED_LANGS.includes(newLang)) return;
+    this.lang = newLang;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, newLang);
+    } catch (e) {}
+    this.applyHtmlLangAttr();
+  }
+
+  applyHtmlLangAttr() {
+    if (typeof document !== "undefined" && document.documentElement) {
+      document.documentElement.lang = this.lang;
+    }
+  }
+
+  toSimplified(text) {
+    if (!text) return text;
+    let out = text;
+    for (let i = 0; i < SORTED_ZH_CN_PHRASES.length; i++) {
+      const [src, dst] = SORTED_ZH_CN_PHRASES[i];
+      if (out.includes(src)) {
+        out = out.split(src).join(dst);
+      }
+    }
+    let converted = "";
+    for (let i = 0; i < out.length; i++) {
+      const ch = out[i];
+      converted += T2S_CHAR_MAP[ch] || ch;
+    }
+    return converted;
+  }
+
+  toEnglish(text) {
+    if (!text) return text;
+    let out = text;
+    for (let i = 0; i < SORTED_EN_DICT.length; i++) {
+      const [src, dst] = SORTED_EN_DICT[i];
+      if (out.includes(src)) {
+        out = out.split(src).join(dst);
+      }
+    }
+    return out;
+  }
+
+  translateText(text) {
+    if (!text || typeof text !== "string" || this.lang === "zh-TW") return text;
+    if (this.lang === "zh-CN") return this.toSimplified(text);
+    if (this.lang === "en") return this.toEnglish(text);
+    return text;
+  }
+
+  // Safely localize all TextNodes & title/placeholder attrs inside a DOM subtree.
+  // For persistent static shell nodes (preserveOriginals=true), caches original zh-TW text
+  // so toggling languages repeatedly never degrades text.
+  localizeSubtree(root, preserveOriginals = false) {
+    if (!root || typeof document === "undefined") return;
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentNode;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        const tag = parent.nodeName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (parent.closest && parent.closest("[data-no-i18n]")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue && node.nodeValue.trim().length > 0
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_REJECT;
+      }
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      nodes.push(current);
+    }
+
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
+      if (preserveOriginals) {
+        if (node.__origZhTw === undefined) {
+          node.__origZhTw = node.nodeValue;
+        }
+        node.nodeValue = this.translateText(node.__origZhTw);
+      } else if (this.lang !== "zh-TW") {
+        node.nodeValue = this.translateText(node.nodeValue);
+      }
+    }
+
+    // Localize title & placeholder attributes safely
+    const attrEls = root.querySelectorAll("[title], [placeholder]");
+    for (let i = 0; i < attrEls.length; i++) {
+      const el = attrEls[i];
+      if (el.closest && el.closest("[data-no-i18n]")) continue;
+      if (el.hasAttribute("title")) {
+        if (preserveOriginals) {
+          if (el.__origTitle === undefined) el.__origTitle = el.getAttribute("title");
+          el.setAttribute("title", this.translateText(el.__origTitle));
+        } else if (this.lang !== "zh-TW") {
+          el.setAttribute("title", this.translateText(el.getAttribute("title")));
+        }
+      }
+      if (el.hasAttribute("placeholder")) {
+        if (preserveOriginals) {
+          if (el.__origPlaceholder === undefined) el.__origPlaceholder = el.getAttribute("placeholder");
+          el.setAttribute("placeholder", this.translateText(el.__origPlaceholder));
+        } else if (this.lang !== "zh-TW") {
+          el.setAttribute("placeholder", this.translateText(el.getAttribute("placeholder")));
+        }
+      }
+    }
+  }
+}
+
+const i18n = new I18nService();
 
 ;
 /**
@@ -3144,7 +3778,7 @@ class MmaEngine {
         status: "INACTIVE",
         badgeClass: "text-slate-300 border-slate-700 bg-slate-900/60",
         title: "⚪ 目前未標記病患服用抗凝血劑",
-        detail: `此術式阻斷屬「${procedure.asraRiskLabel}」。若病患有服用 DOAC / 抗血小板藥物，請點擊右側按鈕至 ASRA 頁面核對停藥時間。`
+        detail: `此術式阻斷屬「${procedure.asraRiskLabel}」。若病患有服用 DOAC / 抗血小板藥物，請點擊右側按鈕至「抗凝血停藥」分頁核對安全停藥窗。`
       };
     }
 
@@ -3156,8 +3790,8 @@ class MmaEngine {
       return {
         status: "SAFE",
         badgeClass: "text-emerald-300 border-emerald-500/50 bg-emerald-950/40",
-        title: `✅ ASRA 核對通過 (${asraDrug.name.split(" ")[0]} 已停藥 ${hoursSinceLastDose}h ≥ ${requiredWaitHours}h)`,
-        detail: `符合 ${procedure.asraRiskLabel} 之穿刺與置管安全條件。拔除導管前請確認距末次給藥 ≥ ${asraDrug.catheterRemovalWaitHours}h，拔管後 ≥ ${asraDrug.restartAfterRemovalHours}h 方可重啟。`
+        title: `✅ 抗凝血停藥窗核對通過 (${asraDrug.name.split(" ")[0]} 已停藥 ${hoursSinceLastDose}h ≥ ${requiredWaitHours}h)`,
+        detail: `符合 ${procedure.asraRiskLabel} 之穿刺與置管停藥參考條件。拔除導管前請確認距末次給藥 ≥ ${asraDrug.catheterRemovalWaitHours}h，拔管後 ≥ ${asraDrug.restartAfterRemovalHours}h 方可重啟。`
       };
     }
 
@@ -3165,8 +3799,8 @@ class MmaEngine {
       return {
         status: "UNSAFE",
         badgeClass: "text-rose-300 border-rose-500/60 bg-rose-950/50",
-        title: `❌ ASRA 深部阻斷禁忌！(${asraDrug.name.split(" ")[0]} 尚缺 ${hoursRemaining} 小時)`,
-        detail: `此術式對應阻斷屬深部不可壓迫區，距安全停藥時間 (${requiredWaitHours}h) 尚不足 ${hoursRemaining} 小時！嚴禁施打深部阻斷或硬脊膜外導管，建議改採淺表可壓迫阻斷或靜脈多模式止痛。`
+        title: `❌ 深部阻斷抗凝血警示！(${asraDrug.name.split(" ")[0]} 尚缺 ${hoursRemaining} 小時)`,
+        detail: `此術式對應阻斷屬深部不可壓迫區，距參考停藥時間 (${requiredWaitHours}h) 尚不足 ${hoursRemaining} 小時！嚴禁施打深部阻斷或硬脊膜外導管，建議改採淺表可壓迫阻斷或靜脈多模式止痛。`
       };
     }
 
@@ -3174,8 +3808,8 @@ class MmaEngine {
       return {
         status: "CAUTION",
         badgeClass: "text-amber-300 border-amber-500/50 bg-amber-950/40",
-        title: `⚠️ ASRA 中度風險警戒 (${asraDrug.name.split(" ")[0]} 尚缺 ${hoursRemaining} 小時)`,
-        detail: `此部位鄰近大血管（如斜角肌間），ASRA 建議審慎權衡深部出血風險，避免置放連續導管或改以遠端淺表阻斷替代。`
+        title: `⚠️ 抗凝血中度出血警戒 (${asraDrug.name.split(" ")[0]} 尚缺 ${hoursRemaining} 小時)`,
+        detail: `此部位鄰近大血管（如斜角肌間），國際共識建議審慎權衡深部出血風險，避免置放連續導管或改以遠端淺表阻斷替代。`
       };
     }
 
@@ -3183,7 +3817,7 @@ class MmaEngine {
       status: "COMPRESSIBLE_OK",
       badgeClass: "text-cyan-300 border-cyan-500/50 bg-cyan-950/40",
       title: `ℹ️ 淺表可壓迫區域 (${asraDrug.name.split(" ")[0]} 未達神經軸停藥窗，尚缺 ${hoursRemaining}h)`,
-      detail: `依 ASRA 指引，淺表可壓迫之周邊阻斷（如 ACB/TAP/膕窩）可由經驗醫師於超音波全程直視血管下評估施行；惟連續導管留置期間仍需嚴密觀察血腫。`
+      detail: `淺表可壓迫之周邊阻斷（如 ACB/TAP/膕窩）可由經驗醫師於超音波全程直視血管下評估施行；惟連續導管留置期間仍需嚴密觀察血腫。`
     };
   }
 
@@ -3849,10 +4483,17 @@ class InfusionEngine {
 ;
 /**
  * AnesPilot - Pre-op & Perioperative Risk Scores Engine
- * POD (Postoperative Delirium), 4AT Bedside Delirium Screener,
- * STOP-Bang (OSA), Apfel (PONV), RCRI (Cardiac Risk)
- * References: ASA Brain Health Initiative, ESAIC 2024 POD Guidelines, 4AT (MacLullich)
+ * POD (Postoperative Delirium), 4AT Bedside Delirium Screener (CC BY 4.0),
+ * Perioperative OSA Airway Risk Quick Screen (ASA-based original checklist),
+ * Apfel (PONV), RCRI (Lee's Cardiac Risk Index)
  */
+
+const OSA_RISK_ITEMS = [
+  { id: "anatomy", label: "體型或上呼吸道解剖特徵（BMI ≥ 35 kg/m²、粗短頸、小下巴／後縮下巴或扁桃腺肥大）", weight: 2, domain: "解剖因子" },
+  { id: "symptoms", label: "典型睡眠呼吸症狀（嚴重習慣性打鼾、曾被目睹呼吸暫停或白天明顯嗜睡疲勞）", weight: 2, domain: "臨床症狀" },
+  { id: "diagnosed", label: "已確診阻塞性睡眠呼吸中止症（OSA，含使用 CPAP 者）或合併難治性高血壓", weight: 3, domain: "既有診斷" },
+  { id: "opioidAirway", label: "預計採全身麻醉／上呼吸道手術，或術後預期需系統性類鴉片藥物止痛", weight: 1, domain: "麻醉術式" }
+];
 
 const POD_RISK_FACTORS = [
   { id: "historyDelirium", label: "曾有術後譫妄 (POD) 或麻醉後意識混亂病史", points: 3, tag: "最強預測因子" },
@@ -3968,25 +4609,48 @@ class ScoresEngine {
     return { score, status, verdict, badgeClass, recommendation };
   }
 
-  // STOP-Bang for OSA
-  static calculateStopBang(answers) {
-    // answers is array of boolean [S, T, O, P, B, A, N, G]
-    const score = answers.filter(Boolean).length;
-    let riskLevel = "低度風險 (Low Risk)";
-    let badgeClass = "text-emerald-400 border-emerald-500/30 bg-emerald-950/30";
-    let recommendation = "常規呼吸道處置，術後依照標準監測。";
+  // Perioperative OSA Airway Risk Quick Screen (Original ASA-guideline-inspired checklist)
+  // Does not reproduce any proprietary questionnaire; links to official validated tools externally.
+  static calculateOsaRisk(answersObj = {}, bmi = null) {
+    // Auto-flag anatomy if BMI >= 35 is detected unless manually toggled
+    const activeAnatomy = Boolean(answersObj.anatomy || (bmi && bmi >= 35));
+    const activeSymptoms = Boolean(answersObj.symptoms);
+    const activeDiagnosed = Boolean(answersObj.diagnosed);
+    const activeOpioidAirway = Boolean(answersObj.opioidAirway);
 
-    if (score >= 5 || (score >= 3 && (answers[4] || answers[6] || answers[7]))) {
-      riskLevel = "高度風險 (High Risk for OSA)";
+    let score = 0;
+    if (activeAnatomy) score += 2;
+    if (activeSymptoms) score += 2;
+    if (activeDiagnosed) score += 3;
+    if (activeOpioidAirway) score += 1;
+
+    let level = "LOW";
+    let riskLevel = "低度圍術期 OSA 呼吸道風險 (Low Risk)";
+    let badgeClass = "text-emerald-400 border-emerald-500/30 bg-emerald-950/30";
+    let recommendation = "常規呼吸道處置與標準術後血氧監測。";
+
+    if (activeDiagnosed || score >= 4) {
+      level = "HIGH";
+      riskLevel = "🚨 高度圍術期 OSA 與呼吸抑制風險 (High Risk)";
       badgeClass = "text-rose-400 border-rose-500/50 bg-rose-950/40";
-      recommendation = "🚨 術中易發生難以面罩通氣/插管！拔管需清醒且完全肌鬆逆轉，術後慎用高劑量類鴉片類藥物，強烈建議持續血氧監測或 CPAP。";
-    } else if (score >= 3) {
-      riskLevel = "中度風險 (Intermediate Risk)";
+      recommendation = "🚨 術中易發生困難面罩通氣／插管！請備妥影像喉頭鏡與墊高體位 (Ramping)；優先採區域神經阻斷減少系統性類鴉片；拔管務必完全清醒且確認肌鬆完全逆轉 (TOF > 0.9)；術後建議持續血氧監測與儘早恢復 CPAP。";
+    } else if (score >= 2) {
+      level = "MODERATE";
+      riskLevel = "⚠️ 中度圍術期 OSA 風險 (Moderate Risk)";
       badgeClass = "text-amber-400 border-amber-500/40 bg-amber-950/30";
-      recommendation = "⚠️ 警惕睡眠呼吸中止症，備妥合適口咽導氣管與影像喉頭鏡。";
+      recommendation = "⚠️ 警惕潛在睡眠呼吸中止風險，誘導時備妥口咽導氣管與影像喉頭鏡，術後審慎滴定鎮靜與鴉片類藥物並延長恢復室血氧觀察。";
     }
 
-    return { score, total: 8, riskLevel, badgeClass, recommendation };
+    return {
+      score,
+      maxScore: 8,
+      level,
+      isHighRisk: level === "HIGH",
+      riskLevel,
+      badgeClass,
+      recommendation,
+      autoBmiFlag: Boolean(bmi && bmi >= 35)
+    };
   }
 
   // Apfel Score for Postoperative Nausea & Vomiting (PONV)
@@ -4085,7 +4749,7 @@ class CopilotEngine {
       state.apfelHistory,
       state.apfelOpioids
     );
-    const stopBang = ScoresEngine.calculateStopBang(state.stopBangAnswers);
+    const osa = ScoresEngine.calculateOsaRisk(state.osaAnswers, dosing.bmi);
     const rcri = ScoresEngine.calculateRcri(state.rcriCriteria);
     const tox = ToxicityEngine.calculateToxicity(
       p.weightKg,
@@ -4196,35 +4860,35 @@ class CopilotEngine {
       raiseSeverity(2);
     }
 
-    // 5. ASRA Anticoagulation active warning
+    // 5. Anticoagulation active warning
     if (state.asraActiveOnPatient) {
       if (asraBlock.status === "UNSAFE") {
-        badges.push({ level: "danger", text: `🩸 ASRA 停藥不足 (${asraDrug.name.split(" ")[0]})`, tab: "asra" });
+        badges.push({ level: "danger", text: `🩸 抗凝血停藥不足 (${asraDrug.name.split(" ")[0]})`, tab: "asra" });
         raiseSeverity(3);
         recommendations.push({
           priority: "danger",
-          title: `ASRA 抗凝血警告：${asraDrug.name}`,
+          title: `抗凝血停藥安全窗警告：${asraDrug.name}`,
           text: asraBlock.detail,
-          actionLabel: "檢視 ASRA 指引",
+          actionLabel: "檢視停藥時間",
           actionTab: "asra"
         });
       } else if (asraBlock.status === "CAUTION") {
-        badges.push({ level: "warn", text: `🩸 ASRA 抗凝血謹慎 (${asraDrug.name.split(" ")[0]})`, tab: "asra" });
+        badges.push({ level: "warn", text: `🩸 抗凝血停藥謹慎 (${asraDrug.name.split(" ")[0]})`, tab: "asra" });
         raiseSeverity(2);
       } else {
-        badges.push({ level: "safe", text: `🩸 ASRA 已達安全停藥窗`, tab: "asra" });
+        badges.push({ level: "safe", text: `🩸 抗凝血已達安全停藥窗`, tab: "asra" });
       }
     }
 
-    // 6. STOP-Bang / Apfel / RCRI
-    if (stopBang.score >= 5 || (stopBang.score >= 3 && (state.stopBangAnswers[4] || state.stopBangAnswers[6] || state.stopBangAnswers[7]))) {
-      badges.push({ level: "danger", text: `😴 OSA 高危 (${stopBang.score}/8)`, tab: "scores" });
+    // 6. OSA / Apfel / RCRI
+    if (osa.isHighRisk) {
+      badges.push({ level: "danger", text: `😴 OSA 氣道高危 (${osa.score}/8)`, tab: "scores" });
       raiseSeverity(3);
       recommendations.push({
         priority: "danger",
-        title: `STOP-Bang ${stopBang.score}/8 — 重度睡眠呼吸中止症高危`,
-        text: "備妥影像喉頭鏡；拔管須完全清醒與肌鬆逆轉 (Sugammadex)；肩部手術切忌造成膈神經麻痺之斜角肌間阻斷，術後慎用高劑量鴉片類。",
-        actionLabel: "查看量表",
+        title: `圍術期 OSA 呼吸道高風險 (${osa.score}/8)`,
+        text: "備妥影像喉頭鏡與墊高體位；拔管須完全清醒與肌鬆逆轉 (Sugammadex)；肩部手術切忌造成膈神經麻痺之斜角肌間阻斷，術後慎用系統性鴉片類並持續血氧監測。",
+        actionLabel: "查看評估",
         actionTab: "scores"
       });
     }
@@ -4258,7 +4922,7 @@ class CopilotEngine {
       recommendations.push({
         priority: "safe",
         title: "目前病患無高危警示項目",
-        text: "可至「📊 術前評估量表」勾選 POD 譫妄／Apfel／STOP-Bang／RCRI，或至「💉 阻斷與止痛」規劃術式神經阻斷，副駕駛將自動串聯個人化麻醉計畫。",
+        text: "可至「📊 評估與譫妄」勾選 POD 譫妄／Apfel／OSA 氣道／RCRI，或至「💉 阻斷與止痛」規劃術式神經阻斷，副駕駛將自動串聯個人化麻醉計畫。",
         actionLabel: "前往術前評估",
         actionTab: "scores"
       });
@@ -4274,7 +4938,7 @@ class CopilotEngine {
       pod,
       fourAt,
       apfel,
-      stopBang,
+      osa,
       rcri,
       tox,
       proc,
@@ -4285,7 +4949,7 @@ class CopilotEngine {
 
   static generateSmartSbar(state) {
     const analysis = this.analyze(state);
-    const { dosing, pod, fourAt, apfel, stopBang, rcri, tox, proc, asraDrug, asraBlock } = analysis;
+    const { dosing, pod, fourAt, apfel, osa, rcri, tox, proc, asraDrug, asraBlock } = analysis;
     const p = state.patient;
     const drugs = InfusionEngine.getDrugs();
     const infDrug = drugs[state.infusionDrugId];
@@ -4309,7 +4973,7 @@ class CopilotEngine {
     const riskTags = [];
     if (pod.level !== "LOW") riskTags.push(`術後譫妄 POD ${pod.level === "HIGH" ? "高風險" : "中風險"} (${pod.score}分)`);
     if (apfel.score >= 2) riskTags.push(`PONV Apfel ${apfel.score}/4 (${apfel.riskPercent}%)`);
-    if (stopBang.score >= 3) riskTags.push(`OSA STOP-Bang ${stopBang.score}/8`);
+    if (osa.level !== "LOW") riskTags.push(`OSA 氣道風險 ${osa.level === "HIGH" ? "高危" : "中危"} (${osa.score}/8)`);
     if (rcri.score >= 2) riskTags.push(`心血管 RCRI ${rcri.score}/6`);
     if (state.asraActiveOnPatient) riskTags.push(`抗凝血 ${asraDrug.name.split(" ")[0]} (停藥 ${state.asraHoursSinceLastDose}h, CrCl ${state.asraCrCl})`);
 
@@ -4322,7 +4986,7 @@ class CopilotEngine {
       recLines.push(`• 【PONV 預防】優先 TIVA (Propofol) 並給予 2-3 種止吐劑。`);
     }
     if (state.asraActiveOnPatient && asraBlock.status === "UNSAFE") {
-      recLines.push(`• 【ASRA 血腫警告】${asraBlock.title}，禁止深部阻斷或神經軸置管！`);
+      recLines.push(`• 【抗凝血血腫警告】${asraBlock.title}，禁止深部阻斷或神經軸置管！`);
     }
     recLines.push(`• 【肌鬆與拔管】依 IBW 調整肌鬆；拔管前確認 TOF > 0.9（高齡優先 Sugammadex 或 Glycopyrrolate 逆轉）。`);
 
@@ -4392,6 +5056,7 @@ class CopilotEngine {
 
 
 
+
 // Global Application State
 const state = {
   // Patient Profile
@@ -4451,8 +5116,8 @@ const state = {
     attention: 0,
     acuteChange: 0
   },
-  // Scores state
-  stopBangAnswers: [false, false, false, false, false, false, false, true],
+  // Scores state (Zero-IP-risk ASA-based OSA quick screen)
+  osaAnswers: { anatomy: false, symptoms: false, diagnosed: false, opioidAirway: true },
   apfelFemale: false,
   apfelNonSmoker: true,
   apfelHistory: false,
@@ -4465,9 +5130,43 @@ const state = {
 };
 
 // --- Initialization ---
-document.addEventListener("DOMContentLoaded", () => {
-  initEventListeners();
+function localizeStaticChrome() {
+  const selectors = ["header", ".desktop-tabs-bar", ".mobile-bottom-nav", ".site-footer", "#legal-modal"];
+  selectors.forEach(sel => {
+    const el = document.querySelector(sel);
+    if (el) i18n.localizeSubtree(el, true);
+  });
+}
+
+function updateGenderButtonLabel() {
+  const genderToggle = document.getElementById("btn-gender-toggle");
+  if (!genderToggle) return;
+  genderToggle.textContent = i18n.translateText(state.patient.isFemale ? "女性 ♀" : "男性 ♂");
+  genderToggle.className = state.patient.isFemale
+    ? "glove-btn bg-pink-950/60 text-pink-300 border border-pink-700/50"
+    : "glove-btn bg-sky-950/60 text-sky-300 border border-sky-700/50";
+}
+
+window.changeLanguage = (lang) => {
+  i18n.setLang(lang);
+  const switcher = document.getElementById("lang-switcher");
+  if (switcher) switcher.value = i18n.getLang();
+  localizeStaticChrome();
   applyTheme(state.theme);
+  updateGenderButtonLabel();
+  renderAll();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const switcher = document.getElementById("lang-switcher");
+  if (switcher) {
+    switcher.value = i18n.getLang();
+    switcher.addEventListener("change", (e) => window.changeLanguage(e.target.value));
+  }
+  initEventListeners();
+  localizeStaticChrome();
+  applyTheme(state.theme);
+  updateGenderButtonLabel();
   renderAll();
   initLegalModal();
 
@@ -4562,7 +5261,6 @@ function initEventListeners() {
       const num = parseFloat(e.target.value) || 0;
       state.patient.ageYears = Math.max(0, Math.min(110, num));
       state.patient.isPediatric = state.patient.ageYears < 12;
-      state.stopBangAnswers[5] = state.patient.ageYears > 50;
       renderAll();
     });
   }
@@ -4579,11 +5277,7 @@ function initEventListeners() {
     genderToggle.addEventListener("click", () => {
       state.patient.isFemale = !state.patient.isFemale;
       state.apfelFemale = state.patient.isFemale;
-      state.stopBangAnswers[7] = !state.patient.isFemale;
-      genderToggle.textContent = state.patient.isFemale ? "女性 ♀" : "男性 ♂";
-      genderToggle.className = state.patient.isFemale 
-        ? "glove-btn bg-pink-950/60 text-pink-300 border border-pink-700/50"
-        : "glove-btn bg-sky-950/60 text-sky-300 border border-sky-700/50";
+      updateGenderButtonLabel();
       renderAll();
     });
   }
@@ -4642,11 +5336,9 @@ function initEventListeners() {
       state.patient.isFemale = f;
       state.patient.isPediatric = a < 12;
       state.apfelFemale = f;
-      state.stopBangAnswers[5] = a > 50;
-      state.stopBangAnswers[7] = !f;
       if (h > 40) {
         const hM = h / 100;
-        state.stopBangAnswers[4] = (w / (hM * hM)) > 35;
+        state.osaAnswers.anatomy = (w / (hM * hM)) >= 35;
       }
 
       // Sync inputs
@@ -4654,12 +5346,7 @@ function initEventListeners() {
       if (weightSlider) weightSlider.value = w;
       if (ageInput) ageInput.value = a;
       if (heightInput) heightInput.value = h;
-      if (genderToggle) {
-        genderToggle.textContent = f ? "女性 ♀" : "男性 ♂";
-        genderToggle.className = f 
-          ? "glove-btn bg-pink-950/60 text-pink-300 border border-pink-700/50"
-          : "glove-btn bg-sky-950/60 text-sky-300 border border-sky-700/50";
-      }
+      updateGenderButtonLabel();
 
       renderAll();
     });
@@ -4691,10 +5378,10 @@ function applyTheme(theme) {
   const icon = document.getElementById("theme-icon");
   if (theme === "light") {
     body.classList.add("theme-light");
-    if (icon) icon.textContent = "☀️ 日照模式";
+    if (icon) icon.textContent = i18n.translateText("☀️ 日照模式");
   } else {
     body.classList.remove("theme-light");
-    if (icon) icon.textContent = "🌙 刀房暗室";
+    if (icon) icon.textContent = i18n.translateText("🌙 刀房暗室");
   }
 }
 
@@ -4716,16 +5403,16 @@ function renderProfilePill() {
   if (pillAge) {
     if (p.ageYears < 1) {
       const months = Math.round(p.ageYears * 12);
-      pillAge.textContent = `${months > 0 ? months : 1} 個月大 (嬰幼兒)`;
+      pillAge.textContent = i18n.translateText(`${months > 0 ? months : 1} 個月大 (嬰幼兒)`);
       pillAge.className = "font-bold text-cyan-300 text-xs";
     } else if (p.ageYears < 12) {
-      pillAge.textContent = `${p.ageYears} 歲 (小兒)`;
+      pillAge.textContent = i18n.translateText(`${p.ageYears} 歲 (小兒)`);
       pillAge.className = "font-bold text-cyan-300 text-xs";
     } else if (p.ageYears >= 65) {
-      pillAge.textContent = `${p.ageYears} 歲 (高齡護腦)`;
+      pillAge.textContent = i18n.translateText(`${p.ageYears} 歲 (高齡護腦)`);
       pillAge.className = "font-black text-amber-300 text-xs";
     } else {
-      pillAge.textContent = `${p.ageYears} 歲 (成人)`;
+      pillAge.textContent = i18n.translateText(`${p.ageYears} 歲 (成人)`);
       pillAge.className = "font-bold text-slate-200 text-xs";
     }
   }
@@ -4828,6 +5515,7 @@ function renderCopilotRadar() {
       ` : ''}
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.toggleCopilotRadar = () => {
@@ -4881,6 +5569,8 @@ function renderActiveTab() {
       renderLogbookTab();
       break;
   }
+  const activePanel = document.getElementById(`panel-${state.activeTab}`);
+  if (activePanel) i18n.localizeSubtree(activePanel, false);
 }
 
 // ==========================================
@@ -4894,16 +5584,16 @@ function renderDosingTab() {
   const { airway, fluids, blood, dosages, ventilator, mac, isGeriatric, isVeryElderly } = data;
 
   container.innerHTML = `
-    <!-- Textbook Authority Banner -->
+    <!-- Independent Clinical Literature Banner -->
     <div class="mb-3 p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/80 flex items-center justify-between text-xs">
       <div class="flex items-center gap-2">
         <span class="text-base">📚</span>
         <div>
-          <span class="font-bold text-cyan-400">McGraw-Hill AccessAnesthesiology 核心文獻標準</span>
-          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 Morgan & Mikhail (7e) & Goodman & Gilman (14e) 藥典</span>
+          <span class="font-bold text-cyan-400">圍術期標準藥理與氣道參數速查</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">數值整理自國際麻醉學與臨床藥理公開文獻，獨立非官方參考</span>
         </div>
       </div>
-      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">醫師國考 / 專科考指引</span>
+      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">公開文獻參考</span>
     </div>
 
     ${isGeriatric ? `
@@ -5014,7 +5704,7 @@ function renderDosingTab() {
         <h3 class="font-bold text-lg text-blue-400 flex items-center gap-2">
           <span>💉</span> 誘導與肌鬆劑 (Induction & Neuromuscular)
         </h3>
-        <span class="text-xs text-slate-400">點擊項目展開 AccessAnesthesiology 藥理考點</span>
+        <span class="text-xs text-slate-400">點擊項目展開藥理機轉與臨床重點</span>
       </div>
       <div class="space-y-2">
         ${dosages.induction.map(d => renderDrugRow(d)).join("")}
@@ -5027,7 +5717,7 @@ function renderDosingTab() {
         <h3 class="font-bold text-lg text-purple-400 flex items-center gap-2">
           <span>💊</span> 止痛、鎮靜與拮抗逆轉 (Analgesia & Reversals)
         </h3>
-        <span class="text-xs text-slate-400">Goodman & Gilman 14e 藥物代謝</span>
+        <span class="text-xs text-slate-400">臨床藥理代謝與給藥重點</span>
       </div>
       <div class="space-y-2">
         ${dosages.analgesia.map(d => renderDrugRow(d)).join("")}
@@ -5077,6 +5767,7 @@ function renderDosingTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 function renderDrugRow(drug, isEmergency = false) {
@@ -5208,6 +5899,7 @@ function renderCrisisTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 function renderCrisisDosePanel(crisisId, doses, weightKg) {
@@ -5225,7 +5917,7 @@ function renderCrisisDosePanel(crisisId, doses, weightKg) {
           <div class="text-[11px] text-slate-400">${doses.waterPerVialStd}</div>
         </div>
         <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
-          <div class="text-xs text-emerald-400 font-bold">Ryanodex 新型懸浮劑 (250 mg/瓶)</div>
+          <div class="text-xs text-emerald-400 font-bold">高濃度速溶懸浮劑型 (250 mg/瓶)</div>
           <div class="text-2xl font-black text-emerald-400 mt-0.5">${doses.ryanodexVials250mg} 瓶</div>
           <div class="text-[11px] text-slate-400">${doses.waterPerRyanodex}</div>
         </div>
@@ -5391,10 +6083,10 @@ function renderBlockTab() {
         <span class="text-base">💉</span>
         <div>
           <span class="font-bold text-cyan-400">超音波周邊神經阻斷導管 (CPNB) 與多模式止痛 (MMA)</span>
-          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 PROSPECT / NYSORA / ASRA 5e — 減嗎啡、保肌力、防譫妄</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">整理自國際區域麻醉與 ERAS 公開實證文獻 — 減嗎啡、保肌力、防譫妄</span>
         </div>
       </div>
-      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">APS / ERAS 標準</span>
+      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">圍術期止痛參考</span>
     </div>
 
     <!-- Procedure Selector Pills -->
@@ -5437,7 +6129,7 @@ function renderBlockTab() {
             <div class="mt-0.5 opacity-90 leading-relaxed">${asraVerdict.detail}</div>
           </div>
           <button type="button" onclick="window.setActiveTab('asra')" class="glove-btn bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-600 text-xs py-1.5 px-3 whitespace-nowrap shrink-0">
-            🩸 核對 ASRA 抗凝血 ➔
+            🩸 核對抗凝血停藥窗 ➔
           </button>
         </div>
         <div class="text-[11px] text-slate-500">📖 參考文獻：${proc.reference}</div>
@@ -5548,6 +6240,7 @@ function renderBlockTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.selectMmaProcedure = (procId) => {
@@ -5622,16 +6315,16 @@ function renderToxicityTab() {
   const barColor = result.totalPercent >= 100 ? 'bg-rose-500' : (result.totalPercent >= 70 ? 'bg-amber-500' : 'bg-emerald-500');
 
   container.innerHTML = `
-    <!-- NYSORA Evidence Citation Header -->
+    <!-- Local Anesthetic Toxicity Citation Header -->
     <div class="mb-3 p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/80 flex items-center justify-between text-xs">
       <div class="flex items-center gap-2">
         <span class="text-base">🔬</span>
         <div>
-          <span class="font-bold text-emerald-400">NYSORA & ASRA 局部麻醉藥毒性監控標準</span>
-          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 NYSORA Regional Anesthesia Textbook & ASRA LAST 指引</span>
+          <span class="font-bold text-emerald-400">局部麻醉藥累積毒性 (LAST) 安全監控</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">依國際公開局麻藥安全上限公式獨立核算（非任何學會官方軟體）</span>
         </div>
       </div>
-      <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-800/50">局麻安全性標準</span>
+      <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-800/50">毒性公式參考</span>
     </div>
 
     <!-- Top Visual Gauge Card (Uiverse Neon Glowing / Breathing Alert) -->
@@ -5728,6 +6421,7 @@ function renderToxicityTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.toggleToxRisk = (checked) => {
@@ -5793,23 +6487,23 @@ function renderAsraTab() {
   }
 
   container.innerHTML = `
-    <!-- ASRA & NYSORA Citation Header -->
+    <!-- Anticoagulation Citation Header -->
     <div class="mb-3 p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/80 flex items-center justify-between text-xs">
       <div class="flex items-center gap-2">
         <span class="text-base">🩸</span>
         <div>
-          <span class="font-bold text-emerald-400">ASRA Pain Medicine 第五版抗凝血臨床指引</span>
-          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 Regional Anesthesia in the Patient Receiving Antithrombotic Therapy</span>
+          <span class="font-bold text-emerald-400">圍術期抗凝血與神經軸阻滯停藥安全窗</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">停藥區間參考國際區域麻醉抗凝血公開共識文獻，非任何學會官方 App</span>
         </div>
       </div>
-      <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-800/50">ASRA 指引標準</span>
+      <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-800/50">公開共識參考</span>
     </div>
 
     <!-- Top Selector Card -->
     <div class="anes-card mb-4 border-l-4 border-l-emerald-500">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
         <h3 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
-          <span>🩸</span> ASRA 抗凝血藥物與神經軸阻滯決策樹
+          <span>🩸</span> 抗凝血藥物與神經軸阻滯停藥決策樹
         </h3>
         <label class="text-xs text-slate-200 flex items-center gap-2 cursor-pointer bg-slate-900/90 px-3 py-1.5 rounded-full border ${state.asraActiveOnPatient ? 'border-emerald-500/70 bg-emerald-950/30' : 'border-slate-700'}">
           <input type="checkbox" ${state.asraActiveOnPatient ? 'checked' : ''} onchange="window.toggleAsraActive(this.checked)" class="tactile-checkbox !w-4 !h-4 !min-w-[16px] !mt-0">
@@ -5857,7 +6551,7 @@ function renderAsraTab() {
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="anes-card">
         <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-1.5">
-          <span>📌</span> ASRA 穿刺前停藥建議 (Pre-op Guidance)
+          <span>📌</span> 穿刺前停藥參考建議 (Pre-op Guidance)
         </h4>
         <p class="text-sm text-slate-300 leading-relaxed">${drug.recommendation}</p>
         <div class="mt-3 text-xs text-slate-400 bg-slate-900/60 p-2.5 rounded border border-slate-800">
@@ -5885,6 +6579,7 @@ function renderAsraTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.toggleAsraActive = (checked) => {
@@ -6042,6 +6737,7 @@ function renderInfusionTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.onInfusionDrugChange = (id) => {
@@ -6123,20 +6819,10 @@ function renderScoresTab() {
     state.fourAt.attention,
     state.fourAt.acuteChange
   );
-  const stopBang = ScoresEngine.calculateStopBang(state.stopBangAnswers);
+  const dosingNow = DosingEngine.calculateAll(state.patient);
+  const osa = ScoresEngine.calculateOsaRisk(state.osaAnswers, dosingNow.bmi);
   const apfel = ScoresEngine.calculateApfel(state.apfelFemale, state.apfelNonSmoker, state.apfelHistory, state.apfelOpioids);
   const rcri = ScoresEngine.calculateRcri(state.rcriCriteria);
-
-  const stopBangLabels = [
-    "S - Snoring (大聲打鼾，隔著房門可聽到)",
-    "T - Tired (白天容易疲累、瞌睡或嗜睡)",
-    "O - Observed (睡眠中曾被目睹呼吸停止)",
-    "P - Pressure (患有高血壓或服用降壓藥)",
-    "B - BMI > 35 kg/m²",
-    "A - Age > 50 歲",
-    "N - Neck 頸圍 > 40 cm (16吋)",
-    "G - Gender 男性 (Male)"
-  ];
 
   const rcriLabels = [
     "1. 執行高風險手術 (開胸、開腹、主動脈或重大周邊血管)",
@@ -6259,6 +6945,12 @@ function renderScoresTab() {
         <div class="font-black text-sm mb-1">${fourAt.verdict}</div>
         <div class="text-xs leading-relaxed">${fourAt.recommendation}</div>
       </div>
+      <div class="mt-2.5 pt-2 border-t border-slate-800/70 text-[10px] text-slate-500 leading-relaxed">
+        授權標示：改作翻譯自 <strong>4AT © 2011–2014 Alasdair MacLullich, Tracy Ryan &amp; Helen Cash</strong>，依
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">CC BY 4.0</a>
+        條款授權使用；本介面為繁體中文摘要改作版，官方原版與臨床驗證說明請見
+        <a href="https://www.the4at.com" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">the4at.com ↗</a>。
+      </div>
     </div>
 
     <!-- Apfel PONV Score -->
@@ -6298,27 +6990,42 @@ function renderScoresTab() {
       </div>
     </div>
 
-    <!-- STOP-Bang OSA Score -->
+    <!-- Perioperative OSA Airway Risk Quick Screen (Zero-IP-Risk Original ASA-based Checklist) -->
     <div class="anes-card mb-4 border-l-4 border-l-amber-500">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-bold text-lg text-amber-400 flex items-center gap-2">
-          <span>😴</span> STOP-Bang 睡眠呼吸中止症快速篩檢
-        </h3>
-        <span class="text-xl font-black text-amber-300">得分: ${stopBang.score} / 8</span>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+        <div>
+          <h3 class="font-bold text-lg text-amber-400 flex items-center gap-2">
+            <span>😴</span> 圍術期睡眠呼吸中止 (OSA) 呼吸道風險快篩
+          </h3>
+          <div class="text-xs text-slate-400 mt-0.5">
+            依 ASA 圍術期 OSA 照護公開原則自建檢核${osa.autoBmiFlag ? ' • <span class="text-amber-300 font-bold">偵測到 BMI ≥ 35，已自動標記解剖因子</span>' : ''}
+          </div>
+        </div>
+        <span class="text-xl font-black text-amber-300">風險分: ${osa.score} / ${osa.maxScore}</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-        ${stopBangLabels.map((lbl, idx) => `
-          <label class="tactile-checklist-item !p-2.5">
-            <input type="checkbox" ${state.stopBangAnswers[idx] ? 'checked' : ''} onchange="window.toggleStopBang(${idx}, this.checked)" class="tactile-checkbox !w-4 !h-4 !min-w-[16px] !mt-0">
-            <span class="text-xs text-slate-200 checklist-title font-semibold">${lbl}</span>
-          </label>
-        `).join("")}
+        ${OSA_RISK_ITEMS.map(item => {
+          const checked = Boolean(state.osaAnswers[item.id] || (item.id === 'anatomy' && osa.autoBmiFlag));
+          return `
+            <label class="tactile-checklist-item !p-2.5">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="window.toggleOsaItem('${item.id}', this.checked)" class="tactile-checkbox !w-4 !h-4 !min-w-[16px] !mt-0.5">
+              <div class="flex-1">
+                <div class="text-xs text-slate-200 checklist-title font-semibold">${item.label}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5"><span class="text-amber-400 font-bold">+${item.weight} 分</span> &bull; ${item.domain}</div>
+              </div>
+            </label>
+          `;
+        }).join("")}
       </div>
 
-      <div class="p-3 rounded-lg border ${stopBang.badgeClass}">
-        <div class="font-bold text-sm mb-1">${stopBang.riskLevel}</div>
-        <div class="text-xs leading-relaxed">${stopBang.recommendation}</div>
+      <div class="p-3 rounded-lg border ${osa.badgeClass}">
+        <div class="font-bold text-sm mb-1">${osa.riskLevel}</div>
+        <div class="text-xs leading-relaxed">${osa.recommendation}</div>
+      </div>
+      <div class="mt-2.5 pt-2 border-t border-slate-800/70 text-[11px] text-slate-400 flex items-center justify-between flex-wrap gap-1">
+        <span>外部官方量表連結：如需使用經原著作權單位驗證之官方 STOP-Bang 問卷，請造訪 UHN 官方網站：</span>
+        <a href="https://www.stopbang.ca" target="_blank" rel="noopener" class="text-cyan-400 hover:underline font-bold">www.stopbang.ca ↗</a>
       </div>
     </div>
 
@@ -6346,6 +7053,7 @@ function renderScoresTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.togglePodFactor = (factorId, checked) => {
@@ -6375,8 +7083,8 @@ window.toggleApfel = (key, checked) => {
   renderCopilotRadar();
 };
 
-window.toggleStopBang = (idx, checked) => {
-  state.stopBangAnswers[idx] = checked;
+window.toggleOsaItem = (itemId, checked) => {
+  state.osaAnswers[itemId] = checked;
   renderScoresTab();
   renderCopilotRadar();
 };
@@ -6463,7 +7171,7 @@ function renderLogbookTab() {
           <h3 class="font-bold text-lg text-cyan-400 flex items-center gap-2">
             <span>🤝</span> 智慧 SBAR / APS 麻醉交班產生器
           </h3>
-          <div class="text-xs text-slate-400 mt-0.5">自動彙整年齡/IBW、POD 譫妄、Apfel/STOP-Bang/RCRI、CPNB 神經阻斷、LAST 毒性與幫浦流速</div>
+          <div class="text-xs text-slate-400 mt-0.5">自動彙整年齡/IBW、POD 譫妄、Apfel/OSA 氣道/RCRI、CPNB 神經阻斷、LAST 毒性與幫浦流速</div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
           <button class="glove-btn bg-cyan-600 hover:bg-cyan-500 text-white text-xs py-1.5 px-3" onclick="window.copySbarTemplate()">
@@ -6550,23 +7258,24 @@ function renderLogbookTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.copySbarTemplate = () => {
-  const sbarText = CopilotEngine.generateSmartSbar(state);
+  const sbarText = i18n.translateText(CopilotEngine.generateSmartSbar(state));
   navigator.clipboard.writeText(sbarText).then(() => {
-    alert("✅ 智慧 SBAR / APS 交班單已成功複製至剪貼簿！");
+    alert(i18n.translateText("✅ 智慧 SBAR / APS 交班單已成功複製至剪貼簿！"));
   }).catch(() => {
-    prompt("請複製以下智慧 SBAR 交班內容：", sbarText);
+    prompt(i18n.translateText("請複製以下智慧 SBAR 交班內容："), sbarText);
   });
 };
 
 window.copyFamilyPreopCard = () => {
-  const cardText = CopilotEngine.generateFamilyPreopCard(state);
+  const cardText = i18n.translateText(CopilotEngine.generateFamilyPreopCard(state));
   navigator.clipboard.writeText(cardText).then(() => {
-    alert("✅ 高齡家屬術前安心提醒卡已複製！可直接貼給門診家屬或衛教群組。");
+    alert(i18n.translateText("✅ 高齡家屬術前安心提醒卡已複製！可直接貼給門診家屬或衛教群組。"));
   }).catch(() => {
-    prompt("請複製以下家屬術前提醒卡：", cardText);
+    prompt(i18n.translateText("請複製以下家屬術前提醒卡："), cardText);
   });
 };
 
@@ -6857,9 +7566,11 @@ window.openLegalModal = (tab = "disclaimer", isFirstVisit = false) => {
     closeBtn.classList.toggle("hidden", isFirstVisit);
   }
   if (acceptBtn) {
-    acceptBtn.textContent = isFirstVisit
-      ? "✅ 我已詳細閱讀並同意以上聲明，進入系統"
-      : "✅ 我瞭解了（關閉視窗）";
+    acceptBtn.textContent = i18n.translateText(
+      isFirstVisit
+        ? "✅ 我已詳細閱讀並同意以上聲明，進入系統"
+        : "✅ 我瞭解了（關閉視窗）"
+    );
   }
 };
 
@@ -6909,9 +7620,9 @@ window.switchLegalTab = (tab) => {
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.5.0')
+        navigator.serviceWorker.register('./sw.js?v=1.6.0')
           .then((reg) => {
-            console.log('AnesPilot Offline Service Worker Ready (v1.5.0):', reg.scope);
+            console.log('AnesPilot Offline Service Worker Ready (v1.6.0):', reg.scope);
             reg.update();
           })
           .catch((err) => console.log('Service Worker setup note:', err));

@@ -3,7 +3,7 @@
  * Ensures 100% offline availability in ORs without signal.
  */
 
-const CACHE_NAME = "anespilot-v1.5.0";
+const CACHE_NAME = "anespilot-v1.6.0";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -13,6 +13,7 @@ const ASSETS_TO_CACHE = [
   "./css/app.css",
   "./js/app.js",
   "./js/services/cloudSync.js",
+  "./js/services/i18n.js",
   "./js/data/drugData.js",
   "./js/data/asraData.js",
   "./js/data/mmaData.js",
@@ -28,7 +29,7 @@ const ASSETS_TO_CACHE = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log("[ServiceWorker] Pre-caching offline assets v1.5.0");
+      console.log("[ServiceWorker] Pre-caching offline assets v1.6.0");
       return cache.addAll(ASSETS_TO_CACHE).catch((err) => {
         console.warn("[ServiceWorker] Pre-caching note:", err);
       });

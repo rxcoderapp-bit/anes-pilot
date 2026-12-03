@@ -8,10 +8,11 @@ import { CRISIS_MODULES, audioService } from "./engines/crisis.js";
 import { ToxicityEngine, LA_AGENTS } from "./engines/toxicity.js";
 import { ASRA_DATABASE } from "./data/asraData.js";
 import { InfusionEngine } from "./engines/infusion.js";
-import { ScoresEngine, POD_RISK_FACTORS } from "./engines/scores.js";
+import { ScoresEngine, POD_RISK_FACTORS, OSA_RISK_ITEMS } from "./engines/scores.js";
 import { MMA_PROCEDURES, CPNB_AGENTS, MmaEngine } from "./data/mmaData.js";
 import { CopilotEngine, ERAS_APS_CHECKLIST } from "./engines/copilot.js";
 import { cloudSync } from "./services/cloudSync.js";
+import { i18n } from "./services/i18n.js";
 
 // Global Application State
 export const state = {
@@ -72,8 +73,8 @@ export const state = {
     attention: 0,
     acuteChange: 0
   },
-  // Scores state
-  stopBangAnswers: [false, false, false, false, false, false, false, true],
+  // Scores state (Zero-IP-risk ASA-based OSA quick screen)
+  osaAnswers: { anatomy: false, symptoms: false, diagnosed: false, opioidAirway: true },
   apfelFemale: false,
   apfelNonSmoker: true,
   apfelHistory: false,
@@ -86,9 +87,43 @@ export const state = {
 };
 
 // --- Initialization ---
-document.addEventListener("DOMContentLoaded", () => {
-  initEventListeners();
+function localizeStaticChrome() {
+  const selectors = ["header", ".desktop-tabs-bar", ".mobile-bottom-nav", ".site-footer", "#legal-modal"];
+  selectors.forEach(sel => {
+    const el = document.querySelector(sel);
+    if (el) i18n.localizeSubtree(el, true);
+  });
+}
+
+function updateGenderButtonLabel() {
+  const genderToggle = document.getElementById("btn-gender-toggle");
+  if (!genderToggle) return;
+  genderToggle.textContent = i18n.translateText(state.patient.isFemale ? "女性 ♀" : "男性 ♂");
+  genderToggle.className = state.patient.isFemale
+    ? "glove-btn bg-pink-950/60 text-pink-300 border border-pink-700/50"
+    : "glove-btn bg-sky-950/60 text-sky-300 border border-sky-700/50";
+}
+
+window.changeLanguage = (lang) => {
+  i18n.setLang(lang);
+  const switcher = document.getElementById("lang-switcher");
+  if (switcher) switcher.value = i18n.getLang();
+  localizeStaticChrome();
   applyTheme(state.theme);
+  updateGenderButtonLabel();
+  renderAll();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const switcher = document.getElementById("lang-switcher");
+  if (switcher) {
+    switcher.value = i18n.getLang();
+    switcher.addEventListener("change", (e) => window.changeLanguage(e.target.value));
+  }
+  initEventListeners();
+  localizeStaticChrome();
+  applyTheme(state.theme);
+  updateGenderButtonLabel();
   renderAll();
   initLegalModal();
 
@@ -183,7 +218,6 @@ function initEventListeners() {
       const num = parseFloat(e.target.value) || 0;
       state.patient.ageYears = Math.max(0, Math.min(110, num));
       state.patient.isPediatric = state.patient.ageYears < 12;
-      state.stopBangAnswers[5] = state.patient.ageYears > 50;
       renderAll();
     });
   }
@@ -200,11 +234,7 @@ function initEventListeners() {
     genderToggle.addEventListener("click", () => {
       state.patient.isFemale = !state.patient.isFemale;
       state.apfelFemale = state.patient.isFemale;
-      state.stopBangAnswers[7] = !state.patient.isFemale;
-      genderToggle.textContent = state.patient.isFemale ? "女性 ♀" : "男性 ♂";
-      genderToggle.className = state.patient.isFemale 
-        ? "glove-btn bg-pink-950/60 text-pink-300 border border-pink-700/50"
-        : "glove-btn bg-sky-950/60 text-sky-300 border border-sky-700/50";
+      updateGenderButtonLabel();
       renderAll();
     });
   }
@@ -263,11 +293,9 @@ function initEventListeners() {
       state.patient.isFemale = f;
       state.patient.isPediatric = a < 12;
       state.apfelFemale = f;
-      state.stopBangAnswers[5] = a > 50;
-      state.stopBangAnswers[7] = !f;
       if (h > 40) {
         const hM = h / 100;
-        state.stopBangAnswers[4] = (w / (hM * hM)) > 35;
+        state.osaAnswers.anatomy = (w / (hM * hM)) >= 35;
       }
 
       // Sync inputs
@@ -275,12 +303,7 @@ function initEventListeners() {
       if (weightSlider) weightSlider.value = w;
       if (ageInput) ageInput.value = a;
       if (heightInput) heightInput.value = h;
-      if (genderToggle) {
-        genderToggle.textContent = f ? "女性 ♀" : "男性 ♂";
-        genderToggle.className = f 
-          ? "glove-btn bg-pink-950/60 text-pink-300 border border-pink-700/50"
-          : "glove-btn bg-sky-950/60 text-sky-300 border border-sky-700/50";
-      }
+      updateGenderButtonLabel();
 
       renderAll();
     });
@@ -312,10 +335,10 @@ function applyTheme(theme) {
   const icon = document.getElementById("theme-icon");
   if (theme === "light") {
     body.classList.add("theme-light");
-    if (icon) icon.textContent = "☀️ 日照模式";
+    if (icon) icon.textContent = i18n.translateText("☀️ 日照模式");
   } else {
     body.classList.remove("theme-light");
-    if (icon) icon.textContent = "🌙 刀房暗室";
+    if (icon) icon.textContent = i18n.translateText("🌙 刀房暗室");
   }
 }
 
@@ -337,16 +360,16 @@ function renderProfilePill() {
   if (pillAge) {
     if (p.ageYears < 1) {
       const months = Math.round(p.ageYears * 12);
-      pillAge.textContent = `${months > 0 ? months : 1} 個月大 (嬰幼兒)`;
+      pillAge.textContent = i18n.translateText(`${months > 0 ? months : 1} 個月大 (嬰幼兒)`);
       pillAge.className = "font-bold text-cyan-300 text-xs";
     } else if (p.ageYears < 12) {
-      pillAge.textContent = `${p.ageYears} 歲 (小兒)`;
+      pillAge.textContent = i18n.translateText(`${p.ageYears} 歲 (小兒)`);
       pillAge.className = "font-bold text-cyan-300 text-xs";
     } else if (p.ageYears >= 65) {
-      pillAge.textContent = `${p.ageYears} 歲 (高齡護腦)`;
+      pillAge.textContent = i18n.translateText(`${p.ageYears} 歲 (高齡護腦)`);
       pillAge.className = "font-black text-amber-300 text-xs";
     } else {
-      pillAge.textContent = `${p.ageYears} 歲 (成人)`;
+      pillAge.textContent = i18n.translateText(`${p.ageYears} 歲 (成人)`);
       pillAge.className = "font-bold text-slate-200 text-xs";
     }
   }
@@ -449,6 +472,7 @@ function renderCopilotRadar() {
       ` : ''}
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.toggleCopilotRadar = () => {
@@ -502,6 +526,8 @@ function renderActiveTab() {
       renderLogbookTab();
       break;
   }
+  const activePanel = document.getElementById(`panel-${state.activeTab}`);
+  if (activePanel) i18n.localizeSubtree(activePanel, false);
 }
 
 // ==========================================
@@ -515,16 +541,16 @@ function renderDosingTab() {
   const { airway, fluids, blood, dosages, ventilator, mac, isGeriatric, isVeryElderly } = data;
 
   container.innerHTML = `
-    <!-- Textbook Authority Banner -->
+    <!-- Independent Clinical Literature Banner -->
     <div class="mb-3 p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/80 flex items-center justify-between text-xs">
       <div class="flex items-center gap-2">
         <span class="text-base">📚</span>
         <div>
-          <span class="font-bold text-cyan-400">McGraw-Hill AccessAnesthesiology 核心文獻標準</span>
-          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 Morgan & Mikhail (7e) & Goodman & Gilman (14e) 藥典</span>
+          <span class="font-bold text-cyan-400">圍術期標準藥理與氣道參數速查</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">數值整理自國際麻醉學與臨床藥理公開文獻，獨立非官方參考</span>
         </div>
       </div>
-      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">醫師國考 / 專科考指引</span>
+      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">公開文獻參考</span>
     </div>
 
     ${isGeriatric ? `
@@ -635,7 +661,7 @@ function renderDosingTab() {
         <h3 class="font-bold text-lg text-blue-400 flex items-center gap-2">
           <span>💉</span> 誘導與肌鬆劑 (Induction & Neuromuscular)
         </h3>
-        <span class="text-xs text-slate-400">點擊項目展開 AccessAnesthesiology 藥理考點</span>
+        <span class="text-xs text-slate-400">點擊項目展開藥理機轉與臨床重點</span>
       </div>
       <div class="space-y-2">
         ${dosages.induction.map(d => renderDrugRow(d)).join("")}
@@ -648,7 +674,7 @@ function renderDosingTab() {
         <h3 class="font-bold text-lg text-purple-400 flex items-center gap-2">
           <span>💊</span> 止痛、鎮靜與拮抗逆轉 (Analgesia & Reversals)
         </h3>
-        <span class="text-xs text-slate-400">Goodman & Gilman 14e 藥物代謝</span>
+        <span class="text-xs text-slate-400">臨床藥理代謝與給藥重點</span>
       </div>
       <div class="space-y-2">
         ${dosages.analgesia.map(d => renderDrugRow(d)).join("")}
@@ -698,6 +724,7 @@ function renderDosingTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 function renderDrugRow(drug, isEmergency = false) {
@@ -829,6 +856,7 @@ function renderCrisisTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 function renderCrisisDosePanel(crisisId, doses, weightKg) {
@@ -846,7 +874,7 @@ function renderCrisisDosePanel(crisisId, doses, weightKg) {
           <div class="text-[11px] text-slate-400">${doses.waterPerVialStd}</div>
         </div>
         <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
-          <div class="text-xs text-emerald-400 font-bold">Ryanodex 新型懸浮劑 (250 mg/瓶)</div>
+          <div class="text-xs text-emerald-400 font-bold">高濃度速溶懸浮劑型 (250 mg/瓶)</div>
           <div class="text-2xl font-black text-emerald-400 mt-0.5">${doses.ryanodexVials250mg} 瓶</div>
           <div class="text-[11px] text-slate-400">${doses.waterPerRyanodex}</div>
         </div>
@@ -1012,10 +1040,10 @@ function renderBlockTab() {
         <span class="text-base">💉</span>
         <div>
           <span class="font-bold text-cyan-400">超音波周邊神經阻斷導管 (CPNB) 與多模式止痛 (MMA)</span>
-          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 PROSPECT / NYSORA / ASRA 5e — 減嗎啡、保肌力、防譫妄</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">整理自國際區域麻醉與 ERAS 公開實證文獻 — 減嗎啡、保肌力、防譫妄</span>
         </div>
       </div>
-      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">APS / ERAS 標準</span>
+      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">圍術期止痛參考</span>
     </div>
 
     <!-- Procedure Selector Pills -->
@@ -1058,7 +1086,7 @@ function renderBlockTab() {
             <div class="mt-0.5 opacity-90 leading-relaxed">${asraVerdict.detail}</div>
           </div>
           <button type="button" onclick="window.setActiveTab('asra')" class="glove-btn bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-600 text-xs py-1.5 px-3 whitespace-nowrap shrink-0">
-            🩸 核對 ASRA 抗凝血 ➔
+            🩸 核對抗凝血停藥窗 ➔
           </button>
         </div>
         <div class="text-[11px] text-slate-500">📖 參考文獻：${proc.reference}</div>
@@ -1169,6 +1197,7 @@ function renderBlockTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.selectMmaProcedure = (procId) => {
@@ -1243,16 +1272,16 @@ function renderToxicityTab() {
   const barColor = result.totalPercent >= 100 ? 'bg-rose-500' : (result.totalPercent >= 70 ? 'bg-amber-500' : 'bg-emerald-500');
 
   container.innerHTML = `
-    <!-- NYSORA Evidence Citation Header -->
+    <!-- Local Anesthetic Toxicity Citation Header -->
     <div class="mb-3 p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/80 flex items-center justify-between text-xs">
       <div class="flex items-center gap-2">
         <span class="text-base">🔬</span>
         <div>
-          <span class="font-bold text-emerald-400">NYSORA & ASRA 局部麻醉藥毒性監控標準</span>
-          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 NYSORA Regional Anesthesia Textbook & ASRA LAST 指引</span>
+          <span class="font-bold text-emerald-400">局部麻醉藥累積毒性 (LAST) 安全監控</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">依國際公開局麻藥安全上限公式獨立核算（非任何學會官方軟體）</span>
         </div>
       </div>
-      <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-800/50">局麻安全性標準</span>
+      <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-800/50">毒性公式參考</span>
     </div>
 
     <!-- Top Visual Gauge Card (Uiverse Neon Glowing / Breathing Alert) -->
@@ -1349,6 +1378,7 @@ function renderToxicityTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.toggleToxRisk = (checked) => {
@@ -1414,23 +1444,23 @@ function renderAsraTab() {
   }
 
   container.innerHTML = `
-    <!-- ASRA & NYSORA Citation Header -->
+    <!-- Anticoagulation Citation Header -->
     <div class="mb-3 p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/80 flex items-center justify-between text-xs">
       <div class="flex items-center gap-2">
         <span class="text-base">🩸</span>
         <div>
-          <span class="font-bold text-emerald-400">ASRA Pain Medicine 第五版抗凝血臨床指引</span>
-          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 Regional Anesthesia in the Patient Receiving Antithrombotic Therapy</span>
+          <span class="font-bold text-emerald-400">圍術期抗凝血與神經軸阻滯停藥安全窗</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">停藥區間參考國際區域麻醉抗凝血公開共識文獻，非任何學會官方 App</span>
         </div>
       </div>
-      <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-800/50">ASRA 指引標準</span>
+      <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-800/50">公開共識參考</span>
     </div>
 
     <!-- Top Selector Card -->
     <div class="anes-card mb-4 border-l-4 border-l-emerald-500">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
         <h3 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
-          <span>🩸</span> ASRA 抗凝血藥物與神經軸阻滯決策樹
+          <span>🩸</span> 抗凝血藥物與神經軸阻滯停藥決策樹
         </h3>
         <label class="text-xs text-slate-200 flex items-center gap-2 cursor-pointer bg-slate-900/90 px-3 py-1.5 rounded-full border ${state.asraActiveOnPatient ? 'border-emerald-500/70 bg-emerald-950/30' : 'border-slate-700'}">
           <input type="checkbox" ${state.asraActiveOnPatient ? 'checked' : ''} onchange="window.toggleAsraActive(this.checked)" class="tactile-checkbox !w-4 !h-4 !min-w-[16px] !mt-0">
@@ -1478,7 +1508,7 @@ function renderAsraTab() {
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="anes-card">
         <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-1.5">
-          <span>📌</span> ASRA 穿刺前停藥建議 (Pre-op Guidance)
+          <span>📌</span> 穿刺前停藥參考建議 (Pre-op Guidance)
         </h4>
         <p class="text-sm text-slate-300 leading-relaxed">${drug.recommendation}</p>
         <div class="mt-3 text-xs text-slate-400 bg-slate-900/60 p-2.5 rounded border border-slate-800">
@@ -1506,6 +1536,7 @@ function renderAsraTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.toggleAsraActive = (checked) => {
@@ -1663,6 +1694,7 @@ function renderInfusionTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.onInfusionDrugChange = (id) => {
@@ -1744,20 +1776,10 @@ function renderScoresTab() {
     state.fourAt.attention,
     state.fourAt.acuteChange
   );
-  const stopBang = ScoresEngine.calculateStopBang(state.stopBangAnswers);
+  const dosingNow = DosingEngine.calculateAll(state.patient);
+  const osa = ScoresEngine.calculateOsaRisk(state.osaAnswers, dosingNow.bmi);
   const apfel = ScoresEngine.calculateApfel(state.apfelFemale, state.apfelNonSmoker, state.apfelHistory, state.apfelOpioids);
   const rcri = ScoresEngine.calculateRcri(state.rcriCriteria);
-
-  const stopBangLabels = [
-    "S - Snoring (大聲打鼾，隔著房門可聽到)",
-    "T - Tired (白天容易疲累、瞌睡或嗜睡)",
-    "O - Observed (睡眠中曾被目睹呼吸停止)",
-    "P - Pressure (患有高血壓或服用降壓藥)",
-    "B - BMI > 35 kg/m²",
-    "A - Age > 50 歲",
-    "N - Neck 頸圍 > 40 cm (16吋)",
-    "G - Gender 男性 (Male)"
-  ];
 
   const rcriLabels = [
     "1. 執行高風險手術 (開胸、開腹、主動脈或重大周邊血管)",
@@ -1880,6 +1902,12 @@ function renderScoresTab() {
         <div class="font-black text-sm mb-1">${fourAt.verdict}</div>
         <div class="text-xs leading-relaxed">${fourAt.recommendation}</div>
       </div>
+      <div class="mt-2.5 pt-2 border-t border-slate-800/70 text-[10px] text-slate-500 leading-relaxed">
+        授權標示：改作翻譯自 <strong>4AT © 2011–2014 Alasdair MacLullich, Tracy Ryan &amp; Helen Cash</strong>，依
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">CC BY 4.0</a>
+        條款授權使用；本介面為繁體中文摘要改作版，官方原版與臨床驗證說明請見
+        <a href="https://www.the4at.com" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">the4at.com ↗</a>。
+      </div>
     </div>
 
     <!-- Apfel PONV Score -->
@@ -1919,27 +1947,42 @@ function renderScoresTab() {
       </div>
     </div>
 
-    <!-- STOP-Bang OSA Score -->
+    <!-- Perioperative OSA Airway Risk Quick Screen (Zero-IP-Risk Original ASA-based Checklist) -->
     <div class="anes-card mb-4 border-l-4 border-l-amber-500">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-bold text-lg text-amber-400 flex items-center gap-2">
-          <span>😴</span> STOP-Bang 睡眠呼吸中止症快速篩檢
-        </h3>
-        <span class="text-xl font-black text-amber-300">得分: ${stopBang.score} / 8</span>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+        <div>
+          <h3 class="font-bold text-lg text-amber-400 flex items-center gap-2">
+            <span>😴</span> 圍術期睡眠呼吸中止 (OSA) 呼吸道風險快篩
+          </h3>
+          <div class="text-xs text-slate-400 mt-0.5">
+            依 ASA 圍術期 OSA 照護公開原則自建檢核${osa.autoBmiFlag ? ' • <span class="text-amber-300 font-bold">偵測到 BMI ≥ 35，已自動標記解剖因子</span>' : ''}
+          </div>
+        </div>
+        <span class="text-xl font-black text-amber-300">風險分: ${osa.score} / ${osa.maxScore}</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-        ${stopBangLabels.map((lbl, idx) => `
-          <label class="tactile-checklist-item !p-2.5">
-            <input type="checkbox" ${state.stopBangAnswers[idx] ? 'checked' : ''} onchange="window.toggleStopBang(${idx}, this.checked)" class="tactile-checkbox !w-4 !h-4 !min-w-[16px] !mt-0">
-            <span class="text-xs text-slate-200 checklist-title font-semibold">${lbl}</span>
-          </label>
-        `).join("")}
+        ${OSA_RISK_ITEMS.map(item => {
+          const checked = Boolean(state.osaAnswers[item.id] || (item.id === 'anatomy' && osa.autoBmiFlag));
+          return `
+            <label class="tactile-checklist-item !p-2.5">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="window.toggleOsaItem('${item.id}', this.checked)" class="tactile-checkbox !w-4 !h-4 !min-w-[16px] !mt-0.5">
+              <div class="flex-1">
+                <div class="text-xs text-slate-200 checklist-title font-semibold">${item.label}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5"><span class="text-amber-400 font-bold">+${item.weight} 分</span> &bull; ${item.domain}</div>
+              </div>
+            </label>
+          `;
+        }).join("")}
       </div>
 
-      <div class="p-3 rounded-lg border ${stopBang.badgeClass}">
-        <div class="font-bold text-sm mb-1">${stopBang.riskLevel}</div>
-        <div class="text-xs leading-relaxed">${stopBang.recommendation}</div>
+      <div class="p-3 rounded-lg border ${osa.badgeClass}">
+        <div class="font-bold text-sm mb-1">${osa.riskLevel}</div>
+        <div class="text-xs leading-relaxed">${osa.recommendation}</div>
+      </div>
+      <div class="mt-2.5 pt-2 border-t border-slate-800/70 text-[11px] text-slate-400 flex items-center justify-between flex-wrap gap-1">
+        <span>外部官方量表連結：如需使用經原著作權單位驗證之官方 STOP-Bang 問卷，請造訪 UHN 官方網站：</span>
+        <a href="https://www.stopbang.ca" target="_blank" rel="noopener" class="text-cyan-400 hover:underline font-bold">www.stopbang.ca ↗</a>
       </div>
     </div>
 
@@ -1967,6 +2010,7 @@ function renderScoresTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.togglePodFactor = (factorId, checked) => {
@@ -1996,8 +2040,8 @@ window.toggleApfel = (key, checked) => {
   renderCopilotRadar();
 };
 
-window.toggleStopBang = (idx, checked) => {
-  state.stopBangAnswers[idx] = checked;
+window.toggleOsaItem = (itemId, checked) => {
+  state.osaAnswers[itemId] = checked;
   renderScoresTab();
   renderCopilotRadar();
 };
@@ -2084,7 +2128,7 @@ function renderLogbookTab() {
           <h3 class="font-bold text-lg text-cyan-400 flex items-center gap-2">
             <span>🤝</span> 智慧 SBAR / APS 麻醉交班產生器
           </h3>
-          <div class="text-xs text-slate-400 mt-0.5">自動彙整年齡/IBW、POD 譫妄、Apfel/STOP-Bang/RCRI、CPNB 神經阻斷、LAST 毒性與幫浦流速</div>
+          <div class="text-xs text-slate-400 mt-0.5">自動彙整年齡/IBW、POD 譫妄、Apfel/OSA 氣道/RCRI、CPNB 神經阻斷、LAST 毒性與幫浦流速</div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
           <button class="glove-btn bg-cyan-600 hover:bg-cyan-500 text-white text-xs py-1.5 px-3" onclick="window.copySbarTemplate()">
@@ -2171,23 +2215,24 @@ function renderLogbookTab() {
       </div>
     </div>
   `;
+  i18n.localizeSubtree(container, false);
 }
 
 window.copySbarTemplate = () => {
-  const sbarText = CopilotEngine.generateSmartSbar(state);
+  const sbarText = i18n.translateText(CopilotEngine.generateSmartSbar(state));
   navigator.clipboard.writeText(sbarText).then(() => {
-    alert("✅ 智慧 SBAR / APS 交班單已成功複製至剪貼簿！");
+    alert(i18n.translateText("✅ 智慧 SBAR / APS 交班單已成功複製至剪貼簿！"));
   }).catch(() => {
-    prompt("請複製以下智慧 SBAR 交班內容：", sbarText);
+    prompt(i18n.translateText("請複製以下智慧 SBAR 交班內容："), sbarText);
   });
 };
 
 window.copyFamilyPreopCard = () => {
-  const cardText = CopilotEngine.generateFamilyPreopCard(state);
+  const cardText = i18n.translateText(CopilotEngine.generateFamilyPreopCard(state));
   navigator.clipboard.writeText(cardText).then(() => {
-    alert("✅ 高齡家屬術前安心提醒卡已複製！可直接貼給門診家屬或衛教群組。");
+    alert(i18n.translateText("✅ 高齡家屬術前安心提醒卡已複製！可直接貼給門診家屬或衛教群組。"));
   }).catch(() => {
-    prompt("請複製以下家屬術前提醒卡：", cardText);
+    prompt(i18n.translateText("請複製以下家屬術前提醒卡："), cardText);
   });
 };
 
@@ -2478,9 +2523,11 @@ window.openLegalModal = (tab = "disclaimer", isFirstVisit = false) => {
     closeBtn.classList.toggle("hidden", isFirstVisit);
   }
   if (acceptBtn) {
-    acceptBtn.textContent = isFirstVisit
-      ? "✅ 我已詳細閱讀並同意以上聲明，進入系統"
-      : "✅ 我瞭解了（關閉視窗）";
+    acceptBtn.textContent = i18n.translateText(
+      isFirstVisit
+        ? "✅ 我已詳細閱讀並同意以上聲明，進入系統"
+        : "✅ 我瞭解了（關閉視窗）"
+    );
   }
 };
 

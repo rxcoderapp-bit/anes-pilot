@@ -194,7 +194,7 @@ export class MmaEngine {
         status: "INACTIVE",
         badgeClass: "text-slate-300 border-slate-700 bg-slate-900/60",
         title: "⚪ 目前未標記病患服用抗凝血劑",
-        detail: `此術式阻斷屬「${procedure.asraRiskLabel}」。若病患有服用 DOAC / 抗血小板藥物，請點擊右側按鈕至 ASRA 頁面核對停藥時間。`
+        detail: `此術式阻斷屬「${procedure.asraRiskLabel}」。若病患有服用 DOAC / 抗血小板藥物，請點擊右側按鈕至「抗凝血停藥」分頁核對安全停藥窗。`
       };
     }
 
@@ -206,8 +206,8 @@ export class MmaEngine {
       return {
         status: "SAFE",
         badgeClass: "text-emerald-300 border-emerald-500/50 bg-emerald-950/40",
-        title: `✅ ASRA 核對通過 (${asraDrug.name.split(" ")[0]} 已停藥 ${hoursSinceLastDose}h ≥ ${requiredWaitHours}h)`,
-        detail: `符合 ${procedure.asraRiskLabel} 之穿刺與置管安全條件。拔除導管前請確認距末次給藥 ≥ ${asraDrug.catheterRemovalWaitHours}h，拔管後 ≥ ${asraDrug.restartAfterRemovalHours}h 方可重啟。`
+        title: `✅ 抗凝血停藥窗核對通過 (${asraDrug.name.split(" ")[0]} 已停藥 ${hoursSinceLastDose}h ≥ ${requiredWaitHours}h)`,
+        detail: `符合 ${procedure.asraRiskLabel} 之穿刺與置管停藥參考條件。拔除導管前請確認距末次給藥 ≥ ${asraDrug.catheterRemovalWaitHours}h，拔管後 ≥ ${asraDrug.restartAfterRemovalHours}h 方可重啟。`
       };
     }
 
@@ -215,8 +215,8 @@ export class MmaEngine {
       return {
         status: "UNSAFE",
         badgeClass: "text-rose-300 border-rose-500/60 bg-rose-950/50",
-        title: `❌ ASRA 深部阻斷禁忌！(${asraDrug.name.split(" ")[0]} 尚缺 ${hoursRemaining} 小時)`,
-        detail: `此術式對應阻斷屬深部不可壓迫區，距安全停藥時間 (${requiredWaitHours}h) 尚不足 ${hoursRemaining} 小時！嚴禁施打深部阻斷或硬脊膜外導管，建議改採淺表可壓迫阻斷或靜脈多模式止痛。`
+        title: `❌ 深部阻斷抗凝血警示！(${asraDrug.name.split(" ")[0]} 尚缺 ${hoursRemaining} 小時)`,
+        detail: `此術式對應阻斷屬深部不可壓迫區，距參考停藥時間 (${requiredWaitHours}h) 尚不足 ${hoursRemaining} 小時！嚴禁施打深部阻斷或硬脊膜外導管，建議改採淺表可壓迫阻斷或靜脈多模式止痛。`
       };
     }
 
@@ -224,8 +224,8 @@ export class MmaEngine {
       return {
         status: "CAUTION",
         badgeClass: "text-amber-300 border-amber-500/50 bg-amber-950/40",
-        title: `⚠️ ASRA 中度風險警戒 (${asraDrug.name.split(" ")[0]} 尚缺 ${hoursRemaining} 小時)`,
-        detail: `此部位鄰近大血管（如斜角肌間），ASRA 建議審慎權衡深部出血風險，避免置放連續導管或改以遠端淺表阻斷替代。`
+        title: `⚠️ 抗凝血中度出血警戒 (${asraDrug.name.split(" ")[0]} 尚缺 ${hoursRemaining} 小時)`,
+        detail: `此部位鄰近大血管（如斜角肌間），國際共識建議審慎權衡深部出血風險，避免置放連續導管或改以遠端淺表阻斷替代。`
       };
     }
 
@@ -233,7 +233,7 @@ export class MmaEngine {
       status: "COMPRESSIBLE_OK",
       badgeClass: "text-cyan-300 border-cyan-500/50 bg-cyan-950/40",
       title: `ℹ️ 淺表可壓迫區域 (${asraDrug.name.split(" ")[0]} 未達神經軸停藥窗，尚缺 ${hoursRemaining}h)`,
-      detail: `依 ASRA 指引，淺表可壓迫之周邊阻斷（如 ACB/TAP/膕窩）可由經驗醫師於超音波全程直視血管下評估施行；惟連續導管留置期間仍需嚴密觀察血腫。`
+      detail: `淺表可壓迫之周邊阻斷（如 ACB/TAP/膕窩）可由經驗醫師於超音波全程直視血管下評估施行；惟連續導管留置期間仍需嚴密觀察血腫。`
     };
   }
 

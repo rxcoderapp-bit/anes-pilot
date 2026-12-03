@@ -37,7 +37,7 @@ export class CopilotEngine {
       state.apfelHistory,
       state.apfelOpioids
     );
-    const stopBang = ScoresEngine.calculateStopBang(state.stopBangAnswers);
+    const osa = ScoresEngine.calculateOsaRisk(state.osaAnswers, dosing.bmi);
     const rcri = ScoresEngine.calculateRcri(state.rcriCriteria);
     const tox = ToxicityEngine.calculateToxicity(
       p.weightKg,
@@ -148,35 +148,35 @@ export class CopilotEngine {
       raiseSeverity(2);
     }
 
-    // 5. ASRA Anticoagulation active warning
+    // 5. Anticoagulation active warning
     if (state.asraActiveOnPatient) {
       if (asraBlock.status === "UNSAFE") {
-        badges.push({ level: "danger", text: `🩸 ASRA 停藥不足 (${asraDrug.name.split(" ")[0]})`, tab: "asra" });
+        badges.push({ level: "danger", text: `🩸 抗凝血停藥不足 (${asraDrug.name.split(" ")[0]})`, tab: "asra" });
         raiseSeverity(3);
         recommendations.push({
           priority: "danger",
-          title: `ASRA 抗凝血警告：${asraDrug.name}`,
+          title: `抗凝血停藥安全窗警告：${asraDrug.name}`,
           text: asraBlock.detail,
-          actionLabel: "檢視 ASRA 指引",
+          actionLabel: "檢視停藥時間",
           actionTab: "asra"
         });
       } else if (asraBlock.status === "CAUTION") {
-        badges.push({ level: "warn", text: `🩸 ASRA 抗凝血謹慎 (${asraDrug.name.split(" ")[0]})`, tab: "asra" });
+        badges.push({ level: "warn", text: `🩸 抗凝血停藥謹慎 (${asraDrug.name.split(" ")[0]})`, tab: "asra" });
         raiseSeverity(2);
       } else {
-        badges.push({ level: "safe", text: `🩸 ASRA 已達安全停藥窗`, tab: "asra" });
+        badges.push({ level: "safe", text: `🩸 抗凝血已達安全停藥窗`, tab: "asra" });
       }
     }
 
-    // 6. STOP-Bang / Apfel / RCRI
-    if (stopBang.score >= 5 || (stopBang.score >= 3 && (state.stopBangAnswers[4] || state.stopBangAnswers[6] || state.stopBangAnswers[7]))) {
-      badges.push({ level: "danger", text: `😴 OSA 高危 (${stopBang.score}/8)`, tab: "scores" });
+    // 6. OSA / Apfel / RCRI
+    if (osa.isHighRisk) {
+      badges.push({ level: "danger", text: `😴 OSA 氣道高危 (${osa.score}/8)`, tab: "scores" });
       raiseSeverity(3);
       recommendations.push({
         priority: "danger",
-        title: `STOP-Bang ${stopBang.score}/8 — 重度睡眠呼吸中止症高危`,
-        text: "備妥影像喉頭鏡；拔管須完全清醒與肌鬆逆轉 (Sugammadex)；肩部手術切忌造成膈神經麻痺之斜角肌間阻斷，術後慎用高劑量鴉片類。",
-        actionLabel: "查看量表",
+        title: `圍術期 OSA 呼吸道高風險 (${osa.score}/8)`,
+        text: "備妥影像喉頭鏡與墊高體位；拔管須完全清醒與肌鬆逆轉 (Sugammadex)；肩部手術切忌造成膈神經麻痺之斜角肌間阻斷，術後慎用系統性鴉片類並持續血氧監測。",
+        actionLabel: "查看評估",
         actionTab: "scores"
       });
     }
@@ -210,7 +210,7 @@ export class CopilotEngine {
       recommendations.push({
         priority: "safe",
         title: "目前病患無高危警示項目",
-        text: "可至「📊 術前評估量表」勾選 POD 譫妄／Apfel／STOP-Bang／RCRI，或至「💉 阻斷與止痛」規劃術式神經阻斷，副駕駛將自動串聯個人化麻醉計畫。",
+        text: "可至「📊 評估與譫妄」勾選 POD 譫妄／Apfel／OSA 氣道／RCRI，或至「💉 阻斷與止痛」規劃術式神經阻斷，副駕駛將自動串聯個人化麻醉計畫。",
         actionLabel: "前往術前評估",
         actionTab: "scores"
       });
@@ -226,7 +226,7 @@ export class CopilotEngine {
       pod,
       fourAt,
       apfel,
-      stopBang,
+      osa,
       rcri,
       tox,
       proc,
@@ -237,7 +237,7 @@ export class CopilotEngine {
 
   static generateSmartSbar(state) {
     const analysis = this.analyze(state);
-    const { dosing, pod, fourAt, apfel, stopBang, rcri, tox, proc, asraDrug, asraBlock } = analysis;
+    const { dosing, pod, fourAt, apfel, osa, rcri, tox, proc, asraDrug, asraBlock } = analysis;
     const p = state.patient;
     const drugs = InfusionEngine.getDrugs();
     const infDrug = drugs[state.infusionDrugId];
@@ -261,7 +261,7 @@ export class CopilotEngine {
     const riskTags = [];
     if (pod.level !== "LOW") riskTags.push(`術後譫妄 POD ${pod.level === "HIGH" ? "高風險" : "中風險"} (${pod.score}分)`);
     if (apfel.score >= 2) riskTags.push(`PONV Apfel ${apfel.score}/4 (${apfel.riskPercent}%)`);
-    if (stopBang.score >= 3) riskTags.push(`OSA STOP-Bang ${stopBang.score}/8`);
+    if (osa.level !== "LOW") riskTags.push(`OSA 氣道風險 ${osa.level === "HIGH" ? "高危" : "中危"} (${osa.score}/8)`);
     if (rcri.score >= 2) riskTags.push(`心血管 RCRI ${rcri.score}/6`);
     if (state.asraActiveOnPatient) riskTags.push(`抗凝血 ${asraDrug.name.split(" ")[0]} (停藥 ${state.asraHoursSinceLastDose}h, CrCl ${state.asraCrCl})`);
 
@@ -274,7 +274,7 @@ export class CopilotEngine {
       recLines.push(`• 【PONV 預防】優先 TIVA (Propofol) 並給予 2-3 種止吐劑。`);
     }
     if (state.asraActiveOnPatient && asraBlock.status === "UNSAFE") {
-      recLines.push(`• 【ASRA 血腫警告】${asraBlock.title}，禁止深部阻斷或神經軸置管！`);
+      recLines.push(`• 【抗凝血血腫警告】${asraBlock.title}，禁止深部阻斷或神經軸置管！`);
     }
     recLines.push(`• 【肌鬆與拔管】依 IBW 調整肌鬆；拔管前確認 TOF > 0.9（高齡優先 Sugammadex 或 Glycopyrrolate 逆轉）。`);
 

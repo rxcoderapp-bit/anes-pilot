@@ -16,6 +16,7 @@ def build_standalone():
 
     module_files = [
         'js/services/cloudSync.js',
+        'js/services/i18n.js',
         'js/data/drugData.js',
         'js/data/asraData.js',
         'js/data/mmaData.js',

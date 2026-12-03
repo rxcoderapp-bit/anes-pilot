@@ -1,9 +1,16 @@
 /**
  * AnesPilot - Pre-op & Perioperative Risk Scores Engine
- * POD (Postoperative Delirium), 4AT Bedside Delirium Screener,
- * STOP-Bang (OSA), Apfel (PONV), RCRI (Cardiac Risk)
- * References: ASA Brain Health Initiative, ESAIC 2024 POD Guidelines, 4AT (MacLullich)
+ * POD (Postoperative Delirium), 4AT Bedside Delirium Screener (CC BY 4.0),
+ * Perioperative OSA Airway Risk Quick Screen (ASA-based original checklist),
+ * Apfel (PONV), RCRI (Lee's Cardiac Risk Index)
  */
+
+export const OSA_RISK_ITEMS = [
+  { id: "anatomy", label: "體型或上呼吸道解剖特徵（BMI ≥ 35 kg/m²、粗短頸、小下巴／後縮下巴或扁桃腺肥大）", weight: 2, domain: "解剖因子" },
+  { id: "symptoms", label: "典型睡眠呼吸症狀（嚴重習慣性打鼾、曾被目睹呼吸暫停或白天明顯嗜睡疲勞）", weight: 2, domain: "臨床症狀" },
+  { id: "diagnosed", label: "已確診阻塞性睡眠呼吸中止症（OSA，含使用 CPAP 者）或合併難治性高血壓", weight: 3, domain: "既有診斷" },
+  { id: "opioidAirway", label: "預計採全身麻醉／上呼吸道手術，或術後預期需系統性類鴉片藥物止痛", weight: 1, domain: "麻醉術式" }
+];
 
 export const POD_RISK_FACTORS = [
   { id: "historyDelirium", label: "曾有術後譫妄 (POD) 或麻醉後意識混亂病史", points: 3, tag: "最強預測因子" },
@@ -119,25 +126,48 @@ export class ScoresEngine {
     return { score, status, verdict, badgeClass, recommendation };
   }
 
-  // STOP-Bang for OSA
-  static calculateStopBang(answers) {
-    // answers is array of boolean [S, T, O, P, B, A, N, G]
-    const score = answers.filter(Boolean).length;
-    let riskLevel = "低度風險 (Low Risk)";
-    let badgeClass = "text-emerald-400 border-emerald-500/30 bg-emerald-950/30";
-    let recommendation = "常規呼吸道處置，術後依照標準監測。";
+  // Perioperative OSA Airway Risk Quick Screen (Original ASA-guideline-inspired checklist)
+  // Does not reproduce any proprietary questionnaire; links to official validated tools externally.
+  static calculateOsaRisk(answersObj = {}, bmi = null) {
+    // Auto-flag anatomy if BMI >= 35 is detected unless manually toggled
+    const activeAnatomy = Boolean(answersObj.anatomy || (bmi && bmi >= 35));
+    const activeSymptoms = Boolean(answersObj.symptoms);
+    const activeDiagnosed = Boolean(answersObj.diagnosed);
+    const activeOpioidAirway = Boolean(answersObj.opioidAirway);
 
-    if (score >= 5 || (score >= 3 && (answers[4] || answers[6] || answers[7]))) {
-      riskLevel = "高度風險 (High Risk for OSA)";
+    let score = 0;
+    if (activeAnatomy) score += 2;
+    if (activeSymptoms) score += 2;
+    if (activeDiagnosed) score += 3;
+    if (activeOpioidAirway) score += 1;
+
+    let level = "LOW";
+    let riskLevel = "低度圍術期 OSA 呼吸道風險 (Low Risk)";
+    let badgeClass = "text-emerald-400 border-emerald-500/30 bg-emerald-950/30";
+    let recommendation = "常規呼吸道處置與標準術後血氧監測。";
+
+    if (activeDiagnosed || score >= 4) {
+      level = "HIGH";
+      riskLevel = "🚨 高度圍術期 OSA 與呼吸抑制風險 (High Risk)";
       badgeClass = "text-rose-400 border-rose-500/50 bg-rose-950/40";
-      recommendation = "🚨 術中易發生難以面罩通氣/插管！拔管需清醒且完全肌鬆逆轉，術後慎用高劑量類鴉片類藥物，強烈建議持續血氧監測或 CPAP。";
-    } else if (score >= 3) {
-      riskLevel = "中度風險 (Intermediate Risk)";
+      recommendation = "🚨 術中易發生困難面罩通氣／插管！請備妥影像喉頭鏡與墊高體位 (Ramping)；優先採區域神經阻斷減少系統性類鴉片；拔管務必完全清醒且確認肌鬆完全逆轉 (TOF > 0.9)；術後建議持續血氧監測與儘早恢復 CPAP。";
+    } else if (score >= 2) {
+      level = "MODERATE";
+      riskLevel = "⚠️ 中度圍術期 OSA 風險 (Moderate Risk)";
       badgeClass = "text-amber-400 border-amber-500/40 bg-amber-950/30";
-      recommendation = "⚠️ 警惕睡眠呼吸中止症，備妥合適口咽導氣管與影像喉頭鏡。";
+      recommendation = "⚠️ 警惕潛在睡眠呼吸中止風險，誘導時備妥口咽導氣管與影像喉頭鏡，術後審慎滴定鎮靜與鴉片類藥物並延長恢復室血氧觀察。";
     }
 
-    return { score, total: 8, riskLevel, badgeClass, recommendation };
+    return {
+      score,
+      maxScore: 8,
+      level,
+      isHighRisk: level === "HIGH",
+      riskLevel,
+      badgeClass,
+      recommendation,
+      autoBmiFlag: Boolean(bmi && bmi >= 35)
+    };
   }
 
   // Apfel Score for Postoperative Nausea & Vomiting (PONV)

@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>AnesPilot 麻醉副駕駛 | 手術室臨床速查、術後譫妄(POD)預防、小兒高齡藥量與 ASRA 抗凝血決策系統</title>
-  <meta name="description" content="AnesPilot 麻醉副駕駛是免費、100% 離線可用的手術室臨床輔助工具：內建術後譫妄 (POD) 與 4AT 風險篩檢、高齡護腦減量與 Age-Adjusted MAC、超音波神經阻斷導管 (CPNB/ACB/PENG) 與多模式止痛 (MMA)、小兒 Traub-Kichen 與成人 Devine 理想體重計算、局麻藥毒性 (LAST) 儀表板、ASRA 抗凝血停藥決策樹、升壓幫浦調速、Apfel/STOP-Bang/RCRI 量表與智慧 SBAR 交班。">
-  <meta name="keywords" content="麻醉副駕駛,AnesPilot,麻醉計算機,術後譫妄,POD預防,4AT評估,高齡麻醉,小兒理想體重,IBW計算,超音波神經阻斷,CPNB,內收肌管阻斷,ACB,多模式止痛,MMA,局麻藥毒性,LAST計算,ASRA抗凝血指引,升壓藥幫浦流速,Apfel評分,STOP-Bang,RCRI,惡性高熱,ERAS術後加速康復,開刀房臨床輔助">
-  <meta name="author" content="AnesPilot Clinical Project">
+  <title>AnesPilot 麻醉副駕駛 | 手術室臨床速查、術後譫妄(POD)預防、小兒高齡藥量與抗凝血停藥決策</title>
+  <meta name="description" content="AnesPilot 麻醉副駕駛是免費、100% 離線可用且支援繁中/English/简中三語的手術室臨床輔助工具：內建術後譫妄 (POD) 與 4AT (CC BY 4.0) 篩檢、高齡護腦減量與 Age-Adjusted MAC、超音波神經阻斷導管 (CPNB/ACB/PENG) 與多模式止痛 (MMA)、小兒 Traub-Kichen 與成人 Devine 理想體重計算、局麻藥毒性 (LAST) 儀表板、圍術期抗凝血停藥安全窗、升壓幫浦調速、Apfel/OSA/RCRI 與智慧 SBAR 交班。">
+  <meta name="keywords" content="麻醉副駕駛,AnesPilot,Anesthesia Calculator,麻醉計算機,術後譫妄,Postoperative Delirium,POD預防,4AT評估,高齡麻醉,小兒理想體重,IBW計算,超音波神經阻斷,CPNB,內收肌管阻斷,ACB,多模式止痛,MMA,局麻藥毒性,LAST計算,圍術期抗凝血停藥,升壓藥幫浦流速,Apfel評分,OSA氣道評估,RCRI,惡性高熱,ERAS術後加速康復">
+  <meta name="author" content="AnesPilot Independent Open-Source Project">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://rxcoderapp-bit.github.io/anes-pilot/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://rxcoderapp-bit.github.io/anes-pilot/?lang=zh-TW">
+  <link rel="alternate" hreflang="zh-Hans" href="https://rxcoderapp-bit.github.io/anes-pilot/?lang=zh-CN">
+  <link rel="alternate" hreflang="en" href="https://rxcoderapp-bit.github.io/anes-pilot/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://rxcoderapp-bit.github.io/anes-pilot/">
 
   <!-- Open Graph (LINE / Facebook / Threads / LinkedIn Sharing) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:site_name" content="AnesPilot 麻醉副駕駛">
-  <meta property="og:title" content="AnesPilot 麻醉副駕駛 | 開刀房臨床速查、術後譫妄(POD)護腦與神經阻斷輔助系統">
-  <meta property="og:description" content="免費開源、100% 離線可用之手術室臨床輔助系統：高齡護腦與術後譫妄 (POD/4AT)、小兒/成人藥量與 IBW、超音波 CPNB 神經阻斷與多模式止痛、LAST 局麻毒性、ASRA 抗凝血停藥樹與智慧 SBAR 交班。">
+  <meta property="og:title" content="AnesPilot 麻醉副駕駛 | 開刀房臨床速查、術後譫妄(POD)護腦與神經阻斷輔助（繁中/EN/简中）">
+  <meta property="og:description" content="免費開源、100% 離線可用之三語手術室臨床輔助系統：高齡護腦與術後譫妄 (POD/4AT)、小兒/成人藥量與 IBW、超音波 CPNB 神經阻斷與多模式止痛、LAST 局麻毒性、抗凝血停藥窗與智慧 SBAR 交班。">
   <meta property="og:url" content="https://rxcoderapp-bit.github.io/anes-pilot/">
   <meta property="og:image" content="https://rxcoderapp-bit.github.io/anes-pilot/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -24,8 +30,8 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AnesPilot 麻醉副駕駛 | 手術室臨床速查與術後譫妄預防輔助系統">
-  <meta name="twitter:description" content="涵蓋高齡護腦與 POD/4AT 評估、CPNB 神經阻斷與多模式止痛、小兒/成人藥量、LAST 局麻毒性、ASRA 抗凝血指引與智慧 SBAR 交班。100% 本地離線安全運作。">
+  <meta name="twitter:title" content="AnesPilot Anesthesia Co-Pilot | OR Dosing, POD Delirium, CPNB & Anticoag Guide">
+  <meta name="twitter:description" content="Free, 100% offline multilingual (ZH-TW / EN / ZH-CN) OR reference: Geriatric MAC & POD/4AT, Pediatric IBW, Ultrasound CPNB/MMA, LAST Toxicity, Anticoag Hold-Time & Smart SBAR.">
   <meta name="twitter:image" content="https://rxcoderapp-bit.github.io/anes-pilot/og-image.png">
 
   <!-- Favicon & PWA Manifest -->
@@ -44,9 +50,9 @@
         "@type": "MedicalWebPage",
         "@id": "https://rxcoderapp-bit.github.io/anes-pilot/#webpage",
         "url": "https://rxcoderapp-bit.github.io/anes-pilot/",
-        "name": "AnesPilot 麻醉副駕駛 | 手術室臨床速查與術後譫妄預防輔助系統",
-        "inLanguage": "zh-TW",
-        "description": "專為麻醉科醫師與手術室團隊打造之免費離線臨床輔助工具，涵蓋高齡護腦與術後譫妄(POD)風險評估、4AT篩檢、超音波神經阻斷(CPNB)與多模式止痛(MMA)、小兒與成人藥量計算、局麻藥毒性(LAST)監控與ASRA抗凝血決策。",
+        "name": "AnesPilot 麻醉副駕駛 | Anesthesia Co-Pilot OR Clinical Reference",
+        "inLanguage": ["zh-TW", "en", "zh-CN"],
+        "description": "Free, 100% offline multilingual clinical reference tool for anesthesiologists covering pediatric/geriatric dosing, Age-Adjusted MAC, postoperative delirium (POD) & 4AT screening, ultrasound CPNB/MMA, LAST toxicity, perioperative anticoagulation hold-time, and Smart SBAR.",
         "medicalAudience": {
           "@type": "MedicalAudience",
           "audienceType": "Clinician"
@@ -58,10 +64,10 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "AnesPilot 麻醉副駕駛",
+        "name": "AnesPilot 麻醉副駕駛 (Anesthesia Co-Pilot)",
         "applicationCategory": "MedicalApplication",
         "operatingSystem": "Web, iOS, Android, Windows, macOS",
-        "softwareVersion": "1.5.0",
+        "softwareVersion": "1.6.0",
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
@@ -70,12 +76,12 @@
         },
         "url": "https://rxcoderapp-bit.github.io/anes-pilot/",
         "featureList": [
-          "小兒(Traub-Kichen)與成人(Devine)理想體重與氣道藥量速查",
-          "高齡護腦劑量自動調降、Age-Adjusted MAC 與 AGS Beers 藥物警示",
-          "術後譫妄 (POD) 術前風險評估與 4AT 術後快速篩檢",
-          "超音波神經阻斷導管 (CPNB/ACB/PENG) 與多模式止痛 (MMA) 決策輔助",
-          "局部麻醉藥綜合毒性 (LAST) 累積儀表板與 ASRA 抗凝血停藥樹",
-          "跨模組副駕駛風險雷達、智慧 SBAR 交班與 ERAS 檢核清單"
+          "Multilingual Instant Switcher (Traditional Chinese / English / Simplified Chinese)",
+          "Pediatric (Traub-Kichen) & Adult (Devine) IBW, Airway & Drug Dosing",
+          "Geriatric Auto-Reduced Dosing, Age-Adjusted MAC & Delirium-Risk Alerts",
+          "Postoperative Delirium (POD) Risk Bundle & 4AT Bedside Screener (CC BY 4.0)",
+          "Ultrasound CPNB Nerve Blocks, Multimodal Analgesia (MMA), LAST & Anticoagulation Hold-Time",
+          "Cross-Tab Co-Pilot Risk Radar, Smart SBAR Handover & ERAS Checklist"
         ]
       }
     ]
@@ -97,7 +103,7 @@
     });
   </script>
   <!-- Custom Dark OR & High Contrast Clinical Styles -->
-  <link rel="stylesheet" href="./css/app.css?v=1.5.0">
+  <link rel="stylesheet" href="./css/app.css?v=1.6.0">
   <style>
     /* Instant Universal Text Selection */
     *, *::before, *::after {
@@ -238,15 +244,22 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-base tracking-tight text-white">AnesPilot</span>
-              <span id="app-version-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono">v1.5.0</span>
+              <span class="font-extrabold text-base tracking-tight text-white" data-no-i18n="true">AnesPilot</span>
+              <span id="app-version-badge" data-no-i18n="true" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono">v1.6.0</span>
             </div>
             <div class="text-[10px] text-slate-400 font-medium">麻醉副駕駛 &bull; 開刀房臨床隨身手冊</div>
           </div>
         </div>
 
         <!-- Quick Patient Summary Badge & Crisis Action -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+          <!-- Offline Instant Language Switcher (zh-TW / EN / zh-CN) -->
+          <select id="lang-switcher" data-no-i18n="true" aria-label="Language Switcher" title="Switch Language / 切換語言" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-cyan-300 text-[11px] font-bold cursor-pointer outline-none hover:border-cyan-500 transition">
+            <option value="zh-TW">🌐 繁中</option>
+            <option value="en">🌐 EN</option>
+            <option value="zh-CN">🌐 简中</option>
+          </select>
+
           <!-- Google Sign-In & Cloud Sync Profile -->
           <div id="google-auth-container" class="flex items-center">
             <button id="btn-google-login" class="glove-btn py-1 px-2.5 bg-white text-slate-800 hover:bg-slate-100 border border-slate-300 font-bold text-xs rounded-lg shadow-sm flex items-center gap-1.5" onclick="window.handleGoogleLogin()">
@@ -274,11 +287,11 @@
                 <span class="moon-crater"></span>
               </span>
             </span>
-            <span id="theme-icon" class="theme-label hidden sm:inline-block">🌙 刀房暗室</span>
+            <span id="theme-icon" data-no-i18n="true" class="theme-label hidden sm:inline-block">🌙 刀房暗室</span>
           </button>
 
           <!-- Uiverse CRISIS 3D EMERGENCY BUTTON -->
-          <button id="btn-quick-crisis" class="crisis-3d-btn" title="緊急危機應變流程 (ACLS / MH / LAST / DAS)">
+          <button id="btn-quick-crisis" data-no-i18n="true" class="crisis-3d-btn" title="緊急危機應變流程 (ACLS / MH / LAST / CICO)">
             <span class="text-sm">🚨</span>
             <span class="tracking-wide">CRISIS</span>
           </button>
@@ -291,17 +304,17 @@
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="flex items-center gap-1">
             <span class="text-xs text-slate-400">體重:</span>
-            <span id="profile-display-weight" class="font-black text-emerald-400 text-base">70 kg</span>
+            <span id="profile-display-weight" data-no-i18n="true" class="font-black text-emerald-400 text-base">70 kg</span>
           </div>
           <div class="h-3 w-px bg-slate-700"></div>
           <div class="flex items-center gap-1">
             <span class="text-xs text-slate-400">年齡:</span>
-            <span id="profile-display-age" class="font-bold text-slate-200 text-xs">35 歲 (成人)</span>
+            <span id="profile-display-age" data-no-i18n="true" class="font-bold text-slate-200 text-xs">35 歲 (成人)</span>
           </div>
           <div class="h-3 w-px bg-slate-700"></div>
-          <div id="profile-ibw-badge" class="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-950/70 border border-amber-500/50 shadow-sm cursor-pointer hover:border-amber-400 transition-all" title="點擊查看 Devine 與 BMI 公式換算詳解">
-            <span class="text-xs font-bold text-amber-400">IBW:</span>
-            <span id="profile-display-ibw" class="font-black text-amber-300 text-base tracking-wide">65.9 kg</span>
+          <div id="profile-ibw-badge" class="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-950/70 border border-amber-500/50 shadow-sm cursor-pointer hover:border-amber-400 transition-all" title="點擊查看理想體重計算公式詳解">
+            <span class="text-xs font-bold text-amber-400" data-no-i18n="true">IBW:</span>
+            <span id="profile-display-ibw" data-no-i18n="true" class="font-black text-amber-300 text-base tracking-wide">65.9 kg</span>
           </div>
         </div>
 
@@ -356,7 +369,7 @@
         <div>
           <label class="text-[11px] text-slate-400 font-semibold">性別</label>
           <div class="mt-0.5">
-            <button id="btn-gender-toggle" class="glove-btn w-full py-2 bg-sky-950/60 text-sky-300 border border-sky-700/50 text-xs">
+            <button id="btn-gender-toggle" data-no-i18n="true" class="glove-btn w-full py-2 bg-sky-950/60 text-sky-300 border border-sky-700/50 text-xs">
               男性 ♂
             </button>
           </div>
@@ -379,7 +392,7 @@
         <span>🧪 局麻藥毒性</span>
       </div>
       <div class="nav-tab" data-tab="asra">
-        <span>🩸 ASRA 抗凝血</span>
+        <span>🩸 抗凝血停藥</span>
       </div>
       <div class="nav-tab" data-tab="infusion">
         <span>⏱️ 升壓輸注幫浦</span>
@@ -442,7 +455,7 @@
     <footer class="site-footer mx-3 mt-4 mb-2 p-4 rounded-xl border border-slate-800/80 bg-slate-900/40 text-xs text-slate-400">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
         <div>
-          <span class="font-extrabold text-slate-200">AnesPilot 麻醉副駕駛 v1.5.0</span>
+          <span class="font-extrabold text-slate-200" data-no-i18n="true">AnesPilot v1.6.0</span>
           <span class="ml-1.5 text-slate-500">免費開源・100% 本地離線手術室臨床輔助系統</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -461,7 +474,7 @@
         </div>
       </div>
       <p class="mt-2 leading-relaxed text-[11px] text-slate-500">
-        <strong class="text-amber-400/90">重要醫療提示：</strong>本系統（AnesPilot）僅供具備執照之醫療專業人員作為臨床速查、藥量核算與風險評估參考工具（涵蓋小兒/高齡藥量、術後譫妄 POD/4AT、超音波神經阻斷 CPNB/MMA、LAST 局麻毒性、ASRA 抗凝血停藥、Apfel/STOP-Bang/RCRI 及 ERAS/SBAR），<strong>非核准醫療器材，不可取代醫師之獨立臨床判斷</strong>。所有計算與病例紀錄均預設 <strong>100% 本地離線儲存</strong>，請勿輸入任何病患真實姓名、身分證字號或病歷號等個人可識別資料。
+        <strong class="text-amber-400/90">重要醫療提示：</strong>本系統（AnesPilot）為獨立非官方開源臨床參考工具，僅供具備執照之醫療專業人員參考（涵蓋小兒/高齡藥量、術後譫妄 POD/4AT、超音波神經阻斷 CPNB/MMA、LAST 局麻毒性、圍術期抗凝血停藥、Apfel/OSA/RCRI 及 ERAS/SBAR），<strong>非核准醫療器材，與各醫學會及藥廠無隸屬或背書關係，不可取代醫師獨立臨床判斷</strong>。所有臨床輸入預設 <strong>100% 本地離線儲存</strong>，嚴禁輸入病患真實姓名或病歷號。
       </p>
       <noscript>
         <div class="mt-3 p-3 rounded border border-amber-600 text-amber-300">
@@ -516,7 +529,7 @@
           <h2 id="legal-modal-title" class="text-base sm:text-lg font-black text-white flex items-center gap-2">
             <span>⚖️</span> AnesPilot 醫療免責聲明與隱私權保護政策
           </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">公開版本 v1.5.0 &bull; 臨床決策輔助參考 &bull; 本地零追蹤架構</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">公開版本 v1.6.0 &bull; 臨床決策輔助參考 &bull; 本地零追蹤架構</p>
         </div>
         <button id="btn-legal-close" type="button" onclick="window.closeLegalModal()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
           ✕ 關閉
@@ -544,12 +557,12 @@
             <p class="text-slate-400 text-xs">本網頁工具未經台灣衛生福利部食品藥物管理署（TFDA）、美國 FDA 或任何衛生主管機關核准為醫療器材軟體（SaMD）。所有公式計算結果、給藥劑量範圍、神經阻斷建議與風險分級均不構成正式醫囑、診斷或治療處方。</p>
           </div>
           <div>
-            <h3 class="font-bold text-slate-100 mb-1">2. 臨床文獻參照與核對義務</h3>
-            <p class="text-slate-400 text-xs">系統內建之計算模型參照《Morgan &amp; Mikhail's Clinical Anesthesiology (7e)》、《Goodman &amp; Gilman's (14e)》、ASRA 抗凝血第 5 版指引、NYSORA、AHA ACLS、ESAIC/ASA 術後譫妄指引及 PROSPECT/ERAS 建議編寫。惟醫學指引持續演進，且每位病患生理狀況各異，使用者於實際給藥或處置前，<strong>必須親自覆核藥品仿單、院內標準作業程序（SOP）與病患即時生命徵象</strong>。</p>
+            <h3 class="font-bold text-slate-100 mb-1">2. 獨立非官方專案與商標歸屬聲明</h3>
+            <p class="text-slate-400 text-xs">本系統為完全獨立開發之免費開源參考工具，與 McGraw-Hill、AccessAnesthesiology、ASRA Pain Medicine、NYSORA、MHAUS、AHA、DAS、UHN (STOP-Bang) 及各大藥廠<strong>無任何隸屬、授權或背書關係</strong>。所有提及之學術文獻與商品名商標皆歸原權利人所有；4AT 係依 CC BY 4.0 條款合法改作並註明原作者。</p>
           </div>
           <div>
-            <h3 class="font-bold text-slate-100 mb-1">3. 責任限制條款</h3>
-            <p class="text-slate-400 text-xs">本軟體依「現狀（AS-IS）」免費提供，開發者不對程式錯誤、瀏覽器相容性、離線快取延遲或任何因使用本工具所生之直接、間接醫療糾紛或損害承擔法律責任。一般民眾請勿依本工具內容自行用藥或更改治療計畫，相關醫療問題請諮詢專科醫師。</p>
+            <h3 class="font-bold text-slate-100 mb-1">3. 臨床文獻核對義務與責任限制</h3>
+            <p class="text-slate-400 text-xs">醫學實證持續演進且病患生理變化劇烈，執業人員於實際給藥前<strong>必須親自覆核藥品仿單與院內 SOP</strong>。本軟體依「現狀（AS-IS）」免費提供，開發者不對任何計算誤差或臨床結果承擔法律責任；一般民眾切勿依此自行用藥。</p>
           </div>
         </div>
 
@@ -585,7 +598,7 @@
   </div>
 
   <!-- Main ES Module Script with Version Query -->
-  <script type="module" src="./js/app.js?v=1.5.0"></script>
+  <script type="module" src="./js/app.js?v=1.6.0"></script>
 
   <!-- Service Worker Registration with Immediate Update & Cache Buster -->
   <script>
@@ -599,9 +612,9 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.5.0')
+        navigator.serviceWorker.register('./sw.js?v=1.6.0')
           .then((reg) => {
-            console.log('AnesPilot Offline Service Worker Ready (v1.5.0):', reg.scope);
+            console.log('AnesPilot Offline Service Worker Ready (v1.6.0):', reg.scope);
             reg.update();
           })
           .catch((err) => console.log('Service Worker setup note:', err));

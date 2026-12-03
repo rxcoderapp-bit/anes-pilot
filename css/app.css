@@ -1317,3 +1317,11 @@ body.theme-light .site-footer {
   background: #ffffff !important;
   border-color: #e2e8f0 !important;
 }
+
+
+/* Language Switcher Pill Light Mode */
+body.theme-light #lang-switcher {
+  background-color: #f1f5f9 !important;
+  color: #0369a1 !important;
+  border-color: #cbd5e1 !important;
+}
