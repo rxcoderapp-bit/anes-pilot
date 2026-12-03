@@ -2,18 +2,102 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>AnesPilot - 麻醉副駕駛 | 手術室隨身臨床輔助系統</title>
-  <meta name="description" content="專為麻醉科醫師設計的手術室臨床速查、小兒藥量、危急應變、局麻藥毒性及抗凝血決策系統。">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AnesPilot 麻醉副駕駛 | 手術室臨床速查、術後譫妄(POD)預防、小兒高齡藥量與 ASRA 抗凝血決策系統</title>
+  <meta name="description" content="AnesPilot 麻醉副駕駛是免費、100% 離線可用的手術室臨床輔助工具：內建術後譫妄 (POD) 與 4AT 風險篩檢、高齡護腦減量與 Age-Adjusted MAC、超音波神經阻斷導管 (CPNB/ACB/PENG) 與多模式止痛 (MMA)、小兒 Traub-Kichen 與成人 Devine 理想體重計算、局麻藥毒性 (LAST) 儀表板、ASRA 抗凝血停藥決策樹、升壓幫浦調速、Apfel/STOP-Bang/RCRI 量表與智慧 SBAR 交班。">
+  <meta name="keywords" content="麻醉副駕駛,AnesPilot,麻醉計算機,術後譫妄,POD預防,4AT評估,高齡麻醉,小兒理想體重,IBW計算,超音波神經阻斷,CPNB,內收肌管阻斷,ACB,多模式止痛,MMA,局麻藥毒性,LAST計算,ASRA抗凝血指引,升壓藥幫浦流速,Apfel評分,STOP-Bang,RCRI,惡性高熱,ERAS術後加速康復,開刀房臨床輔助">
+  <meta name="author" content="AnesPilot Clinical Project">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://rxcoderapp-bit.github.io/anes-pilot/">
+
+  <!-- Open Graph (LINE / Facebook / Threads / LinkedIn Sharing) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="AnesPilot 麻醉副駕駛">
+  <meta property="og:title" content="AnesPilot 麻醉副駕駛 | 開刀房臨床速查、術後譫妄(POD)護腦與神經阻斷輔助系統">
+  <meta property="og:description" content="免費開源、100% 離線可用之手術室臨床輔助系統：高齡護腦與術後譫妄 (POD/4AT)、小兒/成人藥量與 IBW、超音波 CPNB 神經阻斷與多模式止痛、LAST 局麻毒性、ASRA 抗凝血停藥樹與智慧 SBAR 交班。">
+  <meta property="og:url" content="https://rxcoderapp-bit.github.io/anes-pilot/">
+  <meta property="og:image" content="https://rxcoderapp-bit.github.io/anes-pilot/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AnesPilot 麻醉副駕駛 — 手術室隨身臨床輔助與術後譫妄風險預警系統">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AnesPilot 麻醉副駕駛 | 手術室臨床速查與術後譫妄預防輔助系統">
+  <meta name="twitter:description" content="涵蓋高齡護腦與 POD/4AT 評估、CPNB 神經阻斷與多模式止痛、小兒/成人藥量、LAST 局麻毒性、ASRA 抗凝血指引與智慧 SBAR 交班。100% 本地離線安全運作。">
+  <meta name="twitter:image" content="https://rxcoderapp-bit.github.io/anes-pilot/og-image.png">
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2305070a' stroke='%2306b6d4' stroke-width='5'/><path d='M22 52 L38 52 L47 26 L56 74 L65 46 L72 52 L78 52' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#05070a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+  <!-- Schema.org Structured Data (Google Rich Results / MedicalWebPage + SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://rxcoderapp-bit.github.io/anes-pilot/#webpage",
+        "url": "https://rxcoderapp-bit.github.io/anes-pilot/",
+        "name": "AnesPilot 麻醉副駕駛 | 手術室臨床速查與術後譫妄預防輔助系統",
+        "inLanguage": "zh-TW",
+        "description": "專為麻醉科醫師與手術室團隊打造之免費離線臨床輔助工具，涵蓋高齡護腦與術後譫妄(POD)風險評估、4AT篩檢、超音波神經阻斷(CPNB)與多模式止痛(MMA)、小兒與成人藥量計算、局麻藥毒性(LAST)監控與ASRA抗凝血決策。",
+        "medicalAudience": {
+          "@type": "MedicalAudience",
+          "audienceType": "Clinician"
+        },
+        "specialty": {
+          "@type": "MedicalSpecialty",
+          "name": "Anesthesia"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AnesPilot 麻醉副駕駛",
+        "applicationCategory": "MedicalApplication",
+        "operatingSystem": "Web, iOS, Android, Windows, macOS",
+        "softwareVersion": "1.5.0",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TWD"
+        },
+        "url": "https://rxcoderapp-bit.github.io/anes-pilot/",
+        "featureList": [
+          "小兒(Traub-Kichen)與成人(Devine)理想體重與氣道藥量速查",
+          "高齡護腦劑量自動調降、Age-Adjusted MAC 與 AGS Beers 藥物警示",
+          "術後譫妄 (POD) 術前風險評估與 4AT 術後快速篩檢",
+          "超音波神經阻斷導管 (CPNB/ACB/PENG) 與多模式止痛 (MMA) 決策輔助",
+          "局部麻醉藥綜合毒性 (LAST) 累積儀表板與 ASRA 抗凝血停藥樹",
+          "跨模組副駕駛風險雷達、智慧 SBAR 交班與 ERAS 檢核清單"
+        ]
+      }
+    ]
+  }
+  </script>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Privacy-First Anonymous Traffic Analytics (GA4 - No Ads, No PII, Offline-Safe) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CKQGY29D97"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CKQGY29D97', {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+  </script>
   <!-- Custom Dark OR & High Contrast Clinical Styles -->
-  <link rel="stylesheet" href="./css/app.css?v=1.4.0">
+  <link rel="stylesheet" href="./css/app.css?v=1.5.0">
   <style>
     /* Instant Universal Text Selection */
     *, *::before, *::after {
@@ -155,7 +239,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="font-extrabold text-base tracking-tight text-white">AnesPilot</span>
-              <span id="app-version-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono">v1.4.0</span>
+              <span id="app-version-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono">v1.5.0</span>
             </div>
             <div class="text-[10px] text-slate-400 font-medium">麻醉副駕駛 &bull; 開刀房臨床隨身手冊</div>
           </div>
@@ -236,6 +320,9 @@
           <button class="preset-btn" data-w="70" data-a="40" data-h="172" data-f="false">
             👨 70kg (男)
           </button>
+          <button class="preset-btn" data-w="58" data-a="75" data-h="156" data-f="true">
+            👵 75歲 58kg (高齡)
+          </button>
           <button class="preset-btn" data-w="100" data-a="50" data-h="170" data-f="false">
             🦹 100kg (肥胖)
           </button>
@@ -285,6 +372,9 @@
       <div class="nav-tab crisis-tab" data-tab="crisis">
         <span>🚨 危機應變</span>
       </div>
+      <div class="nav-tab" data-tab="block">
+        <span>💉 阻斷與止痛</span>
+      </div>
       <div class="nav-tab" data-tab="toxicity">
         <span>🧪 局麻藥毒性</span>
       </div>
@@ -295,15 +385,18 @@
         <span>⏱️ 升壓輸注幫浦</span>
       </div>
       <div class="nav-tab" data-tab="scores">
-        <span>📊 術前評估量表</span>
+        <span>📊 評估與譫妄</span>
       </div>
       <div class="nav-tab" data-tab="logbook">
-        <span>📓 麻醉日誌 & SBAR</span>
+        <span>📓 日誌 & SBAR</span>
       </div>
     </div>
 
     <!-- Main Content Workspaces -->
     <main class="p-3 flex-1">
+      <!-- Co-pilot Cross-Tab Risk Radar (Always visible above active tab) -->
+      <div id="copilot-radar-bar" class="mb-3"></div>
+
       <!-- 1. Dosing Tab Panel -->
       <section id="panel-dosing" class="tab-content">
         <div id="dosing-results-container"></div>
@@ -314,34 +407,71 @@
         <div id="crisis-container"></div>
       </section>
 
-      <!-- 3. Toxicity Tab Panel -->
+      <!-- 3. Block & Multimodal Analgesia Panel -->
+      <section id="panel-block" class="tab-content hidden">
+        <div id="block-container"></div>
+      </section>
+
+      <!-- 4. Toxicity Tab Panel -->
       <section id="panel-toxicity" class="tab-content hidden">
         <div id="toxicity-container"></div>
       </section>
 
-      <!-- 4. ASRA Tab Panel -->
+      <!-- 5. ASRA Tab Panel -->
       <section id="panel-asra" class="tab-content hidden">
         <div id="asra-container"></div>
       </section>
 
-      <!-- 5. Infusion Tab Panel -->
+      <!-- 6. Infusion Tab Panel -->
       <section id="panel-infusion" class="tab-content hidden">
         <div id="infusion-container"></div>
       </section>
 
-      <!-- 6. Scores Tab Panel -->
+      <!-- 7. Scores & Delirium Tab Panel -->
       <section id="panel-scores" class="tab-content hidden">
         <div id="scores-container"></div>
       </section>
 
-      <!-- 7. Logbook Tab Panel -->
+      <!-- 8. Logbook, SBAR & ERAS Tab Panel -->
       <section id="panel-logbook" class="tab-content hidden">
         <div id="logbook-container"></div>
       </section>
     </main>
 
-    <!-- Mobile Bottom Tab Navigation (Fixed at bottom for thumb friendliness) -->
-    <nav class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t flex justify-around items-stretch safe-area-bottom">
+    <!-- Clinical Legal, Privacy & SEO Crawlable Footer -->
+    <footer class="site-footer mx-3 mt-4 mb-2 p-4 rounded-xl border border-slate-800/80 bg-slate-900/40 text-xs text-slate-400">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+        <div>
+          <span class="font-extrabold text-slate-200">AnesPilot 麻醉副駕駛 v1.5.0</span>
+          <span class="ml-1.5 text-slate-500">免費開源・100% 本地離線手術室臨床輔助系統</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="window.openLegalModal('disclaimer')" class="px-2.5 py-1 rounded-lg bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-700/50 font-bold text-[11px] cursor-pointer transition">
+            ⚖️ 醫療免責聲明
+          </button>
+          <button type="button" onclick="window.openLegalModal('privacy')" class="px-2.5 py-1 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/60 text-cyan-300 border border-cyan-700/50 font-bold text-[11px] cursor-pointer transition">
+            🔒 隱私權政策
+          </button>
+          <a href="./legal.html" target="_blank" rel="noopener" class="text-[11px] text-slate-400 hover:text-cyan-300 underline decoration-dotted">
+            獨立法律聲明頁 ↗
+          </a>
+          <a href="./admin.html" target="_blank" rel="noopener" class="text-[11px] text-slate-500 hover:text-emerald-300 underline decoration-dotted" title="管理者流量後台（需登入）">
+            📊 流量後台
+          </a>
+        </div>
+      </div>
+      <p class="mt-2 leading-relaxed text-[11px] text-slate-500">
+        <strong class="text-amber-400/90">重要醫療提示：</strong>本系統（AnesPilot）僅供具備執照之醫療專業人員作為臨床速查、藥量核算與風險評估參考工具（涵蓋小兒/高齡藥量、術後譫妄 POD/4AT、超音波神經阻斷 CPNB/MMA、LAST 局麻毒性、ASRA 抗凝血停藥、Apfel/STOP-Bang/RCRI 及 ERAS/SBAR），<strong>非核准醫療器材，不可取代醫師之獨立臨床判斷</strong>。所有計算與病例紀錄均預設 <strong>100% 本地離線儲存</strong>，請勿輸入任何病患真實姓名、身分證字號或病歷號等個人可識別資料。
+      </p>
+      <noscript>
+        <div class="mt-3 p-3 rounded border border-amber-600 text-amber-300">
+          AnesPilot 麻醉副駕駛需要啟用 JavaScript 以執行即時臨床計算（包含小兒 Traub-Kichen 與成人 Devine 理想體重 IBW、高齡 Age-Adjusted MAC、術後譫妄 POD 與 4AT 評估、超音波周邊神經阻斷 CPNB 與多模式止痛 MMA、局部麻醉藥毒性 LAST、ASRA 抗凝血指引與升壓輸注幫浦流速計算）。
+        </div>
+      </noscript>
+    </footer>
+
+    <!-- Mobile Bottom Tab Navigation (Fixed at bottom, horizontally scrollable for glove friendliness) -->
+    <nav class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t flex items-stretch overflow-x-auto safe-area-bottom">
       <div class="nav-tab active" data-tab="dosing">
         <span class="text-base">⚡</span>
         <span>速查盤</span>
@@ -349,6 +479,10 @@
       <div class="nav-tab crisis-tab text-rose-400" data-tab="crisis">
         <span class="text-base">🚨</span>
         <span>危機</span>
+      </div>
+      <div class="nav-tab" data-tab="block">
+        <span class="text-base">💉</span>
+        <span>阻斷止痛</span>
       </div>
       <div class="nav-tab" data-tab="toxicity">
         <span class="text-base">🧪</span>
@@ -364,17 +498,94 @@
       </div>
       <div class="nav-tab" data-tab="scores">
         <span class="text-base">📊</span>
-        <span>量表</span>
+        <span>量表譫妄</span>
       </div>
       <div class="nav-tab" data-tab="logbook">
         <span class="text-base">📓</span>
-        <span>日誌</span>
+        <span>日誌SBAR</span>
       </div>
     </nav>
   </div>
 
+  <!-- Medical Disclaimer & Privacy Policy Modal (First-Visit Gate & Anytime Access) -->
+  <div id="legal-modal" class="legal-modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal-card w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
+        <div>
+          <h2 id="legal-modal-title" class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+            <span>⚖️</span> AnesPilot 醫療免責聲明與隱私權保護政策
+          </h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">公開版本 v1.5.0 &bull; 臨床決策輔助參考 &bull; 本地零追蹤架構</p>
+        </div>
+        <button id="btn-legal-close" type="button" onclick="window.closeLegalModal()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
+          ✕ 關閉
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="flex border-b border-slate-800 bg-slate-900/50 text-xs font-bold">
+        <button id="legal-tab-disclaimer" type="button" onclick="window.switchLegalTab('disclaimer')" class="flex-1 py-2.5 text-center border-b-2 border-amber-400 text-amber-300 cursor-pointer">
+          ⚖️ 醫療免責聲明 (Disclaimer)
+        </button>
+        <button id="legal-tab-privacy" type="button" onclick="window.switchLegalTab('privacy')" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200 cursor-pointer">
+          🔒 隱私權保護政策 (Privacy)
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs sm:text-sm leading-relaxed text-slate-300 flex-1">
+        <div id="legal-content-disclaimer" class="space-y-3">
+          <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-600/50 text-amber-200 text-xs">
+            <strong>⚠️ 專業使用聲明：</strong>本系統（AnesPilot 麻醉副駕駛）專為受過專業訓練之麻醉科醫師、麻醉專科護理師及相關醫療人員設計，僅作為<strong>輔助計算與臨床文獻速查參考</strong>，不得作為唯一醫療決策依據。
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-100 mb-1">1. 非醫療器材軟體（Non-SaMD）與無醫療行為保證</h3>
+            <p class="text-slate-400 text-xs">本網頁工具未經台灣衛生福利部食品藥物管理署（TFDA）、美國 FDA 或任何衛生主管機關核准為醫療器材軟體（SaMD）。所有公式計算結果、給藥劑量範圍、神經阻斷建議與風險分級均不構成正式醫囑、診斷或治療處方。</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-100 mb-1">2. 臨床文獻參照與核對義務</h3>
+            <p class="text-slate-400 text-xs">系統內建之計算模型參照《Morgan &amp; Mikhail's Clinical Anesthesiology (7e)》、《Goodman &amp; Gilman's (14e)》、ASRA 抗凝血第 5 版指引、NYSORA、AHA ACLS、ESAIC/ASA 術後譫妄指引及 PROSPECT/ERAS 建議編寫。惟醫學指引持續演進，且每位病患生理狀況各異，使用者於實際給藥或處置前，<strong>必須親自覆核藥品仿單、院內標準作業程序（SOP）與病患即時生命徵象</strong>。</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-100 mb-1">3. 責任限制條款</h3>
+            <p class="text-slate-400 text-xs">本軟體依「現狀（AS-IS）」免費提供，開發者不對程式錯誤、瀏覽器相容性、離線快取延遲或任何因使用本工具所生之直接、間接醫療糾紛或損害承擔法律責任。一般民眾請勿依本工具內容自行用藥或更改治療計畫，相關醫療問題請諮詢專科醫師。</p>
+          </div>
+        </div>
+
+        <div id="legal-content-privacy" class="hidden space-y-3">
+          <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-600/50 text-emerald-200 text-xs">
+            <strong>🛡️ 本地優先・臨床零外洩承諾：</strong>AnesPilot 所有病患體重、年齡、風險量表與病例日誌均預設留存於您自己的裝置（LocalStorage），<strong>絕不向伺服器傳送任何病患臨床數據</strong>，亦不使用廣告或跨站行銷追蹤。
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-100 mb-1">1. 本地資料儲存（LocalStorage &amp; 離線快取）</h3>
+            <p class="text-slate-400 text-xs">病患體重／年齡參數、自訂輸注藥物配方與匿名病例日誌僅保存於使用者瀏覽器的 <code>localStorage</code> 與 Service Worker 離線快取內。您可隨時透過「日誌 &amp; SBAR」頁面清空資料，或直接清除瀏覽器快取徹底刪除。</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-100 mb-1">2. 嚴格禁止輸入病患個資（去識別化 / PDPA &amp; HIPAA 精神）</h3>
+            <p class="text-slate-400 text-xs">為遵循台灣《個人資料保護法》及醫療隱私最高標準，<strong>嚴禁於本系統之日誌、備註或 SBAR 欄目中輸入病患真實姓名、身分證字號、出生年月日、聯絡方式或醫院病歷號碼（PII / PHI）</strong>。</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-100 mb-1">3. 去識別化匿名瀏覽統計與外部資源說明</h3>
+            <p class="text-slate-400 text-xs">為了解系統使用狀況以持續優化醫療介面，本公開網頁啟用<strong>匿名化流量統計</strong>（Google Analytics 4 已關閉廣告個人化與 Google Signals 並啟用 IP 匿名化，搭配 Firebase 匿名計數器），僅彙整總瀏覽次數、每日訪次與功能分頁點閱熱度，<strong>不紀錄亦不回傳任何病患數值或個人資訊</strong>。若您自行啟用 Google 登入同步，病例將加密儲存於綁定之 Firebase 專案；本網站託管於 GitHub Pages 並載入 Tailwind CSS CDN。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-800 bg-slate-900/90 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <a href="./legal.html" target="_blank" rel="noopener" class="text-xs text-cyan-400 hover:underline">
+          查看完整獨立聲明網頁 (legal.html) ↗
+        </a>
+        <button id="btn-legal-accept" type="button" onclick="window.acceptFirstVisitDisclaimer()" class="glove-btn w-full sm:w-auto bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white font-black text-xs px-5 py-2.5 rounded-xl shadow-lg">
+          ✅ 我已詳細閱讀並同意以上聲明，進入系統
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Main ES Module Script with Version Query -->
-  <script type="module" src="./js/app.js?v=1.4.0"></script>
+  <script type="module" src="./js/app.js?v=1.5.0"></script>
 
   <!-- Service Worker Registration with Immediate Update & Cache Buster -->
   <script>
@@ -388,9 +599,9 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.4.0')
+        navigator.serviceWorker.register('./sw.js?v=1.5.0')
           .then((reg) => {
-            console.log('AnesPilot Offline Service Worker Ready (v1.4.0):', reg.scope);
+            console.log('AnesPilot Offline Service Worker Ready (v1.5.0):', reg.scope);
             reg.update();
           })
           .catch((err) => console.log('Service Worker setup note:', err));

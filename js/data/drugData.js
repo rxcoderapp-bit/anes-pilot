@@ -165,12 +165,46 @@ export const DRUG_DATABASE = {
     return { ebv, mabl, ebvFactor, reference: "Morgan & Mikhail's Ch. 49 & Goodman & Gilman Ch. 37" };
   },
 
-  // Detailed drug dosages with AccessAnesthesiology Citations
+  // Calculate Age-Adjusted MAC (Mapleson 1996 / Nickalls & Mapleson 2003, Morgan & Mikhail 7e Ch. 8)
+  calculateAgeAdjustedMac(ageYears) {
+    const age = Math.max(0.5, Number(ageYears) || 40);
+    if (age < 1) {
+      return {
+        sevoflurane: 3.2,
+        desflurane: 9.0,
+        isoflurane: 1.6,
+        reductionPct: 0,
+        reference: "Mapleson (1996) / Morgan & Mikhail 7e Ch. 8 (Infant MAC)"
+      };
+    }
+    const factor = Math.pow(10, -0.00269 * (age - 40));
+    const reductionPct = age > 40 ? Math.round((1 - factor) * 100) : 0;
+    return {
+      sevoflurane: Math.round(2.0 * factor * 100) / 100,
+      desflurane: Math.round(6.0 * factor * 100) / 100,
+      isoflurane: Math.round(1.15 * factor * 100) / 100,
+      reductionPct,
+      reference: "Mapleson (1996) / Nickalls & Mapleson (2003), M&M 7e Ch. 8"
+    };
+  },
+
+  // Detailed drug dosages with AccessAnesthesiology Citations & Geriatric Brain-Protective Adjustments
   getDosages(weightKg, ageYears, isFemale = false, ibw = null) {
     const w = weightKg;
     const activeIbw = (ibw && ibw > 0) ? ibw : w;
     const isPed = ageYears < 12;
     const isInfant = ageYears < 1;
+    const isGeriatric = ageYears >= 65;
+    const isVeryElderly = ageYears >= 75;
+
+    const propofolLow = isPed ? 2.5 : (isVeryElderly ? 0.8 : (isGeriatric ? 1.0 : 1.5));
+    const propofolHigh = isPed ? 3.5 : (isVeryElderly ? 1.2 : (isGeriatric ? 1.5 : 2.5));
+
+    const fentLow = isGeriatric ? 0.5 : 1.0;
+    const fentHigh = isGeriatric ? 1.5 : 2.0;
+
+    const morphLow = isGeriatric ? 0.03 : 0.05;
+    const morphHigh = isGeriatric ? 0.08 : 0.15;
 
     return {
       // 1. Induction & Muscle Relaxants
@@ -179,33 +213,42 @@ export const DRUG_DATABASE = {
           id: "propofol",
           name: "Propofol (二異丙酚 / 靜脈誘導)",
           badge: "TBW",
-          perKg: isPed ? "2.5 - 3.5 mg/kg" : "1.5 - 2.5 mg/kg",
-          dose: isPed
-            ? `${Math.round(w * 2.5)} - ${Math.round(w * 3.5)} mg`
-            : `${Math.round(w * 1.5)} - ${Math.round(w * 2.5)} mg`,
-          note: isPed ? "小兒分佈體積大且代謝快，劑量偏高" : "年長衰弱或心血管高危者降至 1.0 - 1.5 mg/kg",
-          source: "Morgan & Mikhail's 7e Ch. 8 / Goodman & Gilman 14e Ch. 21",
+          geriatricTag: isGeriatric ? { type: "adjust", label: isVeryElderly ? "👵 超高齡減量 40-50%" : "👵 高齡自動減量" } : null,
+          perKg: `${propofolLow} - ${propofolHigh} mg/kg`,
+          dose: `${Math.round(w * propofolLow)} - ${Math.round(w * propofolHigh)} mg`,
+          note: isPed
+            ? "小兒分佈體積大且代謝快，劑量偏高"
+            : (isGeriatric
+              ? "高齡已自動下修！建議慢速分次滴定，預防誘導後低血壓與腦灌流不足 (維持 BIS 40-60)"
+              : "年長衰弱或心血管高危者降至 1.0 - 1.5 mg/kg"),
+          source: "Morgan & Mikhail's 7e Ch. 8 & Ch. 43 (Geriatric) / Goodman & Gilman 14e Ch. 21",
           mechanism: "增強 GABA_A 受體抑制性氯離子通道開放，輕度阻斷 NMDA 受體",
-          pearls: "引發全身血管阻力 (SVR) 下降致低血壓；具止吐效果；無止痛作用；長時輸注需警惕 PRIS (二異丙酚輸注症候群)"
+          pearls: "引發全身血管阻力 (SVR) 下降致低血壓；具止吐效果；高齡者對劑量極度敏感，過量易引發腦波爆發抑制 (Burst Suppression) 增加術後譫妄風險"
         },
         {
           id: "ketamine",
           name: "Ketamine (氯胺酮 / 解離性麻醉)",
           badge: "TBW",
-          perKg: "1.0 - 2.0 mg/kg IV (4-6 mg/kg IM)",
-          dose: `${Math.round(w * 1.0)} - ${Math.round(w * 2.0)} mg IV`,
-          note: "血行動態不穩、氣喘及血容積不足患者首選",
-          source: "Morgan & Mikhail's 7e Ch. 8 / Goodman & Gilman 14e Ch. 21",
+          geriatricTag: isGeriatric ? { type: "caution", label: "⚠️ 譫妄/幻覺高危慎用" } : null,
+          perKg: isGeriatric ? "0.5 - 1.0 mg/kg IV (高齡減量慎用)" : "1.0 - 2.0 mg/kg IV (4-6 mg/kg IM)",
+          dose: isGeriatric
+            ? `${Math.round(w * 0.5)} - ${Math.round(w * 1.0)} mg IV`
+            : `${Math.round(w * 1.0)} - ${Math.round(w * 2.0)} mg IV`,
+          note: isGeriatric ? "高齡易誘發術後幻覺與譫妄，非休克急救不建議常規誘導（且高齡勿以 BZD 壓制幻覺）" : "血行動態不穩、氣喘及血容積不足患者首選",
+          source: "Morgan & Mikhail's 7e Ch. 8 / ASA Brain Health Initiative",
           mechanism: "非競爭性 NMDA 受體拮抗劑，抑制脊髓丘腦側束痛覺傳導",
-          pearls: "中樞興奮刺激交感神經，維持血壓心率並擴張支氣管；保留自體呼吸反應；可預防性給予 Midazolam 減輕術後譫妄惡夢"
+          pearls: "中樞興奮刺激交感神經，維持血壓心率並擴張支氣管；保留自體呼吸反應；高齡患者使用需警惕幻覺與術後譫妄 (POD)"
         },
         {
           id: "etomidate",
           name: "Etomidate (依托咪酯 / 心血管穩定)",
           badge: "TBW",
-          perKg: "0.2 - 0.3 mg/kg IV",
-          dose: `${(w * 0.2).toFixed(1)} - ${(w * 0.3).toFixed(1)} mg`,
-          note: "極佳心血管穩定度，對心輸出量及 MAP 影響極微",
+          geriatricTag: isGeriatric ? { type: "safe", label: "🛡️ 血壓平穩護腦灌流" } : null,
+          perKg: isGeriatric ? "0.15 - 0.25 mg/kg IV (高齡微調)" : "0.2 - 0.3 mg/kg IV",
+          dose: isGeriatric
+            ? `${(w * 0.15).toFixed(1)} - ${(w * 0.25).toFixed(1)} mg`
+            : `${(w * 0.2).toFixed(1)} - ${(w * 0.3).toFixed(1)} mg`,
+          note: "極佳心血管穩定度，對心輸出量及 MAP 影響極微，保護高齡腦灌流壓",
           source: "Morgan & Mikhail's 7e Ch. 8 / Goodman & Gilman 14e Ch. 21",
           mechanism: "選擇性 GABA_A 受體促效劑",
           pearls: "可抑制 11-beta-hydroxylase，短暫抑制腎上腺皮質醇生成達 4-8 小時；常引起肌陣攣 (Myoclonus)"
@@ -258,12 +301,13 @@ export const DRUG_DATABASE = {
           id: "sugammadex_mod",
           name: "Sugammadex (中度阻滯逆轉 - TOF ≥ 2)",
           badge: "TBW",
+          geriatricTag: isGeriatric ? { type: "safe", label: "🛡️ 護腦首選 (免抗膽鹼)" } : null,
           perKg: "2.0 mg/kg",
           dose: `${Math.round(w * 2.0)} mg (${(w * 2.0 / 100).toFixed(1)} 瓶 100mg/mL)`,
           note: "依實際體重 (TBW) 給予，約 2-3 分鐘完全恢復 TOF ratio > 0.9",
           source: "Morgan & Mikhail's 7e Ch. 11 / Goodman & Gilman 14e Ch. 12",
           mechanism: "修飾型 gamma-環糊精，於血漿中與 Rocuronium 形成超高親和力 1:1 螯合複合物",
-          pearls: "不具抗膽鹼酶副作用（不需加 Atropine）；可能螯合口服避孕藥，需叮嚀女性患者 7 天內採取額外避孕措施"
+          pearls: "不具抗膽鹼酶副作用（不需加 Atropine，降低高齡術後譫妄與殘餘肌無力風險）；可能螯合口服避孕藥，需叮嚀女性患者 7 天內採取額外避孕措施"
         },
         {
           id: "sugammadex_deep",
@@ -295,19 +339,25 @@ export const DRUG_DATABASE = {
           id: "fentanyl",
           name: "Fentanyl (芬太尼 / 強效短效鴉片類)",
           badge: "TBW",
-          perKg: "1 - 2 mcg/kg (插管前誘導) / 2-5 mcg/kg (重大手術)",
-          dose: `${Math.round(w * 1.0)} - ${Math.round(w * 2.0)} mcg`,
-          note: "常用規格 50 mcg/mL；高脂溶性，起效約 2-3 分鐘，單劑作用約 30-45 分鐘",
-          source: "Morgan & Mikhail's 7e Ch. 9 / Goodman & Gilman 14e Ch. 23",
+          geriatricTag: isGeriatric ? { type: "adjust", label: "👵 高齡減量 25-50%" } : null,
+          perKg: isGeriatric ? "0.5 - 1.5 mcg/kg (高齡建議減量滴定)" : "1 - 2 mcg/kg (插管前誘導) / 2-5 mcg/kg (重大手術)",
+          dose: `${Math.round(w * fentLow)} - ${Math.round(w * fentHigh)} mcg`,
+          note: isGeriatric
+            ? "高齡已自動下修！優先搭配多模式止痛 (MMA) 與神經阻斷減少類鴉片累積"
+            : "常用規格 50 mcg/mL；高脂溶性，起效約 2-3 分鐘，單劑作用約 30-45 分鐘",
+          source: "Morgan & Mikhail's 7e Ch. 9 & Ch. 43 / Goodman & Gilman 14e Ch. 23",
           mechanism: "純 mu-opioid 受體促效劑，效價約為 Morphine 的 100 倍",
-          pearls: "無組織胺釋放；快速大劑量注射可能引發胸壁僵直 (Wooden chest syndrome)"
+          pearls: "無組織胺釋放；高齡患者腦部敏感度增高，過量易引發呼吸抑制與術後譫妄"
         },
         {
           id: "alfentanil",
           name: "Alfentanil (阿芬太尼)",
           badge: "TBW",
-          perKg: "10 - 20 mcg/kg",
-          dose: `${Math.round(w * 10)} - ${Math.round(w * 20)} mcg`,
+          geriatricTag: isGeriatric ? { type: "adjust", label: "👵 高齡自動減量" } : null,
+          perKg: isGeriatric ? "5 - 10 mcg/kg (高齡減半)" : "10 - 20 mcg/kg",
+          dose: isGeriatric
+            ? `${Math.round(w * 5)} - ${Math.round(w * 10)} mcg`
+            : `${Math.round(w * 10)} - ${Math.round(w * 20)} mcg`,
           note: "超快速起效 (1-1.5分鐘)，短效操作 (如喉鏡檢、短程骨科復位) 首選",
           source: "Morgan & Mikhail's 7e Ch. 9 / Goodman & Gilman 14e Ch. 23",
           mechanism: "低 pKa (6.5) 使高達 90% 呈非游離態，極迅速穿透 BBB",
@@ -317,12 +367,15 @@ export const DRUG_DATABASE = {
           id: "morphine",
           name: "Morphine (嗎啡 / 長效止痛)",
           badge: "TBW",
-          perKg: "0.05 - 0.15 mg/kg",
-          dose: `${(w * 0.05).toFixed(1)} - ${(w * 0.15).toFixed(1)} mg`,
-          note: "起效約 15-20 分鐘，高峰在 45-60 分鐘，維持 4-5 小時",
-          source: "Morgan & Mikhail's 7e Ch. 9 / Goodman & Gilman 14e Ch. 23",
+          geriatricTag: isGeriatric ? { type: "caution", label: "⚠️ 致譫妄/腎累積慎用 (Beers)" } : null,
+          perKg: isGeriatric ? "0.03 - 0.08 mg/kg (高齡減量，優先神經阻斷)" : "0.05 - 0.15 mg/kg",
+          dose: `${(w * morphLow).toFixed(1)} - ${(w * morphHigh).toFixed(1)} mg`,
+          note: isGeriatric
+            ? "高齡極易因代謝物 M6G 累積引發延遲性呼吸抑制與嚴重術後譫妄！強烈建議改採 CPNB + MMA"
+            : "起效約 15-20 分鐘，高峰在 45-60 分鐘，維持 4-5 小時",
+          source: "Morgan & Mikhail's 7e Ch. 9 / AGS Beers Criteria",
           mechanism: "中樞神經系統 mu-opioid 受體促效劑",
-          pearls: "代謝物 Morphine-6-glucuronide 具高活性；腎功能不全者易累積導致呼吸抑制；可能促進組織胺釋放致低血壓"
+          pearls: "代謝物 Morphine-6-glucuronide 具高活性；腎功能不全及高齡者極易累積致譫妄與呼吸抑制"
         },
         {
           id: "neostigmine",
@@ -330,7 +383,7 @@ export const DRUG_DATABASE = {
           badge: "TBW",
           perKg: "0.04 - 0.05 mg/kg (Max 5 mg)",
           dose: `${Math.min(5, Math.round(w * 0.045 * 10) / 10)} mg`,
-          note: "需併用抗膽鹼藥物 (Glycopyrrolate 或 Atropine) 預防嚴重心搏過緩",
+          note: isGeriatric ? "高齡逆轉請務必搭配 Glycopyrrolate（切勿搭配 Atropine），或優先選用 Sugammadex" : "需併用抗膽鹼藥物 (Glycopyrrolate 或 Atropine) 預防嚴重心搏過緩",
           source: "Morgan & Mikhail's 7e Ch. 11 / Goodman & Gilman 14e Ch. 11",
           mechanism: "可逆性抑制乙醯膽鹼水解酶 (AChE)，增加突觸間隙乙醯膽鹼濃度",
           pearls: "給藥前確認 TOF 至少出現 2-4 次跳動；完全阻滯時不可單用 Neostigmine"
@@ -339,12 +392,13 @@ export const DRUG_DATABASE = {
           id: "glycopyrrolate",
           name: "Glycopyrrolate (胃長寧 / 季銨鹽抗膽鹼藥)",
           badge: "TBW",
+          geriatricTag: isGeriatric ? { type: "safe", label: "🛡️ 護腦友善 (不穿 BBB)" } : null,
           perKg: "0.01 mg/kg (配搭 Neostigmine 每 1mg 配 0.2mg)",
           dose: `${(w * 0.01).toFixed(2)} mg`,
           note: "不通過血腦屏障 (BBB)，不引起中樞抗膽鹼症候群 (譫妄、鎮靜)",
-          source: "Morgan & Mikhail's 7e Ch. 11 / Goodman & Gilman 14e Ch. 11",
+          source: "Morgan & Mikhail's 7e Ch. 11 / AGS Beers Criteria",
           mechanism: "周邊毒蕈鹼型乙醯膽鹼受體 (M2/M3) 競爭性阻斷劑",
-          pearls: "抗唾液分泌效果強於 Atropine，心搏過速副作用相對溫和"
+          pearls: "高齡抗膽鹼首選！抗唾液分泌效果強於 Atropine，心搏過速副作用相對溫和且完全不傷腦"
         },
         {
           id: "naloxone",
@@ -400,14 +454,17 @@ export const DRUG_DATABASE = {
           id: "atropine",
           name: "Atropine (阿托品 - 緩脈急救)",
           badge: "急救",
+          geriatricTag: isGeriatric ? { type: "caution", label: "⚠️ 穿 BBB 易致譫妄 (Beers)" } : null,
           perKg: "0.02 mg/kg (小兒最低劑量 0.1 mg，單次上限 0.5 mg)",
           dose: isPed
             ? `${Math.max(0.1, Math.min(0.5, Math.round(w * 0.02 * 100) / 100)).toFixed(2)} mg`
             : "0.5 - 1.0 mg IV (成人上限 3 mg)",
-          note: "劑量過低 (<0.1mg) 反而可能引發中樞副交感興奮致矛盾性心動過緩",
-          source: "Morgan & Mikhail's 7e Ch. 12 / Goodman & Gilman 14e Ch. 11",
+          note: isGeriatric
+            ? "僅限急重症緩脈急救！高齡可穿過血腦屏障引發中樞抗膽鹼譫妄，常規逆轉請改用 Glycopyrrolate"
+            : "劑量過低 (<0.1mg) 反而可能引發中樞副交感興奮致矛盾性心動過緩",
+          source: "Morgan & Mikhail's 7e Ch. 12 / AGS Beers Criteria",
           mechanism: "競合性拮抗竇房結與房室結 M2 毒蕈鹼型乙醯膽鹼受體",
-          pearls: "迷走神經張力過高 (如牽拉腹膜、眼心反射、喉鏡刺激) 引發緩脈首選"
+          pearls: "迷走神經張力過高 (如牽拉腹膜、眼心反射、喉鏡刺激) 引發緩脈首選；高齡者常規給藥易致術後譫妄"
         },
         {
           id: "defib",

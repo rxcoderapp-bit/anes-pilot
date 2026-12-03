@@ -54,7 +54,7 @@ class CloudSyncService {
       // Dynamically load Firebase modules to preserve 100% offline capability
       const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js");
       const { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js");
-      const { getFirestore, doc, getDoc, setDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+      const { getFirestore, doc, getDoc, setDoc, serverTimestamp, increment } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
 
       this.firebaseModules = {
         GoogleAuthProvider,
@@ -63,13 +63,17 @@ class CloudSyncService {
         doc,
         getDoc,
         setDoc,
-        serverTimestamp
+        serverTimestamp,
+        increment
       };
 
       const config = this.getConfig();
       this.app = initializeApp(config);
       this.auth = getAuth(this.app);
       this.db = getFirestore(this.app);
+
+      // Silently record anonymous site pageview (non-blocking, zero PII)
+      this.recordPageView().catch(() => {});
 
       onAuthStateChanged(this.auth, async (user) => {
         this.currentUser = user;
@@ -252,6 +256,80 @@ class CloudSyncService {
 
   notifyAuthListeners(user) {
     this.authListeners.forEach(fn => fn(user));
+  }
+
+  // --- Anonymous Traffic & Feature Analytics (Zero PII / Zero Patient Data) ---
+  getLocalDateKey() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  async recordPageView() {
+    if (!navigator.onLine || !this.db || !this.firebaseModules?.increment) return;
+    if (this._pageViewRecorded) return;
+    this._pageViewRecorded = true;
+
+    try {
+      const { doc, setDoc, serverTimestamp, increment } = this.firebaseModules;
+      const dateKey = this.getLocalDateKey();
+      const isNewSession = !sessionStorage.getItem("anes_session_counted");
+      if (isNewSession) {
+        sessionStorage.setItem("anes_session_counted", "1");
+      }
+
+      const summaryRef = doc(this.db, "analytics", "summary");
+      const dailyRef = doc(this.db, "analytics", `daily_${dateKey}`);
+
+      const summaryPayload = {
+        totalViews: increment(1),
+        lastVisitAt: serverTimestamp(),
+        version: "1.5.0"
+      };
+      if (isNewSession) summaryPayload.totalSessions = increment(1);
+
+      const dailyPayload = {
+        date: dateKey,
+        views: increment(1),
+        updatedAt: serverTimestamp()
+      };
+      if (isNewSession) dailyPayload.sessions = increment(1);
+
+      await Promise.all([
+        setDoc(summaryRef, summaryPayload, { merge: true }),
+        setDoc(dailyRef, dailyPayload, { merge: true })
+      ]);
+    } catch (e) {
+      // Silently ignore if Firestore analytics rules are not yet enabled
+    }
+  }
+
+  async recordTabView(tabId) {
+    if (!tabId) return;
+    // 1. GA4 anonymous event
+    try {
+      if (typeof window !== "undefined" && typeof window.gtag === "function") {
+        window.gtag("event", "tab_view", { tab_name: tabId });
+      }
+    } catch (e) {}
+
+    // 2. Firestore aggregate counter (once per tab per session to avoid noise)
+    if (!navigator.onLine || !this.db || !this.firebaseModules?.increment) return;
+    try {
+      const key = `anes_tab_${tabId}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+
+      const { doc, setDoc, increment } = this.firebaseModules;
+      const summaryRef = doc(this.db, "analytics", "summary");
+      await setDoc(summaryRef, {
+        tabs: { [tabId]: increment(1) }
+      }, { merge: true });
+    } catch (e) {
+      // Silently ignore
+    }
   }
 }
 

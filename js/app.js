@@ -8,7 +8,9 @@ import { CRISIS_MODULES, audioService } from "./engines/crisis.js";
 import { ToxicityEngine, LA_AGENTS } from "./engines/toxicity.js";
 import { ASRA_DATABASE } from "./data/asraData.js";
 import { InfusionEngine } from "./engines/infusion.js";
-import { ScoresEngine } from "./engines/scores.js";
+import { ScoresEngine, POD_RISK_FACTORS } from "./engines/scores.js";
+import { MMA_PROCEDURES, CPNB_AGENTS, MmaEngine } from "./data/mmaData.js";
+import { CopilotEngine, ERAS_APS_CHECKLIST } from "./engines/copilot.js";
 import { cloudSync } from "./services/cloudSync.js";
 
 // Global Application State
@@ -24,17 +26,26 @@ export const state = {
   // Theme
   theme: "dark", // "dark" or "light"
   // Active Navigation Tab
-  activeTab: "dosing", // dosing, crisis, toxicity, asra, infusion, scores, logbook
+  activeTab: "dosing", // dosing, crisis, block, toxicity, asra, infusion, scores, logbook
+  // Co-pilot Risk Radar Expansion
+  copilotExpanded: false,
   // Crisis Sub-tab
   activeCrisisId: "mh",
   // Expanded drug details in Dosing
   expandedDrugIds: {},
+  // Phase 3: Nerve Block (CPNB) & MMA state
+  mmaProcedureId: "tka",
+  mmaAgentId: "ropivacaine",
+  mmaConcPercent: 0.2,
+  mmaBolusMl: 20,
+  mmaRateMlHr: 6,
   // Toxicity administered records
   toxicityAdministered: [
     { id: 1, agentId: "lidocaine_plain", concPercent: 1.0, volumeMl: 10, mg: 100 }
   ],
   toxicityHighRisk: false,
   // ASRA state
+  asraActiveOnPatient: false,
   asraSelectedDrugId: "apixaban",
   asraHoursSinceLastDose: 36,
   asraCrCl: 60,
@@ -44,13 +55,32 @@ export const state = {
   infusionTargetDose: 0.1,
   infusionRateMlHr: 0,
   infusionCustomConc: null,
+  // Phase 1: POD Delirium & 4AT Bedside Screener state
+  podFactors: {
+    historyDelirium: false,
+    cognitiveImpairment: false,
+    highRiskSurgery: false,
+    comorbidity: false,
+    sensoryImpairment: false,
+    painSleepInfection: false,
+    beersPolypharmacy: false,
+    frailty: false
+  },
+  fourAt: {
+    alertness: 0,
+    amt4: 0,
+    attention: 0,
+    acuteChange: 0
+  },
   // Scores state
-  stopBangAnswers: [false, false, false, false, false, false, false, false],
-  apfelFemale: true,
+  stopBangAnswers: [false, false, false, false, false, false, false, true],
+  apfelFemale: false,
   apfelNonSmoker: true,
   apfelHistory: false,
   apfelOpioids: true,
   rcriCriteria: [false, false, false, false, false, false],
+  // Phase 2: ERAS & APS Checklist state
+  erasChecked: {},
   // Logbook cases
   cases: JSON.parse(localStorage.getItem("anes_cases") || "[]")
 };
@@ -60,6 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initEventListeners();
   applyTheme(state.theme);
   renderAll();
+  initLegalModal();
 
   // Initialize Cloud Sync Service
   initCloudSyncListeners();
@@ -152,6 +183,7 @@ function initEventListeners() {
       const num = parseFloat(e.target.value) || 0;
       state.patient.ageYears = Math.max(0, Math.min(110, num));
       state.patient.isPediatric = state.patient.ageYears < 12;
+      state.stopBangAnswers[5] = state.patient.ageYears > 50;
       renderAll();
     });
   }
@@ -167,6 +199,8 @@ function initEventListeners() {
   if (genderToggle) {
     genderToggle.addEventListener("click", () => {
       state.patient.isFemale = !state.patient.isFemale;
+      state.apfelFemale = state.patient.isFemale;
+      state.stopBangAnswers[7] = !state.patient.isFemale;
       genderToggle.textContent = state.patient.isFemale ? "女性 ♀" : "男性 ♂";
       genderToggle.className = state.patient.isFemale 
         ? "glove-btn bg-pink-950/60 text-pink-300 border border-pink-700/50"
@@ -228,6 +262,13 @@ function initEventListeners() {
       state.patient.heightCm = h;
       state.patient.isFemale = f;
       state.patient.isPediatric = a < 12;
+      state.apfelFemale = f;
+      state.stopBangAnswers[5] = a > 50;
+      state.stopBangAnswers[7] = !f;
+      if (h > 40) {
+        const hM = h / 100;
+        state.stopBangAnswers[4] = (w / (hM * hM)) > 35;
+      }
 
       // Sync inputs
       if (weightInput) weightInput.value = w;
@@ -256,7 +297,9 @@ export function setActiveTab(tabId) {
     panel.classList.toggle("hidden", panel.id !== `panel-${tabId}`);
   });
   renderActiveTab();
+  cloudSync.recordTabView(tabId);
 }
+window.setActiveTab = setActiveTab;
 
 // --- Theme Management ---
 function toggleTheme() {
@@ -279,6 +322,7 @@ function applyTheme(theme) {
 // --- Master Render Coordinator ---
 export function renderAll() {
   renderProfilePill();
+  renderCopilotRadar();
   renderActiveTab();
 }
 
@@ -294,8 +338,16 @@ function renderProfilePill() {
     if (p.ageYears < 1) {
       const months = Math.round(p.ageYears * 12);
       pillAge.textContent = `${months > 0 ? months : 1} 個月大 (嬰幼兒)`;
+      pillAge.className = "font-bold text-cyan-300 text-xs";
+    } else if (p.ageYears < 12) {
+      pillAge.textContent = `${p.ageYears} 歲 (小兒)`;
+      pillAge.className = "font-bold text-cyan-300 text-xs";
+    } else if (p.ageYears >= 65) {
+      pillAge.textContent = `${p.ageYears} 歲 (高齡護腦)`;
+      pillAge.className = "font-black text-amber-300 text-xs";
     } else {
-      pillAge.textContent = `${p.ageYears} 歲 ${p.isPediatric ? '(小兒)' : '(成人)'}`;
+      pillAge.textContent = `${p.ageYears} 歲 (成人)`;
+      pillAge.className = "font-bold text-slate-200 text-xs";
     }
   }
   const ibwBadge = document.getElementById("profile-ibw-badge");
@@ -335,6 +387,94 @@ function renderProfilePill() {
   });
 }
 
+// --- Phase 2: Co-pilot Cross-Tab Risk Radar ---
+function renderCopilotRadar() {
+  const container = document.getElementById("copilot-radar-bar");
+  if (!container) return;
+
+  const analysis = CopilotEngine.analyze(state);
+  const severityClass = analysis.overallSeverity === "danger"
+    ? "radar-danger"
+    : (analysis.overallSeverity === "warn" ? "radar-warn" : "");
+
+  container.innerHTML = `
+    <div class="copilot-radar ${severityClass} px-3 py-2">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
+          <button type="button" onclick="window.toggleCopilotRadar()" class="flex items-center gap-1.5 text-xs font-black text-cyan-300 hover:text-cyan-200 cursor-pointer shrink-0 mr-1">
+            <span>🤖</span>
+            <span>副駕駛雷達</span>
+            <span class="text-[10px] text-slate-400 font-normal">${state.copilotExpanded ? '▲ 收合' : '▼ 展開策略'}</span>
+          </button>
+          ${analysis.badges.map(b => `
+            <button type="button" onclick="window.copilotJumpToTab('${b.tab}')" class="radar-pill radar-pill-${b.level}" title="點擊跳轉對應模組">
+              ${b.text}
+            </button>
+          `).join("")}
+        </div>
+        <button type="button" onclick="window.copySbarTemplate()" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-cyan-900/60 text-cyan-300 border border-slate-700 text-[11px] font-bold whitespace-nowrap cursor-pointer transition" title="一鍵複製完整個人化 SBAR 交班單">
+          📋 智慧 SBAR
+        </button>
+      </div>
+
+      ${state.copilotExpanded ? `
+        <div class="mt-2.5 pt-2.5 border-t border-slate-800/90 space-y-2">
+          <div class="text-[11px] text-slate-400 flex items-center justify-between">
+            <span>⚡ 跨分頁即時臨床風險統整（100% 離線規則推論，協助醫師快速核對重點）</span>
+            <span class="font-mono text-cyan-400">BMI ${analysis.dosing.bmi || '--'} | Sevo MAC ${analysis.dosing.mac.sevoflurane}%</span>
+          </div>
+          ${analysis.recommendations.map(rec => {
+            const borderCol = rec.priority === "danger"
+              ? "border-rose-500/60 bg-rose-950/30"
+              : (rec.priority === "warn" ? "border-amber-500/50 bg-amber-950/25" : "border-emerald-500/40 bg-emerald-950/20");
+            const titleCol = rec.priority === "danger"
+              ? "text-rose-300"
+              : (rec.priority === "warn" ? "text-amber-300" : "text-emerald-300");
+            return `
+              <div class="p-2.5 rounded-lg border ${borderCol} flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div>
+                  <div class="font-bold ${titleCol}">${rec.title}</div>
+                  <div class="text-slate-300 mt-0.5 leading-relaxed">${rec.text}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${rec.actionTab ? `<button type="button" onclick="window.copilotJumpToTab('${rec.actionTab}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-600 font-bold text-[11px] whitespace-nowrap cursor-pointer">${rec.actionLabel} ➔</button>` : ''}
+                  ${rec.actionInfusion ? `<button type="button" onclick="window.copilotJumpToInfusion('${rec.actionInfusion}')" class="px-2.5 py-1.5 rounded-lg bg-sky-900/80 hover:bg-sky-800 text-sky-200 border border-sky-600 font-bold text-[11px] whitespace-nowrap cursor-pointer">${rec.actionLabel} ➔</button>` : ''}
+                  ${rec.actionCrisis ? `<button type="button" onclick="window.copilotJumpToCrisis('${rec.actionCrisis}')" class="px-2.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-[11px] whitespace-nowrap cursor-pointer">${rec.actionLabel} ➔</button>` : ''}
+                  ${rec.secondaryInfusion ? `<button type="button" onclick="window.copilotJumpToInfusion('${rec.secondaryInfusion}')" class="px-2.5 py-1.5 rounded-lg bg-sky-900/80 hover:bg-sky-800 text-sky-200 border border-sky-600 font-bold text-[11px] whitespace-nowrap cursor-pointer">${rec.secondaryLabel} ➔</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+window.toggleCopilotRadar = () => {
+  state.copilotExpanded = !state.copilotExpanded;
+  renderCopilotRadar();
+};
+
+window.copilotJumpToTab = (tabId) => {
+  setActiveTab(tabId);
+};
+
+window.copilotJumpToInfusion = (drugId) => {
+  const drugs = InfusionEngine.getDrugs();
+  if (drugs[drugId]) {
+    state.infusionDrugId = drugId;
+    state.infusionPresetIdx = 0;
+    state.infusionTargetDose = drugId === "dexmedetomidine" ? 0.3 : (drugId === "propofol" ? 5.0 : drugs[drugId].doseMin);
+  }
+  setActiveTab("infusion");
+};
+
+window.copilotJumpToCrisis = (crisisId) => {
+  state.activeCrisisId = crisisId;
+  setActiveTab("crisis");
+};
+
 function renderActiveTab() {
   switch (state.activeTab) {
     case "dosing":
@@ -342,6 +482,9 @@ function renderActiveTab() {
       break;
     case "crisis":
       renderCrisisTab();
+      break;
+    case "block":
+      renderBlockTab();
       break;
     case "toxicity":
       renderToxicityTab();
@@ -369,7 +512,7 @@ function renderDosingTab() {
   if (!container) return;
 
   const data = DosingEngine.calculateAll(state.patient);
-  const { airway, fluids, blood, dosages, ventilator } = data;
+  const { airway, fluids, blood, dosages, ventilator, mac, isGeriatric, isVeryElderly } = data;
 
   container.innerHTML = `
     <!-- Textbook Authority Banner -->
@@ -384,6 +527,51 @@ function renderDosingTab() {
       <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">醫師國考 / 專科考指引</span>
     </div>
 
+    ${isGeriatric ? `
+      <!-- Phase 1: Geriatric Brain-Protective Auto-Adjustment Banner -->
+      <div class="anes-card mb-4 border-2 border-amber-500/70 bg-amber-950/25">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">👵</span>
+            <div>
+              <div class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2 flex-wrap">
+                <span>已自動啟動【高齡護腦減量模式】(${state.patient.ageYears} 歲)</span>
+                <span class="geriatric-tag geriatric-tag-adjust">${isVeryElderly ? '≥75歲 超高齡防譫妄' : '≥65歲 高齡調整'}</span>
+              </div>
+              <div class="text-xs text-slate-300 mt-0.5">
+                已自動下修 Propofol 與鴉片類誘導建議量，並標記 AGS Beers 致譫妄警訊藥品；建議搭配腦波監測 (BIS 40-60)。
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="window.setActiveTab('scores')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer whitespace-nowrap">
+              🧠 評估 POD 譫妄
+            </button>
+            <button type="button" onclick="window.setActiveTab('block')" class="px-2.5 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white font-bold text-xs cursor-pointer whitespace-nowrap">
+              💉 神經阻斷減嗎啡
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-slate-900/70 p-2.5 rounded-lg border border-amber-700/40 text-xs">
+          <div>
+            <div class="text-[11px] text-slate-400">Sevoflurane 1.0 MAC</div>
+            <div class="text-base font-black text-amber-300">${mac.sevoflurane}%</div>
+            <div class="text-[10px] text-slate-500">較 40 歲降 ${mac.reductionPct}%</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400">Desflurane 1.0 MAC</div>
+            <div class="text-base font-black text-amber-300">${mac.desflurane}%</div>
+            <div class="text-[10px] text-slate-500">防腦波爆發抑制</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400">Isoflurane 1.0 MAC</div>
+            <div class="text-base font-black text-amber-300">${mac.isoflurane}%</div>
+            <div class="text-[10px] text-slate-500">Mapleson 年齡式</div>
+          </div>
+        </div>
+      </div>
+    ` : ''}
+
     <!-- Airway & Equipment Header Card -->
     <div class="anes-card mb-4 border-l-4 border-l-cyan-500">
       <div class="flex items-center justify-between mb-3">
@@ -391,7 +579,7 @@ function renderDosingTab() {
           <span>🫁</span> 呼吸道與插管管件推薦 (Airway & Equipment)
         </h3>
         <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-700/50">
-          ${state.patient.ageYears < 12 ? '小兒計算' : '成人體型'}
+          ${state.patient.ageYears < 12 ? '小兒計算' : (isGeriatric ? '高齡護腦' : '成人體型')}
         </span>
       </div>
 
@@ -432,9 +620,12 @@ function renderDosingTab() {
           <div class="text-[11px] text-slate-500">6-8 mL/kg (${ventilator.isUsingIbw ? 'IBW' : 'TBW'}) | 吸引管: ${airway.suctionFr}</div>
         </div>
       </div>
-      <div class="mt-2 text-[11px] text-slate-500 flex items-center gap-1">
-        <span>📖 出處依據：</span>
-        <span>${airway.reference}</span>
+      <div class="mt-2.5 p-2 rounded-lg bg-slate-900/50 border border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="text-slate-300">
+          <span class="font-bold text-cyan-400">💨 年齡校正 1.0 MAC (${state.patient.ageYears}歲)：</span>
+          <span>Sevo <strong class="text-white">${mac.sevoflurane}%</strong> &bull; Des <strong class="text-white">${mac.desflurane}%</strong> &bull; Iso <strong class="text-white">${mac.isoflurane}%</strong></span>
+        </div>
+        <span class="text-slate-500">📖 ${airway.reference}</span>
       </div>
     </div>
 
@@ -521,9 +712,10 @@ function renderDrugRow(drug, isEmergency = false) {
     <div class="p-3 rounded-lg border ${bgClass} transition cursor-pointer select-text" onclick="window.toggleDrugExpand('${drug.id}')">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 select-text">
         <div class="select-text">
-          <div class="flex items-center gap-2 select-text">
+          <div class="flex items-center gap-2 flex-wrap select-text">
             <span class="font-bold text-slate-100 select-text">${drug.name}</span>
             <span class="drug-badge border ${badgeClass}">${drug.badge}</span>
+            ${drug.geriatricTag ? `<span class="geriatric-tag geriatric-tag-${drug.geriatricTag.type}">${drug.geriatricTag.label}</span>` : ''}
             <span class="text-[10px] text-cyan-400 underline decoration-dotted">📖 藥典指引</span>
           </div>
           <div class="text-xs text-slate-400 mt-0.5 select-text">${drug.perKg} &bull; <span class="text-slate-500 select-text">${drug.note}</span></div>
@@ -780,6 +972,261 @@ window.startCrisisTimer = (id) => {
 };
 
 // ==========================================
+// 2.5 ULTRASOUND NERVE BLOCK (CPNB) & MULTIMODAL ANALGESIA (MMA)
+// ==========================================
+function renderBlockTab() {
+  const container = document.getElementById("block-container");
+  if (!container) return;
+
+  const p = state.patient;
+  const proc = MmaEngine.getProcedure(state.mmaProcedureId);
+  const cpnb = MmaEngine.calculateCpnbSafety({
+    agentId: state.mmaAgentId,
+    concPercent: state.mmaConcPercent,
+    bolusMl: state.mmaBolusMl,
+    rateMlHr: state.mmaRateMlHr,
+    weightKg: p.weightKg,
+    ageYears: p.ageYears,
+    highRisk: state.toxicityHighRisk
+  });
+  const asraDrug = ASRA_DATABASE.find(d => d.id === state.asraSelectedDrugId) || ASRA_DATABASE[0];
+  const asraVerdict = MmaEngine.evaluateAsraForBlock(
+    proc,
+    asraDrug,
+    state.asraHoursSinceLastDose,
+    state.asraCrCl,
+    state.asraActiveOnPatient
+  );
+  const mmaRegimen = MmaEngine.calculateMmaRegimen(p.weightKg, p.ageYears, state.asraCrCl);
+  const agentKeys = Object.keys(CPNB_AGENTS);
+  const activeAgent = CPNB_AGENTS[state.mmaAgentId] || CPNB_AGENTS.ropivacaine;
+
+  const cpnbGlow = (cpnb.isBolusUnsafe || cpnb.isRateUnsafe)
+    ? "card-toxic-glow"
+    : ((cpnb.isBolusCaution || cpnb.isRateCaution) ? "card-caution-glow" : "");
+
+  container.innerHTML = `
+    <!-- Evidence Citation Header -->
+    <div class="mb-3 p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/80 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2">
+        <span class="text-base">💉</span>
+        <div>
+          <span class="font-bold text-cyan-400">超音波周邊神經阻斷導管 (CPNB) 與多模式止痛 (MMA)</span>
+          <span class="text-slate-400 ml-1.5 hidden sm:inline">參照 PROSPECT / NYSORA / ASRA 5e — 減嗎啡、保肌力、防譫妄</span>
+        </div>
+      </div>
+      <span class="drug-badge bg-cyan-950 text-cyan-300 border border-cyan-800/50">APS / ERAS 標準</span>
+    </div>
+
+    <!-- Procedure Selector Pills -->
+    <div class="anes-card mb-4 border-l-4 border-l-cyan-500">
+      <div class="flex items-center justify-between mb-2.5 flex-wrap gap-2">
+        <h3 class="font-bold text-base sm:text-lg text-cyan-400 flex items-center gap-2">
+          <span>🎯</span> 選擇手術術式 — 推薦神經阻斷與肌力保護策略
+        </h3>
+        <span class="drug-badge bg-emerald-950 text-emerald-300 border border-emerald-700/60">${proc.badge}</span>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        ${MMA_PROCEDURES.map(item => `
+          <button type="button" onclick="window.selectMmaProcedure('${item.id}')" class="preset-btn ${item.id === state.mmaProcedureId ? 'active' : ''}">
+            ${item.shortName}
+          </button>
+        `).join("")}
+      </div>
+
+      <!-- Selected Procedure Details -->
+      <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+        <div>
+          <div class="text-[11px] text-slate-400 font-semibold">首選超音波阻斷方案 (${proc.name})</div>
+          <div class="text-base sm:text-lg font-black text-white mt-0.5">${proc.primaryBlock}</div>
+          <div class="text-xs text-slate-400 mt-1"><span class="text-cyan-400 font-bold">替代方案：</span>${proc.alternativeBlock}</div>
+        </div>
+
+        <div class="p-2.5 rounded-lg border ${proc.motorSparing ? 'bg-emerald-950/30 border-emerald-700/50 text-emerald-200' : 'bg-amber-950/30 border-amber-700/50 text-amber-200'} text-xs leading-relaxed">
+          <strong>肌力保留與併發症提醒：</strong>${proc.motorNote}
+        </div>
+
+        <div class="text-xs text-slate-300 leading-relaxed bg-slate-950/50 p-2.5 rounded-lg border border-slate-800/80">
+          <span class="font-bold text-cyan-300">📌 CPNB 導管置放與給藥重點：</span>${proc.cpnbNote}
+        </div>
+
+        <!-- Live ASRA Coagulation Cross-Check -->
+        <div class="p-3 rounded-xl border ${asraVerdict.badgeClass} flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-black">${asraVerdict.title}</div>
+            <div class="mt-0.5 opacity-90 leading-relaxed">${asraVerdict.detail}</div>
+          </div>
+          <button type="button" onclick="window.setActiveTab('asra')" class="glove-btn bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-600 text-xs py-1.5 px-3 whitespace-nowrap shrink-0">
+            🩸 核對 ASRA 抗凝血 ➔
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-500">📖 參考文獻：${proc.reference}</div>
+      </div>
+    </div>
+
+    <!-- CPNB Bolus + Continuous Pump Safety Calculator (Cross-linked to LAST) -->
+    <div class="anes-card mb-4 border-l-4 border-l-emerald-500 ${cpnbGlow}">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-emerald-400 flex items-center gap-2">
+            <span>💧</span> CPNB 導管初始劑量 (Bolus) 與持續幫浦安全檢核
+          </h3>
+          <div class="text-xs text-slate-400 mt-0.5">
+            基準體重 ${p.weightKg} kg${cpnb.applyReduction ? ' • ⚠️ 已自動啟用高齡/高風險 20% 毒性安全減量！' : ''}
+          </div>
+        </div>
+        <button type="button" onclick="window.pushCpnbToToxicity()" class="glove-btn bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white text-xs font-black py-1.5 px-3 shadow">
+          ⚡ 將此 Bolus 匯入 LAST 毒性儀表板
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1 font-semibold">局部麻醉藥物</label>
+          <select class="w-full glove-input text-xs" onchange="window.onMmaAgentChange(this.value)">
+            ${agentKeys.map(k => `<option value="${k}" ${k === state.mmaAgentId ? 'selected' : ''}>${CPNB_AGENTS[k].name.split(' ')[0]}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1 font-semibold">稀釋濃度 (%)</label>
+          <select class="w-full glove-input text-xs" onchange="window.onMmaConcChange(this.value)">
+            ${activeAgent.concs.map(c => `<option value="${c}" ${Number(state.mmaConcPercent) === c ? 'selected' : ''}>${c}% (${c * 10} mg/mL)</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1 font-semibold">初始 Loading 容積 (mL)</label>
+          <input type="number" min="0" max="80" step="1" value="${state.mmaBolusMl}" class="w-full glove-input text-center font-bold text-emerald-300" oninput="window.onMmaBolusChange(this.value)">
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1 font-semibold">持續導管流速 (mL/hr)</label>
+          <input type="number" min="0" max="20" step="0.5" value="${state.mmaRateMlHr}" class="w-full glove-input text-center font-bold text-cyan-300" oninput="window.onMmaRateChange(this.value)">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-lg border ${cpnb.isBolusUnsafe ? 'bg-rose-950/50 border-rose-500' : (cpnb.isBolusCaution ? 'bg-amber-950/40 border-amber-500/60' : 'bg-slate-900/70 border-slate-800')}">
+          <div class="text-slate-400">初始 Bolus 總劑量</div>
+          <div class="text-xl font-black mt-0.5 ${cpnb.isBolusUnsafe ? 'text-rose-400' : (cpnb.isBolusCaution ? 'text-amber-300' : 'text-emerald-400')}">
+            ${cpnb.bolusMg} mg <span class="text-xs font-bold">(${cpnb.bolusPercent}%)</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-0.5">單次安全上限：${cpnb.bolusSafeMaxMg} mg</div>
+        </div>
+
+        <div class="p-3 rounded-lg border ${cpnb.isRateUnsafe ? 'bg-rose-950/50 border-rose-500' : (cpnb.isRateCaution ? 'bg-amber-950/40 border-amber-500/60' : 'bg-slate-900/70 border-slate-800')}">
+          <div class="text-slate-400">持續幫浦每小時劑量</div>
+          <div class="text-xl font-black mt-0.5 ${cpnb.isRateUnsafe ? 'text-rose-400' : (cpnb.isRateCaution ? 'text-amber-300' : 'text-cyan-400')}">
+            ${cpnb.hourlyMg} mg/hr <span class="text-xs font-bold">(${cpnb.hourlyPercent}%)</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${cpnb.hourlyMgPerKg} mg/kg/hr（上限 ${cpnb.hourlySafeMaxMg} mg/hr）</div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-slate-900/70 border border-slate-800">
+          <div class="text-slate-400">預估 24 小時累積輸注量</div>
+          <div class="text-xl font-black text-sky-300 mt-0.5">${cpnb.daily24hMg} mg/24h</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">提醒：若外科同步浸潤，請務必匯入 LAST 合計</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weight & Age & Renal Adjusted Multimodal Analgesia (MMA) -->
+    <div class="anes-card border-l-4 border-l-purple-500">
+      <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+        <h3 class="font-bold text-base sm:text-lg text-purple-400 flex items-center gap-2">
+          <span>💊</span> 減嗎啡多模式止痛配方 (Opioid-Sparing MMA)
+        </h3>
+        <span class="text-xs text-slate-400">自動依 體重 ${p.weightKg}kg / 年齡 ${p.ageYears}歲 / 腎功能 CrCl ${state.asraCrCl} 調整</span>
+      </div>
+
+      <div class="space-y-2.5">
+        ${mmaRegimen.map(item => {
+          const cardCls = item.status === "danger"
+            ? "bg-rose-950/35 border-rose-500/60"
+            : (item.status === "caution" ? "bg-amber-950/25 border-amber-600/50" : "bg-slate-900/60 border-slate-800");
+          const tagCls = item.status === "danger"
+            ? "geriatric-tag-caution"
+            : (item.status === "caution" ? "geriatric-tag-adjust" : "geriatric-tag-safe");
+          return `
+            <div class="p-3 rounded-xl border ${cardCls}">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm text-slate-100">${item.name}</span>
+                  <span class="geriatric-tag ${tagCls}">${item.tag}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-sm ${item.status === 'danger' ? 'text-rose-400' : 'text-emerald-400'}">${item.dose}</span>
+                  ${item.jumpToInfusion ? `
+                    <button type="button" onclick="window.copilotJumpToInfusion('${item.jumpToInfusion}')" class="px-2 py-1 rounded-lg bg-sky-900/80 hover:bg-sky-800 text-sky-200 border border-sky-600 text-[11px] font-bold cursor-pointer whitespace-nowrap">
+                      ⏱️ 調速計算 ➔
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+              <div class="text-xs text-slate-400 mt-1.5 leading-relaxed">${item.note}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+window.selectMmaProcedure = (procId) => {
+  const proc = MmaEngine.getProcedure(procId);
+  state.mmaProcedureId = proc.id;
+  state.mmaAgentId = proc.defaultAgentId;
+  state.mmaConcPercent = proc.defaultConc;
+  state.mmaBolusMl = proc.defaultBolusMl;
+  state.mmaRateMlHr = proc.defaultRateMlHr;
+  renderBlockTab();
+  renderCopilotRadar();
+};
+
+window.onMmaAgentChange = (agentId) => {
+  state.mmaAgentId = agentId;
+  const agent = CPNB_AGENTS[agentId] || CPNB_AGENTS.ropivacaine;
+  if (!agent.concs.includes(Number(state.mmaConcPercent))) {
+    state.mmaConcPercent = agent.concs[0];
+  }
+  renderBlockTab();
+};
+
+window.onMmaConcChange = (val) => {
+  state.mmaConcPercent = parseFloat(val) || 0.2;
+  renderBlockTab();
+};
+
+window.onMmaBolusChange = (val) => {
+  state.mmaBolusMl = Math.max(0, parseFloat(val) || 0);
+  renderBlockTab();
+};
+
+window.onMmaRateChange = (val) => {
+  state.mmaRateMlHr = Math.max(0, parseFloat(val) || 0);
+  renderBlockTab();
+};
+
+window.pushCpnbToToxicity = () => {
+  const mg = Math.round(state.mmaBolusMl * state.mmaConcPercent * 10 * 10) / 10;
+  if (mg <= 0) {
+    alert("請輸入大於 0 的 Bolus 容積。");
+    return;
+  }
+  state.toxicityAdministered.push({
+    id: Date.now(),
+    agentId: state.mmaAgentId,
+    concPercent: state.mmaConcPercent,
+    volumeMl: state.mmaBolusMl,
+    mg
+  });
+  if (state.patient.ageYears >= 65) {
+    state.toxicityHighRisk = true;
+  }
+  setActiveTab("toxicity");
+  renderCopilotRadar();
+};
+
+// ==========================================
 // 3. TOXICITY TRACKER RENDERER (NYSORA / ASRA)
 // ==========================================
 function renderToxicityTab() {
@@ -907,11 +1354,13 @@ function renderToxicityTab() {
 window.toggleToxRisk = (checked) => {
   state.toxicityHighRisk = checked;
   renderToxicityTab();
+  renderCopilotRadar();
 };
 
 window.removeToxItem = (idx) => {
   state.toxicityAdministered.splice(idx, 1);
   renderToxicityTab();
+  renderCopilotRadar();
 };
 
 window.showAddToxModal = () => {
@@ -936,6 +1385,7 @@ window.showAddToxModal = () => {
   });
 
   renderToxicityTab();
+  renderCopilotRadar();
 };
 
 // ==========================================
@@ -978,9 +1428,15 @@ function renderAsraTab() {
 
     <!-- Top Selector Card -->
     <div class="anes-card mb-4 border-l-4 border-l-emerald-500">
-      <h3 class="font-bold text-lg text-emerald-400 mb-3 flex items-center gap-2">
-        <span>🩸</span> ASRA 抗凝血藥物與神經軸阻滯決策樹
-      </h3>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <h3 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
+          <span>🩸</span> ASRA 抗凝血藥物與神經軸阻滯決策樹
+        </h3>
+        <label class="text-xs text-slate-200 flex items-center gap-2 cursor-pointer bg-slate-900/90 px-3 py-1.5 rounded-full border ${state.asraActiveOnPatient ? 'border-emerald-500/70 bg-emerald-950/30' : 'border-slate-700'}">
+          <input type="checkbox" ${state.asraActiveOnPatient ? 'checked' : ''} onchange="window.toggleAsraActive(this.checked)" class="tactile-checkbox !w-4 !h-4 !min-w-[16px] !mt-0">
+          <span class="font-bold">標記本案病患服用此藥（連動雷達與神經阻斷）</span>
+        </label>
+      </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
         <div>
@@ -1052,19 +1508,30 @@ function renderAsraTab() {
   `;
 }
 
+window.toggleAsraActive = (checked) => {
+  state.asraActiveOnPatient = checked;
+  renderAsraTab();
+  renderCopilotRadar();
+};
+
 window.onAsraDrugChange = (id) => {
   state.asraSelectedDrugId = id;
+  state.asraActiveOnPatient = true;
   renderAsraTab();
+  renderCopilotRadar();
 };
 
 window.onAsraHoursChange = (val) => {
   state.asraHoursSinceLastDose = parseFloat(val) || 0;
+  state.asraActiveOnPatient = true;
   renderAsraTab();
+  renderCopilotRadar();
 };
 
 window.onAsraCrClChange = (val) => {
   state.asraCrCl = parseFloat(val) || 60;
   renderAsraTab();
+  renderCopilotRadar();
 };
 
 // ==========================================
@@ -1270,6 +1737,13 @@ function renderScoresTab() {
   const container = document.getElementById("scores-container");
   if (!container) return;
 
+  const pod = ScoresEngine.calculatePodRisk(state.podFactors, state.patient.ageYears);
+  const fourAt = ScoresEngine.calculate4AT(
+    state.fourAt.alertness,
+    state.fourAt.amt4,
+    state.fourAt.attention,
+    state.fourAt.acuteChange
+  );
   const stopBang = ScoresEngine.calculateStopBang(state.stopBangAnswers);
   const apfel = ScoresEngine.calculateApfel(state.apfelFemale, state.apfelNonSmoker, state.apfelHistory, state.apfelOpioids);
   const rcri = ScoresEngine.calculateRcri(state.rcriCriteria);
@@ -1295,6 +1769,119 @@ function renderScoresTab() {
   ];
 
   container.innerHTML = `
+    <!-- Phase 1: Postoperative Delirium (POD) Risk & Brain-Protective Bundle -->
+    <div class="anes-card mb-4 border-l-4 border-l-cyan-500 ${pod.glowClass}">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="font-bold text-lg text-cyan-400 flex items-center gap-2">
+            <span>🧠</span> 術後譫妄 (POD) 風險預測與護腦麻醉包
+          </h3>
+          <div class="text-xs text-slate-400 mt-0.5">
+            參照 ASA Brain Health Initiative &amp; ESAIC 2024 指引｜年齡自動連動：<span class="font-bold text-amber-300">${pod.ageLabel}</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="text-xl font-black ${pod.level === 'HIGH' ? 'text-rose-400' : (pod.level === 'MODERATE' ? 'text-amber-300' : 'text-emerald-400')}">
+            風險分: ${pod.score} / ${pod.maxScore}
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+        ${POD_RISK_FACTORS.map(f => `
+          <label class="tactile-checklist-item !p-2.5">
+            <input type="checkbox" ${state.podFactors[f.id] ? 'checked' : ''} onchange="window.togglePodFactor('${f.id}', this.checked)" class="tactile-checkbox !w-4 !h-4 !min-w-[16px] !mt-0.5">
+            <div class="flex-1">
+              <div class="text-xs text-slate-200 checklist-title font-semibold">${f.label}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1.5">
+                <span class="text-amber-400 font-bold">+${f.points} 分</span>
+                <span>&bull; ${f.tag}</span>
+              </div>
+            </div>
+          </label>
+        `).join("")}
+      </div>
+
+      <div class="p-3.5 rounded-xl border ${pod.badgeClass}">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+          <div>
+            <div class="font-black text-sm">${pod.riskLevel}</div>
+            <div class="text-xs opacity-90 mt-0.5">${pod.summary}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+            <button type="button" onclick="window.setActiveTab('block')" class="px-2.5 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white font-bold text-xs cursor-pointer whitespace-nowrap">
+              💉 規劃 CPNB 減嗎啡
+            </button>
+            <button type="button" onclick="window.copilotJumpToInfusion('dexmedetomidine')" class="px-2.5 py-1.5 rounded-lg bg-sky-800 hover:bg-sky-700 text-white font-bold text-xs cursor-pointer whitespace-nowrap">
+              ⏱️ Precedex 護腦輸注
+            </button>
+          </div>
+        </div>
+        <ul class="space-y-1 text-xs leading-relaxed border-t border-white/10 pt-2">
+          ${pod.bundle.map(line => `<li>• ${line}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Phase 1: 4AT Bedside Rapid Delirium Screener (Post-op 48h / PACU / APS / ICU) -->
+    <div class="anes-card mb-4 border-l-4 border-l-sky-500 ${fourAt.status === 'DELIRIUM' ? 'card-toxic-glow' : ''}">
+      <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+        <div>
+          <h3 class="font-bold text-lg text-sky-400 flex items-center gap-2">
+            <span>⏱️</span> 4AT 術後 48 小時快速譫妄篩檢 (PACU / APS / ICU)
+          </h3>
+          <div class="text-xs text-slate-400 mt-0.5">2 分鐘床邊即時評估（MacLullich 4AT 標準，≥4 分高度疑似急性譫妄）</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-black ${fourAt.status === 'DELIRIUM' ? 'text-rose-400' : (fourAt.status === 'COGNITIVE' ? 'text-amber-300' : 'text-emerald-400')}">
+            4AT: ${fourAt.score} / 12
+          </span>
+          <button type="button" onclick="window.resetFourAt()" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800 border border-slate-700 cursor-pointer">重置</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-xs">
+        <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+          <div class="font-bold text-slate-200 mb-1.5">1. Alertness (警醒度觀察)</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="window.setFourAt('alertness', 0)" class="fourat-opt-btn ${state.fourAt.alertness === 0 ? 'active' : ''}">0 分：正常清醒 / 輕微嗜睡&lt;10秒即醒</button>
+            <button type="button" onclick="window.setFourAt('alertness', 4)" class="fourat-opt-btn ${state.fourAt.alertness === 4 ? 'active-danger' : ''}">+4 分：明顯異常（過度嗜睡或躁動）</button>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+          <div class="font-bold text-slate-200 mb-1.5">2. AMT4 (年齡、生日、地點、現在年份)</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="window.setFourAt('amt4', 0)" class="fourat-opt-btn ${state.fourAt.amt4 === 0 ? 'active' : ''}">0 分：全對</button>
+            <button type="button" onclick="window.setFourAt('amt4', 1)" class="fourat-opt-btn ${state.fourAt.amt4 === 1 ? 'active-warn' : ''}">+1 分：錯 1 項</button>
+            <button type="button" onclick="window.setFourAt('amt4', 2)" class="fourat-opt-btn ${state.fourAt.amt4 === 2 ? 'active-danger' : ''}">+2 分：錯 ≥2/無法答</button>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+          <div class="font-bold text-slate-200 mb-1.5">3. Attention (注意力：12 月倒背至 1 月)</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="window.setFourAt('attention', 0)" class="fourat-opt-btn ${state.fourAt.attention === 0 ? 'active' : ''}">0 分：正確 ≥7 個月</button>
+            <button type="button" onclick="window.setFourAt('attention', 1)" class="fourat-opt-btn ${state.fourAt.attention === 1 ? 'active-warn' : ''}">+1 分：&lt;7 個月/拒絕</button>
+            <button type="button" onclick="window.setFourAt('attention', 2)" class="fourat-opt-btn ${state.fourAt.attention === 2 ? 'active-danger' : ''}">+2 分：無法受測</button>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+          <div class="font-bold text-slate-200 mb-1.5">4. Acute Change (急性發作或 24h 起伏波動)</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="window.setFourAt('acuteChange', 0)" class="fourat-opt-btn ${state.fourAt.acuteChange === 0 ? 'active' : ''}">0 分：無明顯急性變化</button>
+            <button type="button" onclick="window.setFourAt('acuteChange', 4)" class="fourat-opt-btn ${state.fourAt.acuteChange === 4 ? 'active-danger' : ''}">+4 分：有急性混亂或日夜起伏</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-lg border ${fourAt.badgeClass}">
+        <div class="font-black text-sm mb-1">${fourAt.verdict}</div>
+        <div class="text-xs leading-relaxed">${fourAt.recommendation}</div>
+      </div>
+    </div>
+
     <!-- Apfel PONV Score -->
     <div class="anes-card mb-4 border-l-4 border-l-purple-500">
       <div class="flex items-center justify-between mb-3">
@@ -1382,22 +1969,43 @@ function renderScoresTab() {
   `;
 }
 
+window.togglePodFactor = (factorId, checked) => {
+  state.podFactors[factorId] = checked;
+  renderScoresTab();
+  renderCopilotRadar();
+};
+
+window.setFourAt = (key, val) => {
+  state.fourAt[key] = Number(val);
+  renderScoresTab();
+  renderCopilotRadar();
+};
+
+window.resetFourAt = () => {
+  state.fourAt = { alertness: 0, amt4: 0, attention: 0, acuteChange: 0 };
+  renderScoresTab();
+  renderCopilotRadar();
+};
+
 window.toggleApfel = (key, checked) => {
   if (key === 'female') state.apfelFemale = checked;
   if (key === 'nonSmoker') state.apfelNonSmoker = checked;
   if (key === 'history') state.apfelHistory = checked;
   if (key === 'opioids') state.apfelOpioids = checked;
   renderScoresTab();
+  renderCopilotRadar();
 };
 
 window.toggleStopBang = (idx, checked) => {
   state.stopBangAnswers[idx] = checked;
   renderScoresTab();
+  renderCopilotRadar();
 };
 
 window.toggleRcri = (idx, checked) => {
   state.rcriCriteria[idx] = checked;
   renderScoresTab();
+  renderCopilotRadar();
 };
 
 // ==========================================
@@ -1469,34 +2077,57 @@ function renderLogbookTab() {
       </div>
     </div>
 
-    <!-- SBAR Handover Quick Generator -->
+    <!-- Phase 2: Smart SBAR & APS Handover Auto-Generator -->
     <div class="anes-card mb-4 border-l-4 border-l-cyan-500">
-      <div class="flex items-center justify-between mb-2">
-        <h3 class="font-bold text-lg text-cyan-400 flex items-center gap-2">
-          <span>🤝</span> SBAR 手術中麻醉交接班快查 (Relief Handover)
-        </h3>
-        <button class="glove-btn bg-cyan-600 text-white text-xs py-1.5 px-3" onclick="window.copySbarTemplate()">
-          📋 複製 SBAR 交班文本
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+        <div>
+          <h3 class="font-bold text-lg text-cyan-400 flex items-center gap-2">
+            <span>🤝</span> 智慧 SBAR / APS 麻醉交班產生器
+          </h3>
+          <div class="text-xs text-slate-400 mt-0.5">自動彙整年齡/IBW、POD 譫妄、Apfel/STOP-Bang/RCRI、CPNB 神經阻斷、LAST 毒性與幫浦流速</div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button class="glove-btn bg-cyan-600 hover:bg-cyan-500 text-white text-xs py-1.5 px-3" onclick="window.copySbarTemplate()">
+            📋 複製智慧 SBAR
+          </button>
+          <button class="glove-btn bg-amber-700 hover:bg-amber-600 text-white text-xs py-1.5 px-3" onclick="window.copyFamilyPreopCard()">
+            📄 複製家屬術前提醒卡
+          </button>
+        </div>
+      </div>
+
+      <pre class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-200 whitespace-pre-wrap font-mono leading-relaxed max-h-64 overflow-y-auto select-text">${CopilotEngine.generateSmartSbar(state)}</pre>
+    </div>
+
+    <!-- Phase 2: ERAS & APS 48h Brain-Health Perioperative Checklist -->
+    <div class="anes-card mb-4 border-l-4 border-l-amber-500">
+      <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-amber-400 flex items-center gap-2">
+            <span>📋</span> ERAS 術後加速康復 &amp; 48h 護腦防譫妄檢核表
+          </h3>
+          <div class="text-xs text-slate-400 mt-0.5">
+            已完成 ${ERAS_APS_CHECKLIST.filter(i => state.erasChecked[i.id]).length} / ${ERAS_APS_CHECKLIST.length} 項圍術期關鍵照護
+          </div>
+        </div>
+        <button type="button" onclick="window.resetErasChecklist()" class="text-xs text-slate-400 hover:text-white px-2.5 py-1 rounded bg-slate-800 border border-slate-700 cursor-pointer">
+          重置勾選
         </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mt-3">
-        <div class="bg-slate-900/70 p-3 rounded-lg border border-slate-800">
-          <div class="font-bold text-cyan-300 mb-1">S - Situation (情境)</div>
-          <div class="text-slate-400">目前術式進度、主刀醫師、預計剩餘時間、緊急狀況摘要。</div>
-        </div>
-        <div class="bg-slate-900/70 p-3 rounded-lg border border-slate-800">
-          <div class="font-bold text-cyan-300 mb-1">B - Background (背景)</div>
-          <div class="text-slate-400">年齡體重、ASA分級、過敏史、抗凝劑停藥、困難呼吸道史。</div>
-        </div>
-        <div class="bg-slate-900/70 p-3 rounded-lg border border-slate-800">
-          <div class="font-bold text-cyan-300 mb-1">A - Assessment (評估)</div>
-          <div class="text-slate-400">A-line/CVC、目前血壓心律、升壓劑劑量、失血量(EBL)、給水及尿量。</div>
-        </div>
-        <div class="bg-slate-900/70 p-3 rounded-lg border border-slate-800">
-          <div class="font-bold text-cyan-300 mb-1">R - Recommendation (交班建議)</div>
-          <div class="text-slate-400">肌鬆劑追加時間、預計拔管計畫或送 ICU、術後止痛 (PCA/Block)。</div>
-        </div>
+      <div class="space-y-2">
+        ${ERAS_APS_CHECKLIST.map(item => `
+          <label class="tactile-checklist-item !p-2.5">
+            <input type="checkbox" ${state.erasChecked[item.id] ? 'checked' : ''} onchange="window.toggleErasCheck('${item.id}', this.checked)" class="tactile-checkbox">
+            <div class="flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="drug-badge bg-slate-800 text-amber-300 border border-slate-700 !text-[10px]">${item.phase}</span>
+                <span class="font-bold text-slate-100 text-xs sm:text-sm checklist-title">${item.title}</span>
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">${item.desc}</div>
+            </div>
+          </label>
+        `).join("")}
       </div>
     </div>
 
@@ -1543,18 +2174,31 @@ function renderLogbookTab() {
 }
 
 window.copySbarTemplate = () => {
-  const p = state.patient;
-  const sbarText = `【手術室麻醉交班紀錄 SBAR】\n` +
-    `S: 術式執行中，目前生命徵象穩定。\n` +
-    `B: 病患 ${p.ageYears}歲, ${p.weightKg}kg, ${p.isFemale ? '女' : '男'}.\n` +
-    `A: ETT管徑/深度正常，氣道通暢；已建立周邊或動脈導管監測。\n` +
-    `R: 注意肌鬆維持劑量，術後評估拔管或送恢復室/加護病房。`;
-
+  const sbarText = CopilotEngine.generateSmartSbar(state);
   navigator.clipboard.writeText(sbarText).then(() => {
-    alert("SBAR 交班文字已成功複製至剪貼簿！");
+    alert("✅ 智慧 SBAR / APS 交班單已成功複製至剪貼簿！");
   }).catch(() => {
-    prompt("請複製以下交班內容：", sbarText);
+    prompt("請複製以下智慧 SBAR 交班內容：", sbarText);
   });
+};
+
+window.copyFamilyPreopCard = () => {
+  const cardText = CopilotEngine.generateFamilyPreopCard(state);
+  navigator.clipboard.writeText(cardText).then(() => {
+    alert("✅ 高齡家屬術前安心提醒卡已複製！可直接貼給門診家屬或衛教群組。");
+  }).catch(() => {
+    prompt("請複製以下家屬術前提醒卡：", cardText);
+  });
+};
+
+window.toggleErasCheck = (id, checked) => {
+  state.erasChecked[id] = checked;
+  renderLogbookTab();
+};
+
+window.resetErasChecklist = () => {
+  state.erasChecked = {};
+  renderLogbookTab();
 };
 
 window.addCaseModal = () => {
@@ -1801,5 +2445,73 @@ window.showFirebaseConfigModal = () => {
     renderLogbookTab();
   } catch (e) {
     alert("❌ 設定解析失敗：\n" + e.message);
+  }
+};
+
+
+// ==========================================
+// 8. MEDICAL DISCLAIMER & PRIVACY MODAL (v1.5.0 Public Launch)
+// ==========================================
+const LEGAL_ACCEPT_KEY = "anes_disclaimer_accepted_v1";
+
+function initLegalModal() {
+  try {
+    const accepted = localStorage.getItem(LEGAL_ACCEPT_KEY);
+    if (!accepted) {
+      window.openLegalModal("disclaimer", true);
+    }
+  } catch (e) {
+    // Ignore storage restriction errors
+  }
+}
+
+window.openLegalModal = (tab = "disclaimer", isFirstVisit = false) => {
+  const modal = document.getElementById("legal-modal");
+  const closeBtn = document.getElementById("btn-legal-close");
+  const acceptBtn = document.getElementById("btn-legal-accept");
+  if (!modal) return;
+
+  window.switchLegalTab(tab);
+  modal.classList.remove("hidden");
+
+  if (closeBtn) {
+    closeBtn.classList.toggle("hidden", isFirstVisit);
+  }
+  if (acceptBtn) {
+    acceptBtn.textContent = isFirstVisit
+      ? "✅ 我已詳細閱讀並同意以上聲明，進入系統"
+      : "✅ 我瞭解了（關閉視窗）";
+  }
+};
+
+window.closeLegalModal = () => {
+  const modal = document.getElementById("legal-modal");
+  if (modal) modal.classList.add("hidden");
+};
+
+window.acceptFirstVisitDisclaimer = () => {
+  try {
+    localStorage.setItem(LEGAL_ACCEPT_KEY, new Date().toISOString());
+  } catch (e) {}
+  window.closeLegalModal();
+};
+
+window.switchLegalTab = (tab) => {
+  const tabDisc = document.getElementById("legal-tab-disclaimer");
+  const tabPriv = document.getElementById("legal-tab-privacy");
+  const contentDisc = document.getElementById("legal-content-disclaimer");
+  const contentPriv = document.getElementById("legal-content-privacy");
+
+  const isDisc = tab !== "privacy";
+  if (contentDisc) contentDisc.classList.toggle("hidden", !isDisc);
+  if (contentPriv) contentPriv.classList.toggle("hidden", isDisc);
+
+  if (tabDisc && tabPriv) {
+    tabDisc.className = isDisc
+      ? "flex-1 py-2.5 text-center border-b-2 border-amber-400 text-amber-300 cursor-pointer"
+      : "flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200 cursor-pointer";
+    tabPriv.className = !isDisc
+      ? "flex-1 py-2.5 text-center border-b-2 border-cyan-400 text-cyan-300 cursor-pointer"
+      : "flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200 cursor-pointer";
   }
 };

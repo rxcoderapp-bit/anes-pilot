@@ -1,9 +1,124 @@
 /**
- * AnesPilot - Pre-op Risk Scores Engine
+ * AnesPilot - Pre-op & Perioperative Risk Scores Engine
+ * POD (Postoperative Delirium), 4AT Bedside Delirium Screener,
  * STOP-Bang (OSA), Apfel (PONV), RCRI (Cardiac Risk)
+ * References: ASA Brain Health Initiative, ESAIC 2024 POD Guidelines, 4AT (MacLullich)
  */
 
+export const POD_RISK_FACTORS = [
+  { id: "historyDelirium", label: "曾有術後譫妄 (POD) 或麻醉後意識混亂病史", points: 3, tag: "最強預測因子" },
+  { id: "cognitiveImpairment", label: "既有認知退化 / 失智症 / 憂鬱症病史", points: 2, tag: "腦部儲備下降" },
+  { id: "highRiskSurgery", label: "高風險手術 (關節置換/重大骨科、心胸、腹部重大、急診)", points: 2, tag: "強烈發炎反應" },
+  { id: "comorbidity", label: "多重共病 (ASA ≥ III、CKD 慢性腎病、心衰竭、糖尿病、中風史)", points: 1, tag: "系統性共病" },
+  { id: "sensoryImpairment", label: "視力或聽力缺損 (術後未即時配戴眼鏡／助聽器)", points: 1, tag: "定向感缺損" },
+  { id: "painSleepInfection", label: "術前劇烈疼痛、嚴重失眠、脫水、電解質失衡或感染", points: 1, tag: "可逆誘發因子" },
+  { id: "beersPolypharmacy", label: "長期服用高危中樞藥物 (安眠鎮靜 BZD、抗膽鹼藥、鴉片類)", points: 1, tag: "Beers 藥理風險" },
+  { id: "frailty", label: "高齡衰弱症 (Frailty) 或日常活動功能受限 / 營養不良", points: 1, tag: "生理儲備低" }
+];
+
 export class ScoresEngine {
+  // Postoperative Delirium (POD) Pre-op Risk Stratification
+  // Based on ASA Brain Health Initiative, ESAIC 2024 Guidelines & Marcantonio Prediction Model
+  static calculatePodRisk(factorsObj = {}, ageYears = 35) {
+    let agePoints = 0;
+    let ageLabel = "未滿 65 歲 (+0 分)";
+    if (ageYears >= 75) {
+      agePoints = 2;
+      ageLabel = `超高齡 ${ageYears} 歲 (≥75歲，自動 +2 分)`;
+    } else if (ageYears >= 65) {
+      agePoints = 1;
+      ageLabel = `高齡 ${ageYears} 歲 (65-74歲，自動 +1 分)`;
+    }
+
+    let factorPoints = 0;
+    const activeFactors = [];
+    POD_RISK_FACTORS.forEach(f => {
+      if (factorsObj[f.id]) {
+        factorPoints += f.points;
+        activeFactors.push(f.label);
+      }
+    });
+
+    const score = agePoints + factorPoints;
+    const hasHistory = Boolean(factorsObj.historyDelirium);
+
+    let level = "LOW";
+    let riskLevel = "低度譫妄風險 (Low POD Risk, < 10%)";
+    let badgeClass = "text-emerald-400 border-emerald-500/30 bg-emerald-950/30";
+    let glowClass = "";
+    let summary = "維持常規生理穩定、控制疼痛與體溫，避免不必要之長效鎮靜劑。";
+    let bundle = [
+      "維持正常血壓、血氧與體溫，落實基本多模式止痛 (MMA)。",
+      "術後及早移除不必要管路、恢復進食與正常日夜作息。"
+    ];
+
+    if (score >= 6 || (hasHistory && ageYears >= 65)) {
+      level = "HIGH";
+      riskLevel = "🚨 高度術後譫妄風險 (High POD Risk, 35% - 60%)";
+      badgeClass = "text-rose-300 border-rose-500/60 bg-rose-950/50";
+      glowClass = "card-toxic-glow";
+      summary = "強烈建議啟動「全方位護腦麻醉包 (Brain-Protective Bundle)」與術後 48 小時 4AT 密集追蹤！";
+      bundle = [
+        "【腦波深度監測】建議使用 BIS / SedLine 維持麻醉深度 40-60，嚴防過深麻醉與爆發抑制 (Burst Suppression)。",
+        "【減嗎啡多模式止痛】強烈建議搭配超音波導引周邊神經阻斷導管 (CPNB，如保留肌力之內收肌管阻斷 ACB) + 非類鴉片 MMA，大幅減少嗎啡用量。",
+        "【AGS Beers 藥物避雷】嚴禁常規給予 Midazolam/BZD、Scopolamine、Atropine、Meperidine 與第一代抗組織胺；肌鬆逆轉優先 Sugammadex 或 Neostigmine + Glycopyrrolate。",
+        "【護腦鎮靜輔助】可評估術中/術後低劑量 Dexmedetomidine (Precedex 0.2-0.5 mcg/kg/hr) 降低術後譫妄與躁動。",
+        "【血壓與環境照護】維持 MAP ≥ 65 mmHg（不低於基線 20%）；於恢復室第一時間歸還眼鏡／助聽器、維持日夜光線並安排 48 小時 4AT 追蹤。"
+      ];
+    } else if (score >= 3) {
+      level = "MODERATE";
+      riskLevel = "⚠️ 中度術後譫妄風險 (Moderate POD Risk, 15% - 30%)";
+      badgeClass = "text-amber-300 border-amber-500/50 bg-amber-950/40";
+      glowClass = "card-caution-glow";
+      summary = "具顯著譫妄誘發因子，建議採用減嗎啡多模式止痛、避免 BZD/抗膽鹼藥物並監測麻醉深度。";
+      bundle = [
+        "【麻醉深度與血壓】依年齡調整 MAC（高齡減少揮發性氣體濃度）並考慮 BIS 監測，維持 MAP 平穩。",
+        "【多模式止痛 (MMA)】優先搭配周邊神經阻斷 (PNB) 與 Acetaminophen / COX-2，減少系統性類鴉片劑量。",
+        "【避開致譫妄藥物】避免術前常規給與 Midazolam，肌鬆逆轉以 Glycopyrrolate 或 Sugammadex 取代 Atropine。",
+        "【PACU 早期篩檢】術後於恢復室與病房 24-48 小時內使用 4AT 快速篩檢。"
+      ];
+    }
+
+    return {
+      score,
+      maxScore: 14,
+      agePoints,
+      ageLabel,
+      level,
+      isHighRisk: level === "HIGH",
+      riskLevel,
+      badgeClass,
+      glowClass,
+      summary,
+      bundle,
+      activeFactors
+    };
+  }
+
+  // 4AT Rapid Bedside Delirium Screener (MacLullich / NICE & ESAIC Recommended, < 2 mins)
+  static calculate4AT(alertness = 0, amt4 = 0, attention = 0, acuteChange = 0) {
+    const score = Number(alertness) + Number(amt4) + Number(attention) + Number(acuteChange);
+
+    let status = "NORMAL";
+    let verdict = "✅ 0 分：目前無明顯急性譫妄或重度認知障礙";
+    let badgeClass = "text-emerald-400 border-emerald-500/30 bg-emerald-950/30";
+    let recommendation = "若屬高風險病患，仍建議於術後 48 小時內每班複評並落實非藥物護腦照護。";
+
+    if (score >= 4) {
+      status = "DELIRIUM";
+      verdict = `🚨 ${score} 分 (≥4)：高度疑似急性術後譫妄 (Possible Delirium +/- Cognitive Impairment)`;
+      badgeClass = "text-rose-300 border-rose-500/60 bg-rose-950/50";
+      recommendation = "立即排查可逆誘因【PINCH-ME】：P-劇烈疼痛 (Pain)｜I-感染 (Infection)｜N-營養/低血糖｜C-便秘/尿滯留｜H-低血氧/低血壓 (Hypoxia/Hypotension)｜M-致譫妄藥物 (Opioids/BZD/Anticholinergics)｜E-電解質失衡。首選非藥物安撫，僅在嚴重自傷風險時考慮極低劑量抗精神病藥或 Dexmedetomidine。";
+    } else if (score >= 1) {
+      status = "COGNITIVE";
+      verdict = `⚠️ ${score} 分 (1-3)：疑似認知功能障礙 (Possible Cognitive Impairment)`;
+      badgeClass = "text-amber-300 border-amber-500/50 bg-amber-950/40";
+      recommendation = "目前未達譫妄診斷門檻，但屬未來 48 小時惡化高危險群！請確認疼痛控制、血氧、眼鏡助聽器配戴，並於 4-8 小時後複檢 4AT。";
+    }
+
+    return { score, status, verdict, badgeClass, recommendation };
+  }
+
   // STOP-Bang for OSA
   static calculateStopBang(answers) {
     // answers is array of boolean [S, T, O, P, B, A, N, G]

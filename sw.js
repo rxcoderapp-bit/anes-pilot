@@ -3,10 +3,11 @@
  * Ensures 100% offline availability in ORs without signal.
  */
 
-const CACHE_NAME = "anespilot-v1.4.0";
+const CACHE_NAME = "anespilot-v1.5.0";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
+  "./legal.html",
   "./standalone.html",
   "./manifest.json",
   "./css/app.css",
@@ -14,18 +15,20 @@ const ASSETS_TO_CACHE = [
   "./js/services/cloudSync.js",
   "./js/data/drugData.js",
   "./js/data/asraData.js",
+  "./js/data/mmaData.js",
   "./js/engines/dosing.js",
   "./js/engines/crisis.js",
   "./js/engines/toxicity.js",
   "./js/engines/infusion.js",
   "./js/engines/scores.js",
+  "./js/engines/copilot.js",
   "https://cdn.tailwindcss.com"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log("[ServiceWorker] Pre-caching offline assets v1.4.0");
+      console.log("[ServiceWorker] Pre-caching offline assets v1.5.0");
       return cache.addAll(ASSETS_TO_CACHE).catch((err) => {
         console.warn("[ServiceWorker] Pre-caching note:", err);
       });
@@ -48,9 +51,19 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Network-First with Offline Cache Fallback
+// Network-First with Offline Cache Fallback (Skip analytics & Firebase API calls)
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = event.request.url || "";
+  if (
+    url.includes("googletagmanager.com") ||
+    url.includes("google-analytics.com") ||
+    url.includes("firestore.googleapis.com") ||
+    url.includes("identitytoolkit.googleapis.com") ||
+    url.includes("firebaseio.com")
+  ) {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)

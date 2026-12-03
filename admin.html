@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnesPilot 流量統計與營運後台</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #05070a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .panel-card {
+      background: #121926;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6">
+  <div class="max-w-4xl mx-auto space-y-5">
+    <!-- Top Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-emerald-400 flex items-center justify-center text-white font-black text-xl shadow-lg">
+          A
+        </div>
+        <div>
+          <h1 class="text-xl font-black text-white flex items-center gap-2">
+            <span>AnesPilot 流量統計後台</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">v1.5.0 Admin</span>
+          </h1>
+          <p class="text-xs text-slate-400">去識別化匿名瀏覽數據監測 &bull; Firebase Firestore + GA4 (`G-CKQGY29D97`)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="./index.html" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold">
+          ← 返回 AnesPilot
+        </a>
+        <button id="btn-admin-login" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+          <span>🔐 Google 管理者登入</span>
+        </button>
+        <button id="btn-admin-refresh" class="hidden px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs cursor-pointer">
+          🔄 重新整理數據
+        </button>
+        <button id="btn-admin-logout" class="hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-bold cursor-pointer">
+          登出
+        </button>
+      </div>
+    </header>
+
+    <!-- Auth / Status Banner -->
+    <div id="admin-status-banner" class="panel-card border-l-4 border-l-cyan-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div id="admin-status-text" class="text-slate-300">
+        正在連線至 Firebase 專案 <code class="text-cyan-300 font-mono">anes-pilot</code>...
+      </div>
+      <div id="admin-user-email" class="text-emerald-400 font-bold"></div>
+    </div>
+
+    <!-- KPI Summary Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="panel-card">
+        <div class="text-xs text-slate-400 font-semibold">總瀏覽次數 (Total PV)</div>
+        <div id="kpi-total-views" class="text-3xl font-black text-cyan-400 mt-1">--</div>
+        <div class="text-[11px] text-slate-500 mt-1">累積網頁開啟次數</div>
+      </div>
+
+      <div class="panel-card">
+        <div class="text-xs text-slate-400 font-semibold">獨立訪次 (Sessions)</div>
+        <div id="kpi-total-sessions" class="text-3xl font-black text-emerald-400 mt-1">--</div>
+        <div class="text-[11px] text-slate-500 mt-1">同分頁重整不重複計入</div>
+      </div>
+
+      <div class="panel-card">
+        <div class="text-xs text-slate-400 font-semibold">今日瀏覽量 (Today)</div>
+        <div id="kpi-today-views" class="text-3xl font-black text-amber-300 mt-1">--</div>
+        <div id="kpi-today-date" class="text-[11px] text-slate-500 mt-1">--</div>
+      </div>
+
+      <div class="panel-card">
+        <div class="text-xs text-slate-400 font-semibold">最近一次造訪</div>
+        <div id="kpi-last-visit" class="text-base font-extrabold text-slate-100 mt-2">--</div>
+        <div class="text-[11px] text-slate-500 mt-1">即時同步時間戳</div>
+      </div>
+    </div>
+
+    <!-- 14-Day Trend Bar Chart -->
+    <div class="panel-card">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-bold text-base text-slate-100 flex items-center gap-2">
+          <span>📈</span> 近 14 日每日瀏覽量趨勢
+        </h2>
+        <span class="text-xs text-slate-400">資料來源：Firestore `analytics/daily_YYYY-MM-DD`</span>
+      </div>
+      <div id="chart-14days" class="h-44 flex items-end gap-1.5 sm:gap-2 pt-4 pb-1 px-1">
+        <div class="text-xs text-slate-500 w-full text-center self-center">登入並啟用統計規則後顯示 14 日趨勢圖</div>
+      </div>
+    </div>
+
+    <!-- Popular Feature Tabs Breakdown -->
+    <div class="panel-card">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold text-base text-slate-100 flex items-center gap-2">
+          <span>🔥</span> 臨床功能模組點閱排行
+        </h2>
+        <span class="text-xs text-slate-400">了解醫師最常使用的輔助模組</span>
+      </div>
+      <div id="tab-usage-list" class="space-y-2.5 text-xs">
+        <div class="text-slate-500">尚無模組統計資料。</div>
+      </div>
+    </div>
+
+    <!-- Official Google Analytics 4 & Firebase Console Links -->
+    <div class="panel-card border-l-4 border-l-emerald-500">
+      <h2 class="font-bold text-base text-emerald-400 mb-2 flex items-center gap-2">
+        <span>🌐</span> 進階即時分析（Google Analytics 4 &amp; Firebase 官方後台）
+      </h2>
+      <p class="text-xs text-slate-400 leading-relaxed mb-3">
+        您的網頁已自動埋入專屬的 GA4 追蹤代碼（<code class="text-emerald-300 font-mono">G-CKQGY29D97</code>，已啟用 IP 匿名化並關閉廣告追蹤），免設定即可查看「目前即時線上人數」、「訪客國家/城市」、「Google 搜尋關鍵字來源」與「手機/電腦裝置比例」：
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow">
+          📊 開啟 Google Analytics 4 即時後台 ↗
+        </a>
+        <a href="https://console.firebase.google.com/project/anes-pilot/analytics" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow">
+          🔥 開啟 Firebase Analytics 儀表板 ↗
+        </a>
+        <a href="https://console.firebase.google.com/project/anes-pilot/firestore/rules" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold text-xs">
+          ⚙️ 開啟 Firestore 安全規則設定 ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Firestore Rules Helper (Automatically shown if 403 / permission-denied or toggled) -->
+    <div id="rules-helper-card" class="panel-card border-2 border-amber-500/60 bg-amber-950/15 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+        <h2 class="font-black text-base text-amber-300 flex items-center gap-2">
+          <span>🛠️</span> 一步驟啟用本頁即時數字統計（Firestore 安全規則設定）
+        </h2>
+        <button id="btn-copy-rules" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer">
+          📋 一鍵複製安全規則
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed mb-2.5">
+        偵測到 Firestore 尚未開放 <code class="text-amber-300">analytics</code> 集合的計數權限（這是 Firebase 預設保護機制）。請點擊上方「開啟 Firestore 安全規則設定」，貼上以下規則並按下「發布 (Publish)」，即可讓所有訪客自動累計瀏覽次數，且僅限您登入 Google 帳號後可觀看統計：
+      </p>
+      <pre id="firestore-rules-code" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-emerald-300 font-mono overflow-x-auto leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. 個人麻醉日誌：僅限本人讀寫
+    match /users/{userId} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+    }
+    // 2. 全站匿名流量計數：允許網頁寫入計數，僅限已登入管理者讀取後台
+    match /analytics/{docId} {
+      allow create, update: if true;
+      allow read: if request.auth != null;
+    }
+  }
+}</pre>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const DEFAULT_CONFIG = {
+      apiKey: "AIzaSyCfqiHXlkg8LL9MUf9uEZYCP_jaXLQl8jc",
+      authDomain: "anes-pilot.firebaseapp.com",
+      projectId: "anes-pilot",
+      storageBucket: "anes-pilot.firebasestorage.app",
+      messagingSenderId: "713624096054",
+      appId: "1:713624096054:web:47358fbb4835b7558d7797",
+      measurementId: "G-CKQGY29D97"
+    };
+
+    function getConfig() {
+      try {
+        const custom = localStorage.getItem("anes_firebase_config");
+        if (custom) return JSON.parse(custom);
+      } catch (e) {}
+      return DEFAULT_CONFIG;
+    }
+
+    const TAB_LABELS = {
+      dosing: "⚡ 體重速查盤 (含高齡護腦)",
+      crisis: "🚨 危機應變流程",
+      block: "💉 超音波神經阻斷 & MMA",
+      toxicity: "🧪 局麻藥毒性 (LAST)",
+      asra: "🩸 ASRA 抗凝血停藥樹",
+      infusion: "⏱️ 升壓輸注幫浦",
+      scores: "📊 術前量表 & POD/4AT 譫妄",
+      logbook: "📓 麻醉日誌 / 智慧 SBAR / ERAS"
+    };
+
+    const app = initializeApp(getConfig());
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const statusText = document.getElementById("admin-status-text");
+    const emailEl = document.getElementById("admin-user-email");
+    const btnLogin = document.getElementById("btn-admin-login");
+    const btnLogout = document.getElementById("btn-admin-logout");
+    const btnRefresh = document.getElementById("btn-admin-refresh");
+    const rulesCard = document.getElementById("rules-helper-card");
+
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    async function loadAnalytics() {
+      statusText.innerHTML = "⏳ 正在從 Firestore 載入最新匿名統計數據...";
+      try {
+        const todayKey = formatDateKey(new Date());
+        document.getElementById("kpi-today-date").textContent = todayKey;
+
+        const summarySnap = await getDoc(doc(db, "analytics", "summary"));
+        const summary = summarySnap.exists() ? summarySnap.data() : {};
+
+        // Fetch last 14 days in parallel
+        const days = [];
+        for (let i = 13; i >= 0; i--) {
+          const dt = new Date();
+          dt.setDate(dt.getDate() - i);
+          days.push(formatDateKey(dt));
+        }
+
+        const dailySnaps = await Promise.all(
+          days.map(k => getDoc(doc(db, "analytics", `daily_${k}`)).catch(() => null))
+        );
+
+        const dailyCounts = days.map((key, idx) => {
+          const snap = dailySnaps[idx];
+          const data = snap && snap.exists() ? snap.data() : {};
+          return { date: key, label: key.slice(5), views: Number(data.views || 0), sessions: Number(data.sessions || 0) };
+        });
+
+        const todayObj = dailyCounts[dailyCounts.length - 1];
+        document.getElementById("kpi-total-views").textContent = (summary.totalViews || 0).toLocaleString();
+        document.getElementById("kpi-total-sessions").textContent = (summary.totalSessions || 0).toLocaleString();
+        document.getElementById("kpi-today-views").textContent = (todayObj ? todayObj.views : 0).toLocaleString();
+
+        if (summary.lastVisitAt && summary.lastVisitAt.toDate) {
+          document.getElementById("kpi-last-visit").textContent = summary.lastVisitAt.toDate().toLocaleString("zh-TW", { hour12: false });
+        } else {
+          document.getElementById("kpi-last-visit").textContent = "尚無紀錄";
+        }
+
+        // Render 14-day chart
+        const maxVal = Math.max(1, ...dailyCounts.map(d => d.views));
+        const chartEl = document.getElementById("chart-14days");
+        chartEl.innerHTML = dailyCounts.map(d => {
+          const pct = Math.max(4, Math.round((d.views / maxVal) * 100));
+          const isToday = d.date === todayKey;
+          return `
+            <div class="flex-1 flex flex-col items-center justify-end h-full group" title="${d.date}：${d.views} 次瀏覽 / ${d.sessions} 訪次">
+              <div class="text-[10px] font-mono font-bold ${d.views > 0 ? 'text-cyan-300' : 'text-slate-600'} mb-1">${d.views}</div>
+              <div class="w-full rounded-t-md transition-all ${isToday ? 'bg-gradient-to-t from-amber-600 to-amber-400' : 'bg-gradient-to-t from-cyan-800 to-cyan-400'}" style="height: ${pct}%"></div>
+              <div class="text-[9px] text-slate-400 mt-1.5 font-mono">${d.label}</div>
+            </div>
+          `;
+        }).join("");
+
+        // Render tab usage leaderboard
+        const tabsObj = summary.tabs || {};
+        const entries = Object.keys(TAB_LABELS).map(k => ({
+          id: k,
+          label: TAB_LABELS[k],
+          count: Number(tabsObj[k] || 0)
+        })).sort((a, b) => b.count - a.count);
+
+        const maxTab = Math.max(1, ...entries.map(e => e.count));
+        const listEl = document.getElementById("tab-usage-list");
+        listEl.innerHTML = entries.map(e => {
+          const pct = Math.round((e.count / maxTab) * 100);
+          return `
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-200">${e.label}</span>
+                <span class="font-mono font-bold text-cyan-300">${e.count.toLocaleString()} 次</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                <div class="h-full bg-gradient-to-r from-cyan-600 to-emerald-400 rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        rulesCard.classList.add("hidden");
+        statusText.innerHTML = "✅ Firestore 即時統計資料載入完成！（系統同時亦向 GA4 <code>G-CKQGY29D97</code> 傳送匿名瀏覽事件）";
+      } catch (err) {
+        console.warn("Admin analytics read error:", err);
+        rulesCard.classList.remove("hidden");
+        statusText.innerHTML = `⚠️ 無法讀取 Firestore 統計（<code>${err.code || err.message}</code>）。請先登入 Google 帳號，或依下方指示貼上 Firestore 統計安全規則。`;
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        btnLogin.classList.add("hidden");
+        btnLogout.classList.remove("hidden");
+        btnRefresh.classList.remove("hidden");
+        emailEl.textContent = `👤 已登入：${user.email}`;
+        loadAnalytics();
+      } else {
+        btnLogin.classList.remove("hidden");
+        btnLogout.classList.add("hidden");
+        btnRefresh.classList.add("hidden");
+        emailEl.textContent = "未登入";
+        statusText.innerHTML = "🔒 請點擊右上角「Google 管理者登入」以讀取 Firestore 專屬流量統計（或直接點擊下方按鈕檢視 GA4 即時後台）。";
+        rulesCard.classList.remove("hidden");
+      }
+    });
+
+    btnLogin.addEventListener("click", async () => {
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        alert("Google 登入失敗：" + (e.message || e));
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    btnRefresh.addEventListener("click", () => loadAnalytics());
+
+    document.getElementById("btn-copy-rules").addEventListener("click", () => {
+      const code = document.getElementById("firestore-rules-code").textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        alert("✅ Firestore 安全規則已複製！請貼到 Firebase Console → Firestore → Rules 並按發布。");
+      });
+    });
+  </script>
+</body>
+</html>

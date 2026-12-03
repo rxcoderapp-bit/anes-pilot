@@ -1069,3 +1069,251 @@ body.theme-light .crisis-checklist .tactile-checklist-item:has(input[type="check
   background: #fff1f2 !important;
   border-color: #ef4444 !important;
 }
+
+
+/* =========================================================================
+   v1.5.0 CLINICAL CO-PILOT, GERIATRIC, 4AT, CPNB & LEGAL MODAL STYLES
+   ========================================================================= */
+
+/* Mobile bottom nav 8-tab glove-friendly scroll */
+.mobile-bottom-nav .nav-tab {
+  min-width: 64px;
+  flex: 1 0 auto;
+  white-space: nowrap;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.desktop-tabs-bar .nav-tab {
+  white-space: nowrap;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Co-pilot Cross-Tab Risk Radar */
+.copilot-radar {
+  border-radius: 14px;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, rgba(14, 23, 38, 0.96) 0%, rgba(10, 17, 30, 0.98) 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: all 0.25s ease;
+}
+
+.copilot-radar.radar-warn {
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.16);
+}
+
+.copilot-radar.radar-danger {
+  border-color: rgba(239, 68, 68, 0.75);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.28);
+}
+
+.radar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+
+.radar-pill:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.radar-pill-danger {
+  background: rgba(153, 27, 27, 0.55);
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.7);
+}
+
+.radar-pill-warn {
+  background: rgba(146, 64, 14, 0.5);
+  color: #fde68a;
+  border-color: rgba(245, 158, 11, 0.65);
+}
+
+.radar-pill-info {
+  background: rgba(12, 74, 110, 0.55);
+  color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.radar-pill-safe {
+  background: rgba(6, 78, 59, 0.5);
+  color: #a7f3d0;
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* Geriatric & Beers Drug Row Tags */
+.geriatric-tag {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.geriatric-tag-adjust {
+  background: rgba(146, 64, 14, 0.45);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.6);
+}
+
+.geriatric-tag-caution {
+  background: rgba(153, 27, 27, 0.5);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.65);
+}
+
+.geriatric-tag-safe {
+  background: rgba(6, 78, 59, 0.45);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+/* 4AT & Procedure Segmented Option Pills */
+.fourat-opt-btn {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1.5px solid #1e293b;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.fourat-opt-btn:hover {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.fourat-opt-btn.active {
+  background: #041a2e;
+  color: #38bdf8;
+  border-color: #0284c7;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.fourat-opt-btn.active-danger {
+  background: rgba(127, 29, 29, 0.65);
+  color: #fecaca;
+  border-color: #ef4444;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 12px rgba(239, 68, 68, 0.45);
+}
+
+.fourat-opt-btn.active-warn {
+  background: rgba(120, 53, 15, 0.65);
+  color: #fde68a;
+  border-color: #f59e0b;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 10px rgba(245, 158, 11, 0.35);
+}
+
+/* Light Mode Overrides for v1.5.0 Components */
+body.theme-light .copilot-radar {
+  background: #ffffff !important;
+  border-color: #94a3b8 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.theme-light .copilot-radar.radar-warn {
+  border-color: #f59e0b !important;
+  background: #fffbeb !important;
+}
+
+body.theme-light .copilot-radar.radar-danger {
+  border-color: #ef4444 !important;
+  background: #fff1f2 !important;
+}
+
+body.theme-light .radar-pill-danger {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+
+body.theme-light .radar-pill-warn {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fcd34d !important;
+}
+
+body.theme-light .radar-pill-info {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+}
+
+body.theme-light .radar-pill-safe {
+  background: #d1fae5 !important;
+  color: #047857 !important;
+  border-color: #6ee7b7 !important;
+}
+
+body.theme-light .geriatric-tag-adjust {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #f59e0b !important;
+}
+
+body.theme-light .geriatric-tag-caution {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #ef4444 !important;
+}
+
+body.theme-light .geriatric-tag-safe {
+  background: #d1fae5 !important;
+  color: #047857 !important;
+  border-color: #10b981 !important;
+}
+
+body.theme-light .fourat-opt-btn {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+body.theme-light .fourat-opt-btn.active {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: #0284c7 !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.theme-light .fourat-opt-btn.active-danger {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #ef4444 !important;
+}
+
+body.theme-light .fourat-opt-btn.active-warn {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #f59e0b !important;
+}
+
+body.theme-light .legal-modal-card {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+body.theme-light .site-footer {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
