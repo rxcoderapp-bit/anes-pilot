@@ -286,7 +286,7 @@ class CloudSyncService {
       const summaryPayload = {
         totalViews: increment(1),
         lastVisitAt: serverTimestamp(),
-        version: "1.6.0"
+        version: "1.6.1"
       };
       if (isNewSession) summaryPayload.totalSessions = increment(1);
 

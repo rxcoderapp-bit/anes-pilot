@@ -719,7 +719,7 @@ function renderDosingTab() {
         </div>
       </div>
       <div class="mt-2 text-[11px] text-slate-500 flex items-center gap-1">
-        <span>📖 出處依據：</span>
+        <span>📖 參考文獻：</span>
         <span>${fluids.reference} &bull; ${blood.reference}</span>
       </div>
     </div>
@@ -743,7 +743,7 @@ function renderDrugRow(drug, isEmergency = false) {
             <span class="font-bold text-slate-100 select-text">${drug.name}</span>
             <span class="drug-badge border ${badgeClass}">${drug.badge}</span>
             ${drug.geriatricTag ? `<span class="geriatric-tag geriatric-tag-${drug.geriatricTag.type}">${drug.geriatricTag.label}</span>` : ''}
-            <span class="text-[10px] text-cyan-400 underline decoration-dotted">📖 藥典指引</span>
+            <span class="text-[10px] text-cyan-400 underline decoration-dotted">📖 藥理重點</span>
           </div>
           <div class="text-xs text-slate-400 mt-0.5 select-text">${drug.perKg} &bull; <span class="text-slate-500 select-text">${drug.note}</span></div>
         </div>
@@ -756,7 +756,7 @@ function renderDrugRow(drug, isEmergency = false) {
       ${isExpanded ? `
         <div class="mt-2.5 pt-2.5 border-t border-slate-800/80 text-xs leading-relaxed space-y-1 bg-slate-950/40 p-2.5 rounded select-text">
           <div class="flex items-center gap-1.5 text-cyan-400 font-bold select-text">
-            <span>📚 權威出處：</span>
+            <span>📚 參考文獻：</span>
             <span class="select-text">${drug.source || 'Morgan & Mikhail Clinical Anesthesiology, 7e'}</span>
           </div>
           ${drug.mechanism ? `<div class="text-slate-200 select-text"><span class="text-slate-400 font-semibold">作用機轉 (Pharmacodynamics)：</span>${drug.mechanism}</div>` : ''}
@@ -1592,7 +1592,7 @@ function renderInfusionTab() {
     <div class="flex items-center justify-between mb-3">
       <div class="text-xs text-slate-400 flex items-center gap-1.5">
         <span>📖</span>
-        <span>參照 Morgan & Mikhail 7e Ch. 14 / Goodman & Gilman 14e Ch. 13</span>
+        <span>參考文獻：Morgan & Mikhail's (7e) Ch. 9/10/14/15 & Goodman & Gilman's (14e)</span>
       </div>
       <div class="flex items-center gap-2">
         <button class="glove-btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs py-1.5 px-3" onclick="window.showAddCustomDrugModal()">

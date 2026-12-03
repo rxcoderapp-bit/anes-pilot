@@ -74,7 +74,16 @@ const ZH_CN_PHRASES = [
   ["離線", "离线"],
   ["彙整", "汇总"],
   ["泡法", "配制方案"],
-  ["稀釋泡法", "稀释配制"]
+  ["稀釋泡法", "稀释配制"],
+  ["艾必克凝", "艾乐妥"],
+  ["普栓達", "泰毕全"],
+  ["里先安", "艾多沙班"],
+  ["保栓通", "波立维"],
+  ["百無凝", "倍林达"],
+  ["普達錠", "培达"],
+  ["克立生", "克赛"],
+  ["可化凝 Cofarin / 可邁丁", "华法林"],
+  ["伯基 Bokey / 阿斯匹靈", "阿司匹林"]
 ];
 
 // 2. Complete Traditional -> Simplified Character Map (100% coverage of all CJK chars in AnesPilot)
@@ -199,9 +208,9 @@ const EN_DICT = [
   ["係數:", "Factor:"],
   ["容許失血量 (MABL)", "Allowable Blood Loss (MABL)"],
   ["Hct 36%降至24%容許值", "Hct 36% → 24% estimate"],
-  ["📖 出處依據：", "📖 Reference: "],
-  ["📖 藥典指引", "📖 Pearls"],
-  ["📚 權威出處：", "📚 Reference: "],
+  ["📖 參考文獻：", "📖 Reference: "],
+  ["📖 藥理重點", "📖 Pearls"],
+  ["📚 參考文獻：", "📚 References: "],
   ["作用機轉 (Pharmacodynamics)：", "Mechanism: "],
   ["臨床考點/注意事項 (Clinical Pearls)：", "Clinical Pearls: "],
   ["👵 超高齡減量 40-50%", "👵 Elderly -40–50%"],
@@ -430,7 +439,7 @@ const EN_DICT = [
   ["6. 術前抽血肌酸酐 Serum Creatinine > 2.0 mg/dL", "6. Preoperative serum creatinine > 2.0 mg/dL"],
 
   // Legal Disclaimer & Privacy Modal Paragraphs (English)
-  ["公開版本 v1.6.0 • 臨床決策輔助參考 • 本地零追蹤架構", "Public Release v1.6.0 • Clinical Reference Only • Local-First Privacy"],
+  ["公開版本 v1.6.1 • 臨床決策輔助參考 • 本地零追蹤架構", "Public Release v1.6.1 • Clinical Reference Only • Local-First Privacy"],
   ["⚠️ 專業使用聲明：", "⚠️ Clinical Audience Notice: "],
   ["1. 非醫療器材軟體（Non-SaMD）與無醫療行為保證", "1. Not a Medical Device (Non-SaMD) & No Medical Advice"],
   ["2. 獨立非官方專案與商標歸屬聲明", "2. Independent Non-Official Project & Trademark Notice"],

@@ -32,7 +32,7 @@ export const ASRA_DATABASE = [
   },
   {
     id: "dabigatran",
-    name: "Dabigatran (Pradaxa 普達妥)",
+    name: "Dabigatran (Pradaxa 普栓達)",
     category: "DOAC (直接凝血酶抑制劑)",
     standardWaitHours: 72,
     renalWarningWaitHours: 120, // 5 days if renal impaired
@@ -44,7 +44,7 @@ export const ASRA_DATABASE = [
   },
   {
     id: "edoxaban",
-    name: "Edoxaban (Lixiana 里心得)",
+    name: "Edoxaban (Lixiana 里先安)",
     category: "DOAC (Factor Xa 抑制劑)",
     standardWaitHours: 72,
     renalWarningWaitHours: 96,
@@ -94,7 +94,7 @@ export const ASRA_DATABASE = [
   },
   {
     id: "aspirin",
-    name: "Aspirin (阿斯匹靈)",
+    name: "Aspirin (伯基 Bokey / 阿斯匹靈)",
     category: "抗血小板 (COX-1 抑制劑)",
     standardWaitHours: 0, // Alone is safe
     renalWarningWaitHours: 0,
@@ -106,7 +106,7 @@ export const ASRA_DATABASE = [
   },
   {
     id: "cilostazol",
-    name: "Cilostazol (Pletal 培達)",
+    name: "Cilostazol (Pletal 普達錠)",
     category: "抗血小板 (PDE3 抑制劑)",
     standardWaitHours: 42,
     renalWarningWaitHours: 42,
@@ -120,7 +120,7 @@ export const ASRA_DATABASE = [
   // Heparins
   {
     id: "lmwh_prophylactic",
-    name: "LMWH 預防劑量 (如 Clexane 40mg QD)",
+    name: "LMWH 預防劑量 (克立生 Clexane 40mg QD)",
     category: "低分子量肝素 (預防劑量)",
     standardWaitHours: 12,
     renalWarningWaitHours: 24,
@@ -132,7 +132,7 @@ export const ASRA_DATABASE = [
   },
   {
     id: "lmwh_therapeutic",
-    name: "LMWH 治療劑量 (如 Clexane 1mg/kg Q12H / 1.5mg/kg QD)",
+    name: "LMWH 治療劑量 (克立生 Clexane 1mg/kg Q12H / 1.5mg/kg QD)",
     category: "低分子量肝素 (治療/全劑量)",
     standardWaitHours: 24,
     renalWarningWaitHours: 36,
@@ -170,8 +170,8 @@ export const ASRA_DATABASE = [
   // Warfarin
   {
     id: "warfarin",
-    name: "Warfarin (Coumadin 可邁丁)",
-    category: "維生素 K 拮抗劑 (VKA)",
+    name: "Warfarin (可化凝 Cofarin / 可邁丁)",
+    category: "維生素K拮抗劑 (VKA)",
     standardWaitHours: 120, // 5 days
     renalWarningWaitHours: 120,
     crClThreshold: null,

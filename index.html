@@ -67,7 +67,7 @@
         "name": "AnesPilot 麻醉副駕駛 (Anesthesia Co-Pilot)",
         "applicationCategory": "MedicalApplication",
         "operatingSystem": "Web, iOS, Android, Windows, macOS",
-        "softwareVersion": "1.6.0",
+        "softwareVersion": "1.6.1",
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
@@ -103,7 +103,7 @@
     });
   </script>
   <!-- Custom Dark OR & High Contrast Clinical Styles -->
-  <link rel="stylesheet" href="./css/app.css?v=1.6.0">
+  <link rel="stylesheet" href="./css/app.css?v=1.6.1">
   <style>
     /* Instant Universal Text Selection */
     *, *::before, *::after {
@@ -245,7 +245,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="font-extrabold text-base tracking-tight text-white" data-no-i18n="true">AnesPilot</span>
-              <span id="app-version-badge" data-no-i18n="true" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono">v1.6.0</span>
+              <span id="app-version-badge" data-no-i18n="true" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono">v1.6.1</span>
             </div>
             <div class="text-[10px] text-slate-400 font-medium">麻醉副駕駛 &bull; 開刀房臨床隨身手冊</div>
           </div>
@@ -455,7 +455,7 @@
     <footer class="site-footer mx-3 mt-4 mb-2 p-4 rounded-xl border border-slate-800/80 bg-slate-900/40 text-xs text-slate-400">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
         <div>
-          <span class="font-extrabold text-slate-200" data-no-i18n="true">AnesPilot v1.6.0</span>
+          <span class="font-extrabold text-slate-200" data-no-i18n="true">AnesPilot v1.6.1</span>
           <span class="ml-1.5 text-slate-500">免費開源・100% 本地離線手術室臨床輔助系統</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -529,7 +529,7 @@
           <h2 id="legal-modal-title" class="text-base sm:text-lg font-black text-white flex items-center gap-2">
             <span>⚖️</span> AnesPilot 醫療免責聲明與隱私權保護政策
           </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">公開版本 v1.6.0 &bull; 臨床決策輔助參考 &bull; 本地零追蹤架構</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">公開版本 v1.6.1 &bull; 臨床決策輔助參考 &bull; 本地零追蹤架構</p>
         </div>
         <button id="btn-legal-close" type="button" onclick="window.closeLegalModal()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
           ✕ 關閉
@@ -598,7 +598,7 @@
   </div>
 
   <!-- Main ES Module Script with Version Query -->
-  <script type="module" src="./js/app.js?v=1.6.0"></script>
+  <script type="module" src="./js/app.js?v=1.6.1"></script>
 
   <!-- Service Worker Registration with Immediate Update & Cache Buster -->
   <script>
@@ -612,9 +612,9 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.6.0')
+        navigator.serviceWorker.register('./sw.js?v=1.6.1')
           .then((reg) => {
-            console.log('AnesPilot Offline Service Worker Ready (v1.6.0):', reg.scope);
+            console.log('AnesPilot Offline Service Worker Ready (v1.6.1):', reg.scope);
             reg.update();
           })
           .catch((err) => console.log('Service Worker setup note:', err));
